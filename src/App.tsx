@@ -52,8 +52,8 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 function Logo() {
   return (
     <a className="logo" href="#top" aria-label="Amethyst home">
-      <span className="logo-mark"><span /></span>
-      <span>amethyst</span>
+      <img src="/amethyst-assets/amethyst-logo.png" alt="" />
+      <span>Amethyst Care</span>
     </a>
   )
 }
@@ -113,13 +113,8 @@ function App() {
                 />
               </div>
               <div className="device-wrap">
-                <div className="device">
-                  <div className="device-light" />
-                  <div className="device-mesh">
-                    <div className="wave"><i /><i /><i /><i /><i /></div>
-                  </div>
-                  <div className="device-base"><span /></div>
-                </div>
+                <div className="device-aura" />
+                <img className="device-image" src="/amethyst-assets/device.png" alt="The Amethyst Care Companion speaker and microphone device" />
                 <div className="device-shadow" />
               </div>
               <div className="speech-card">
@@ -131,13 +126,17 @@ function App() {
           </div>
         </section>
 
-        <section className="proof-bar">
-          <div className="container proof-grid">
-            <p>Purpose-built for the people who care</p>
-            <div><Icon name="family" /><span>Families</span></div>
-            <div><Icon name="heart" /><span>Senior living</span></div>
-            <div><Icon name="shield" /><span>Healthcare providers</span></div>
-            <div><Icon name="spark" /><span>Community care</span></div>
+        <section className="partner-bar">
+          <div className="container">
+            <p>Supported by leading healthcare and innovation partners</p>
+            <div className="partner-logos">
+              <img src="/amethyst-assets/partners/tcd-logo.png" alt="Trinity College Dublin" />
+              <img src="/amethyst-assets/partners/enterprise-ireland.png" alt="Enterprise Ireland" />
+              <img src="/amethyst-assets/partners/eit-health.png" alt="EIT Health" />
+              <img src="/amethyst-assets/partners/adapt-logo.png" alt="ADAPT Centre" />
+              <img src="/amethyst-assets/partners/ohio-living.png" alt="Ohio Living" />
+              <img src="/amethyst-assets/partners/relate-care-logo.png" alt="RelateCare" />
+            </div>
           </div>
         </section>
 
@@ -186,22 +185,21 @@ function App() {
                 <li><span><Icon name="check" size={16} /></span><div><strong>Meaningful connection</strong><small>Helps families share moments, messages, and reassurance.</small></div></li>
               </ul>
             </div>
-            <div className="dashboard">
-              <div className="dash-top"><div><b>Good afternoon, Margaret</b><span>Tuesday, 14 May</span></div><span className="live-dot">● All is well</span></div>
-              <div className="dash-card focus">
-                <div className="avatar">M</div>
-                <div><small>Today&apos;s check-in</small><strong>Feeling positive</strong></div>
-                <div className="mood-bars"><i /><i /><i /><i /><i /></div>
+            <div className="connected-visual">
+              <div className="signal-ring signal-ring-one" />
+              <div className="signal-ring signal-ring-two" />
+              <div className="connected-device-card">
+                <span className="asset-label">At home</span>
+                <img src="/amethyst-assets/device.png" alt="Amethyst Care Companion device" />
+                <strong>Simple for the person receiving care.</strong>
               </div>
-              <div className="dash-row">
-                <div className="dash-card"><span className="mini-icon"><Icon name="calendar" size={17} /></span><small>Next reminder</small><strong>Medication · 4:00 PM</strong></div>
-                <div className="dash-card"><span className="mini-icon"><Icon name="family" size={17} /></span><small>Family connection</small><strong>3 moments shared</strong></div>
+              <div className="phone-asset">
+                <span className="asset-label">For family</span>
+                <img src="/amethyst-assets/iphone-rebecca.png" alt="Phone notification showing that a family member is doing well" />
               </div>
-              <div className="dash-card activity">
-                <small>Today&apos;s activity</small>
-                <div className="activity-line"><span>Morning check-in</span><i /><b>8:12 AM</b></div>
-                <div className="activity-line"><span>Listened to music</span><i /><b>10:40 AM</b></div>
-                <div className="activity-line"><span>Family message</span><i /><b>1:15 PM</b></div>
+              <div className="connection-note">
+                <span><Icon name="shield" size={17} /></span>
+                <div><strong>Reassurance without intrusion</strong><small>Meaningful updates help trusted family stay connected.</small></div>
               </div>
             </div>
           </div>
