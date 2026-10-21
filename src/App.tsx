@@ -151,7 +151,7 @@ function App() {
           <div className="container">
             <p>Supported by leading healthcare and innovation partners</p>
             <div
-              className="partner-logos"
+              className={partnerCyclePaused ? 'partner-logos paused' : 'partner-logos'}
               onMouseEnter={() => setPartnerCyclePaused(true)}
               onMouseLeave={() => setPartnerCyclePaused(false)}
               onFocus={() => setPartnerCyclePaused(true)}
@@ -161,18 +161,25 @@ function App() {
                 }
               }}
             >
-              {partners.map((partner, index) => (
-                <button
-                  className={activePartner === index ? 'partner-logo active' : 'partner-logo'}
-                  key={partner.name}
-                  onClick={() => setActivePartner(index)}
-                  type="button"
-                  aria-label={`Show ${partner.name}`}
-                  aria-pressed={activePartner === index}
-                >
-                  <img src={partner.src} alt={partner.name} />
-                </button>
-              ))}
+              <div className="partner-track">
+                {[0, 1].map((group) => (
+                  <div className="partner-group" aria-hidden={group === 1} key={group}>
+                    {partners.map((partner, index) => (
+                      <button
+                        className={activePartner === index ? 'partner-logo active' : 'partner-logo'}
+                        key={`${group}-${partner.name}`}
+                        onClick={() => setActivePartner(index)}
+                        tabIndex={group === 1 ? -1 : 0}
+                        type="button"
+                        aria-label={group === 0 ? `Show ${partner.name}` : undefined}
+                        aria-pressed={group === 0 ? activePartner === index : undefined}
+                      >
+                        <img src={partner.src} alt={group === 0 ? partner.name : ''} />
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="partner-cycle-status" aria-live="polite">
               <span>{partners[activePartner].name}</span>
