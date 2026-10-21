@@ -91,8 +91,18 @@
 .partner-bar { padding: 29px 0 25px; background: var(--white); border-bottom: 1px solid var(--line); }
 .partner-bar p { margin-bottom: 20px; color: #85889a; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .partner-logos { display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 38px; }
-.partner-logos img { width: 100%; height: 35px; object-fit: contain; filter: grayscale(1); opacity: .58; mix-blend-mode: multiply; }
-.partner-logos img:nth-child(4) { height: 45px; }
+.partner-logo { position: relative; height: 64px; padding: 10px; display: grid; place-items: center; border: 0; border-radius: 14px; background: transparent; cursor: pointer; transition: background .35s, box-shadow .35s, transform .35s; }
+.partner-logo::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--amethyst); opacity: 0; transform: translateX(-50%) scale(.3); transition: opacity .35s, transform .35s; }
+.partner-logo img { width: 100%; height: 35px; object-fit: contain; filter: grayscale(1); opacity: .42; mix-blend-mode: multiply; transition: filter .45s, opacity .45s, transform .45s; }
+.partner-logo:nth-child(4) img { height: 45px; }
+.partner-logo.active { background: var(--lavender-light); box-shadow: 0 8px 24px rgba(55,58,148,.1); transform: translateY(-3px); }
+.partner-logo.active::after { opacity: 1; transform: translateX(-50%) scale(1); }
+.partner-logo.active img { filter: grayscale(0); opacity: 1; transform: scale(1.06); }
+.partner-logo:focus-visible { outline: 2px solid var(--amethyst); outline-offset: 3px; }
+.partner-cycle-status { min-height: 18px; margin-top: 13px; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--plum); font-size: 10px; font-weight: 600; }
+.partner-cycle-status > div { display: flex; gap: 5px; }
+.partner-cycle-status i { width: 5px; height: 5px; border-radius: 50%; background: #d6d7e3; transition: width .35s, background .35s; }
+.partner-cycle-status i.active { width: 16px; border-radius: 999px; background: var(--amethyst); }
 
 .intro { background: var(--white); }
 .section-heading { max-width: 680px; }

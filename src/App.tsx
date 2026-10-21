@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type IconName =
   | 'arrow'
@@ -60,6 +60,27 @@ function Logo() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activePartner, setActivePartner] = useState(0)
+  const [partnerCyclePaused, setPartnerCyclePaused] = useState(false)
+
+  const partners = [
+    { src: '/amethyst-assets/partners/tcd-logo.png', name: 'Trinity College Dublin' },
+    { src: '/amethyst-assets/partners/enterprise-ireland.png', name: 'Enterprise Ireland' },
+    { src: '/amethyst-assets/partners/eit-health.png', name: 'EIT Health' },
+    { src: '/amethyst-assets/partners/adapt-logo.png', name: 'ADAPT Centre' },
+    { src: '/amethyst-assets/partners/ohio-living.png', name: 'Ohio Living' },
+    { src: '/amethyst-assets/partners/relate-care-logo.png', name: 'RelateCare' },
+  ]
+
+  useEffect(() => {
+    if (partnerCyclePaused) return
+
+    const cycle = window.setInterval(() => {
+      setActivePartner((current) => (current + 1) % partners.length)
+    }, 2400)
+
+    return () => window.clearInterval(cycle)
+  }, [partnerCyclePaused, partners.length])
 
   return (
     <div className="site-shell" id="top">
@@ -129,13 +150,37 @@ function App() {
         <section className="partner-bar">
           <div className="container">
             <p>Supported by leading healthcare and innovation partners</p>
-            <div className="partner-logos">
-              <img src="/amethyst-assets/partners/tcd-logo.png" alt="Trinity College Dublin" />
-              <img src="/amethyst-assets/partners/enterprise-ireland.png" alt="Enterprise Ireland" />
-              <img src="/amethyst-assets/partners/eit-health.png" alt="EIT Health" />
-              <img src="/amethyst-assets/partners/adapt-logo.png" alt="ADAPT Centre" />
-              <img src="/amethyst-assets/partners/ohio-living.png" alt="Ohio Living" />
-              <img src="/amethyst-assets/partners/relate-care-logo.png" alt="RelateCare" />
+            <div
+              className="partner-logos"
+              onMouseEnter={() => setPartnerCyclePaused(true)}
+              onMouseLeave={() => setPartnerCyclePaused(false)}
+              onFocus={() => setPartnerCyclePaused(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setPartnerCyclePaused(false)
+                }
+              }}
+            >
+              {partners.map((partner, index) => (
+                <button
+                  className={activePartner === index ? 'partner-logo active' : 'partner-logo'}
+                  key={partner.name}
+                  onClick={() => setActivePartner(index)}
+                  type="button"
+                  aria-label={`Show ${partner.name}`}
+                  aria-pressed={activePartner === index}
+                >
+                  <img src={partner.src} alt={partner.name} />
+                </button>
+              ))}
+            </div>
+            <div className="partner-cycle-status" aria-live="polite">
+              <span>{partners[activePartner].name}</span>
+              <div aria-hidden="true">
+                {partners.map((partner, index) => (
+                  <i className={activePartner === index ? 'active' : ''} key={partner.name} />
+                ))}
+              </div>
             </div>
           </div>
         </section>
