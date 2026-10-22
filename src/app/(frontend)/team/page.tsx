@@ -1,0 +1,208 @@
+import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
+
+const team = [
+  {
+    name: "Rebecca McManus",
+    role: "CEO & Founder",
+    image: "/amethyst-assets/team/rebecca-headshot.jpeg",
+    bio: "Leads company vision, partnerships, and overall strategy for Amethyst Care, focusing on scaling patient communication solutions.",
+  },
+  {
+    name: "Hesham Gibriel",
+    role: "Head of AI",
+    image: "/amethyst-assets/team/hesham-headshot.jpeg",
+    bio: "Leads AI development, focusing on building intelligent systems that improve communication and accessibility for care environments.",
+  },
+  {
+    name: "Milad Fartash",
+    role: "Head of Technology Development",
+    image: "/amethyst-assets/team/milad-headshot.jpeg",
+    bio: "Oversees platform architecture, system development, and technical delivery across all Amethyst Care products.",
+  },
+  {
+    name: "Emmy Stinebruner",
+    role: "Product Manager",
+    image: "/amethyst-assets/team/emmy-headshot.jpeg",
+    bio: "Leads product design and roadmap, ensuring solutions meet the real-world needs of patients and care providers.",
+  },
+  {
+    name: "Niall O’Kelly",
+    role: "CFO",
+    image: "/amethyst-assets/team/niall-headshot.jpeg",
+    bio: "Manages financial strategy, funding, and operations to support sustainable company growth and investment readiness.",
+  },
+]
+
+const advisors = [
+  {
+    name: "Prof. Vinny Wade",
+    role: "Advisor",
+    image: "/amethyst-assets/team/vinny-headshot.jpeg",
+    bio: "Provides guidance on research, innovation strategy, and academic collaboration in AI and data-driven healthcare systems.",
+  },
+  {
+    name: "Sean McLaughlin",
+    role: "Advisor",
+    image: "/amethyst-assets/team/sean-headshot.jpeg",
+    bio: "Advises on healthcare systems, operational strategy, and scaling digital health solutions in clinical environments.",
+  },
+]
+
+export const metadata: Metadata = {
+  title: "Our Team | Amethyst Care",
+  description:
+    "Meet the team building the Amethyst Care Companion and its care-team engagement platform.",
+}
+
+export default function TeamPage() {
+  return (
+    <div className="team-page">
+      <header className="contact-header">
+        <div className="nav-wrap">
+          <Link className="logo" href="/" aria-label="Amethyst Care home">
+            <img src="/amethyst-assets/amethyst-logo.png" alt="" />
+            <span>Amethyst Care</span>
+          </Link>
+          <nav className="contact-nav" aria-label="Team page navigation">
+            <Link href="/#solution">Solution</Link>
+            <Link href="/#outcomes">Outcomes</Link>
+            <Link href="/#deployment">Deployment</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          <Link className="button button-small" href="/contact">
+            Start a pilot
+          </Link>
+        </div>
+      </header>
+
+      <main>
+        <section className="team-hero">
+          <div className="team-hero-glow" />
+          <div className="container team-hero-inner">
+            <span className="section-kicker">The people behind Amethyst Care</span>
+            <h1>Building technology around the realities of care.</h1>
+            <p>
+              We bring together expertise in healthcare, artificial intelligence,
+              product development, research, and operations to help care teams
+              support older adults more consistently.
+            </p>
+          </div>
+        </section>
+
+        <section className="team-section">
+          <div className="container">
+            <div className="team-section-heading">
+              <span>Our team</span>
+              <h2>One mission. Different disciplines.</h2>
+              <p>
+                A multidisciplinary team developing the Amethyst Care Companion
+                and the tools care organizations need to put engagement data into
+                action.
+              </p>
+            </div>
+
+            <div className="team-grid">
+              {team.map((member, index) => (
+                <article
+                  className={index === 0 ? "team-card team-card-featured" : "team-card"}
+                  key={member.name}
+                >
+                  <div className="team-photo">
+                    <Image
+                      src={member.image}
+                      alt={`${member.name}, ${member.role} at Amethyst Care`}
+                      width={800}
+                      height={800}
+                      sizes={index === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 100vw, 33vw"}
+                    />
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className="team-card-copy">
+                    <span>{member.role}</span>
+                    <h3>{member.name}</h3>
+                    <p>{member.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="advisors-section">
+          <div className="container">
+            <div className="advisors-heading">
+              <span>Advisors</span>
+              <h2>Guided by experience in research and care delivery.</h2>
+            </div>
+            <div className="advisors-grid">
+              {advisors.map((advisor) => (
+                <article className="advisor-card" key={advisor.name}>
+                  <Image
+                    src={advisor.image}
+                    alt={`${advisor.name}, advisor to Amethyst Care`}
+                    width={800}
+                    height={800}
+                    sizes="(max-width: 760px) 100vw, 50vw"
+                  />
+                  <div>
+                    <span>{advisor.role}</span>
+                    <h3>{advisor.name}</h3>
+                    <p>{advisor.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="team-cta">
+          <div className="container team-cta-inner">
+            <span className="section-kicker">Work with Amethyst Care</span>
+            <h2>Let&apos;s build a stronger layer of everyday support.</h2>
+            <p>
+              Talk to our team about a focused pilot for your hospital, senior
+              living community, or care organization.
+            </p>
+            <Link className="button" href="/contact">
+              Contact our team <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="container footer-top">
+          <div className="footer-brand">
+            <Link className="logo" href="/" aria-label="Amethyst Care home">
+              <img src="/amethyst-assets/amethyst-logo.png" alt="" />
+              <span>Amethyst Care</span>
+            </Link>
+            <p>AI voice technology for proactive senior care.</p>
+          </div>
+          <div className="footer-links">
+            <strong>Solution</strong>
+            <Link href="/#solution">Capabilities</Link>
+            <Link href="/#outcomes">Outcomes</Link>
+            <Link href="/#deployment">Deployment</Link>
+          </div>
+          <div className="footer-links">
+            <strong>Company</strong>
+            <Link href="/team">Our team</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+          <div className="footer-links">
+            <strong>Get started</strong>
+            <Link href="/contact">90-day pilot</Link>
+            <a href="mailto:info@amethystcare.ie">info@amethystcare.ie</a>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <span>© 2026 Amethyst Care. All rights reserved.</span>
+          <span>Helping care organizations extend the reach of human care.</span>
+        </div>
+      </footer>
+    </div>
+  )
+}

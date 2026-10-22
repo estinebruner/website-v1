@@ -21,6 +21,7 @@ export default function ContactPage() {
             <Link href="/#solution">Solution</Link>
             <Link href="/#outcomes">Outcomes</Link>
             <Link href="/#deployment">Deployment</Link>
+            <Link href="/team">Team</Link>
           </nav>
           <Link className="button button-small" href="/">
             Back to home

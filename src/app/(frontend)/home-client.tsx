@@ -195,6 +195,9 @@ function App() {
             <a href="#outcomes" onClick={() => setMenuOpen(false)}>
               Outcomes
             </a>
+            <a href="/team" onClick={() => setMenuOpen(false)}>
+              Team
+            </a>
             <a href="#deployment" onClick={() => setMenuOpen(false)}>
               Deployment
             </a>
@@ -689,6 +692,11 @@ function App() {
             <a href="#solution">Capabilities</a>
             <a href="#outcomes">Outcomes</a>
             <a href="#deployment">Deployment</a>
+          </div>
+          <div className="footer-links">
+            <strong>Company</strong>
+            <a href="/team">Our team</a>
+            <a href="/contact">Contact</a>
           </div>
           <div className="footer-links">
             <strong>Organizations</strong>
