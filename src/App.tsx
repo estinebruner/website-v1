@@ -65,12 +65,12 @@ function App() {
   const [activePortalView, setActivePortalView] = useState(0)
 
   const partners = [
-    { src: '/amethyst-assets/partners/tcd-logo.png', name: 'Trinity College Dublin' },
-    { src: '/amethyst-assets/partners/enterprise-ireland.png', name: 'Enterprise Ireland' },
-    { src: '/amethyst-assets/partners/eit-health.png', name: 'EIT Health' },
-    { src: '/amethyst-assets/partners/adapt-logo.png', name: 'ADAPT Centre' },
-    { src: '/amethyst-assets/partners/ohio-living.png', name: 'Ohio Living' },
-    { src: '/amethyst-assets/partners/relate-care-logo.png', name: 'RelateCare' },
+    { src: '/amethyst-assets/partners/tcd-logo.png', name: 'Trinity College Dublin', type: 'Research partner' },
+    { src: '/amethyst-assets/partners/enterprise-ireland.png', name: 'Enterprise Ireland', type: 'Innovation partner' },
+    { src: '/amethyst-assets/partners/eit-health.png', name: 'EIT Health', type: 'Healthcare innovation' },
+    { src: '/amethyst-assets/partners/adapt-logo.png', name: 'ADAPT Centre', type: 'AI research partner' },
+    { src: '/amethyst-assets/partners/ohio-living.png', name: 'Ohio Living', type: 'Senior living partner' },
+    { src: '/amethyst-assets/partners/relate-care-logo.png', name: 'RelateCare', type: 'Care delivery partner' },
   ]
 
   const portalViews = [
@@ -173,7 +173,10 @@ function App() {
 
         <section className="partner-bar">
           <div className="container">
-            <p>Supported by leading healthcare and innovation partners</p>
+            <div className="partner-heading">
+              <span>Care and innovation partners</span>
+              <h2>Built alongside organizations advancing better care.</h2>
+            </div>
             <div
               className={partnerCyclePaused ? 'partner-logos paused' : 'partner-logos'}
               onMouseEnter={() => setPartnerCyclePaused(true)}
@@ -185,28 +188,49 @@ function App() {
                 }
               }}
             >
-              <div className="partner-track">
-                {[0, 1].map((group) => (
-                  <div className="partner-group" aria-hidden={group === 1} key={group}>
-                    {partners.map((partner, index) => (
-                      <button
-                        className={activePartner === index ? 'partner-logo active' : 'partner-logo'}
-                        key={`${group}-${partner.name}`}
-                        onClick={() => setActivePartner(index)}
-                        tabIndex={group === 1 ? -1 : 0}
-                        type="button"
-                        aria-label={group === 0 ? `Show ${partner.name}` : undefined}
-                        aria-pressed={group === 0 ? activePartner === index : undefined}
-                      >
-                        <img src={partner.src} alt={group === 0 ? partner.name : ''} />
-                      </button>
-                    ))}
-                  </div>
-                ))}
+              <button
+                className="partner-arrow previous"
+                onClick={() => setActivePartner((activePartner - 1 + partners.length) % partners.length)}
+                type="button"
+                aria-label="Previous care partner"
+              >
+                <Icon name="arrow" size={18} />
+              </button>
+              <div className="partner-stage">
+                {partners.map((partner, index) => {
+                  const rawOffset = (index - activePartner + partners.length) % partners.length
+                  const offset = rawOffset > partners.length / 2 ? rawOffset - partners.length : rawOffset
+                  const position = offset === 0
+                    ? 'active'
+                    : offset < 0
+                      ? `before-${Math.abs(offset)}`
+                      : `after-${offset}`
+
+                  return (
+                    <button
+                      className={`partner-logo ${position}`}
+                      key={partner.name}
+                      onClick={() => setActivePartner(index)}
+                      type="button"
+                      aria-label={`Show ${partner.name}`}
+                      aria-pressed={activePartner === index}
+                    >
+                      <img src={partner.src} alt={partner.name} />
+                    </button>
+                  )
+                })}
               </div>
+              <button
+                className="partner-arrow next"
+                onClick={() => setActivePartner((activePartner + 1) % partners.length)}
+                type="button"
+                aria-label="Next care partner"
+              >
+                <Icon name="arrow" size={18} />
+              </button>
             </div>
             <div className="partner-cycle-status" aria-live="polite">
-              <span>{partners[activePartner].name}</span>
+              <span><strong>{partners[activePartner].name}</strong><small>{partners[activePartner].type}</small></span>
               <div aria-hidden="true">
                 {partners.map((partner, index) => (
                   <i className={activePartner === index ? 'active' : ''} key={partner.name} />
