@@ -7,7 +7,7 @@ const team = [
     name: "Rebecca McManus",
     role: "CEO & Founder",
     image: "/amethyst-assets/team/rebecca-headshot.jpeg",
-    bio: "Leads company vision, partnerships, and overall strategy for Amethyst Care, focusing on scaling patient communication solutions.",
+    bio: "Rebecca founded Amethyst Care after caring for both of her parents and seeing how often existing care technologies fell short in everyday use. Tools for medication management, activity reporting, and reminders still depended on screens and fine motor skills, making them difficult or impossible for many people living with reduced mobility to use independently. She started Amethyst Care to create a more accessible, voice-first approach—supporting daily routines and social connection while giving care teams better visibility into meaningful changes in wellbeing.",
   },
   {
     name: "Hesham Gibriel",
