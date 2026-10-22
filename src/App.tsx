@@ -380,8 +380,8 @@ function App() {
             <h2>See what continuous engagement could change across your organization.</h2>
             <p>Evaluate Amethyst with your residents, your workflows, and the outcomes that matter to your team.</p>
             <div className="cta-actions">
-              <a className="button" href="mailto:rebecca.mcmanus@amethystcare.ie?subject=Amethyst%2090-day%20pilot">Start a pilot conversation <Icon name="arrow" size={18} /></a>
-              <a className="button button-quiet" href="mailto:rebecca.mcmanus@amethystcare.ie"><Icon name="phone" size={18} /> Contact our team</a>
+              <a className="button" href="mailto:info@amethystcare.ie?subject=Amethyst%2090-day%20pilot">Start a pilot conversation <Icon name="arrow" size={18} /></a>
+              <a className="button button-quiet" href="mailto:info@amethystcare.ie?subject=Amethyst%20Care%20inquiry"><Icon name="phone" size={18} /> Email our team</a>
             </div>
           </div>
         </section>
@@ -392,7 +392,7 @@ function App() {
           <div className="footer-brand"><Logo /><p>AI voice technology for proactive senior care.</p></div>
           <div className="footer-links"><strong>Solution</strong><a href="#solution">Capabilities</a><a href="#outcomes">Outcomes</a><a href="#deployment">Deployment</a></div>
           <div className="footer-links"><strong>Organizations</strong><a href="#contact">Hospitals</a><a href="#contact">Senior living</a><a href="#contact">Care providers</a></div>
-          <div className="footer-links"><strong>Get started</strong><a href="#contact">90-day pilot</a><a href="mailto:rebecca.mcmanus@amethystcare.ie">Contact</a><a href="#deployment">Implementation</a></div>
+          <div className="footer-links"><strong>Get started</strong><a href="#contact">90-day pilot</a><a href="mailto:info@amethystcare.ie">info@amethystcare.ie</a><a href="#deployment">Implementation</a></div>
         </div>
         <div className="container footer-bottom"><span>© 2026 Amethyst Care. All rights reserved.</span><span>Helping care organizations extend the reach of human care.</span></div>
       </footer>
