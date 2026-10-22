@@ -94,7 +94,7 @@ function Icon({ name, size = 20 }: IconProps) {
 
 function Logo() {
   return (
-    <a className="logo" href="/" aria-label="Amethyst home">
+    <a className="logo" href="/" aria-label="Amethyst Care home">
       <img src="/amethyst-assets/amethyst-logo.png" alt="" />
       <span>Amethyst Care</span>
     </a>
@@ -187,7 +187,7 @@ function App() {
             aria-label="Main navigation"
           >
             <a href="#challenges" onClick={() => setMenuOpen(false)}>
-              Why Amethyst
+              Why Amethyst Care
             </a>
             <a href="#solution" onClick={() => setMenuOpen(false)}>
               Solution
@@ -226,10 +226,10 @@ function App() {
               </div>
               <h1>Extend your care team&apos;s reach—every hour of the day.</h1>
               <p className="hero-lede">
-                Amethyst helps hospitals and senior living providers deliver
-                continuous engagement, routine support, and actionable wellbeing
-                visibility between human touchpoints—without proportionally
-                increasing staffing.
+                The Amethyst Care Companion helps hospitals and senior living
+                providers deliver continuous engagement, routine support, and
+                actionable wellbeing visibility between human
+                touchpoints—without proportionally increasing staffing.
               </p>
               <div className="hero-actions">
                 <a className="button" href="/contact">
@@ -264,7 +264,10 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-visual" aria-label="Amethyst companion device">
+            <div
+              className="hero-visual"
+              aria-label="The Amethyst Care Companion device"
+            >
               <div className="photo-card">
                 <img
                   src="https://images.unsplash.com/photo-1758686254563-5c5ab338c8b9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
@@ -454,13 +457,13 @@ function App() {
           <div className="container feature-grid">
             <div className="feature-copy">
               <span className="section-kicker light">
-                The Amethyst Companion
+                The Amethyst Care Companion
               </span>
               <h2>Continuous support between human touchpoints.</h2>
               <p>
-                Amethyst combines an easy-to-use voice companion with
-                screenings, reminders, voice biomarkers, and care-team
-                analytics.
+                The Amethyst Care Companion combines an easy-to-use voice
+                companion with screenings, reminders, voice biomarkers, and
+                care-team analytics.
               </p>
               <ul className="check-list">
                 <li>
@@ -531,7 +534,7 @@ function App() {
                   <img
                     key={portalViews[activePortalView].src}
                     src={portalViews[activePortalView].src}
-                    alt={`${portalViews[activePortalView].name} view in the Amethyst care team portal`}
+                    alt={`${portalViews[activePortalView].name} view in the Amethyst Care portal`}
                   />
                 </div>
                 <div className="portal-caption">
@@ -567,7 +570,7 @@ function App() {
                 />
                 <div className="image-note">
                   <strong>Human care remains essential.</strong>
-                  <span>Amethyst helps it go further.</span>
+                  <span>The Amethyst Care Companion helps it go further.</span>
                 </div>
               </div>
               <div className="org-copy">
@@ -578,8 +581,8 @@ function App() {
                   Improve resident experience. Scale meaningful engagement.
                 </h2>
                 <p>
-                  Amethyst supports better daily structure, medication
-                  compliance, meal routines, motivation, and social
+                  The Amethyst Care Companion supports better daily structure,
+                  medication compliance, meal routines, motivation, and social
                   interaction—while helping organizations deliver more
                   consistent support at a predictable, scalable cost.
                 </p>
@@ -660,8 +663,8 @@ function App() {
               organization.
             </h2>
             <p>
-              Evaluate Amethyst with your residents, your workflows, and the
-              outcomes that matter to your team.
+              Evaluate the Amethyst Care Companion with your residents, your
+              workflows, and the outcomes that matter to your team.
             </p>
             <div className="cta-actions">
               <a className="button" href="/contact">
