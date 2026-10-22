@@ -139,35 +139,35 @@
 .check-list div { display: flex; flex-direction: column; gap: 4px; }
 .check-list strong { font-size: 14px; }
 .check-list small { color: #cecfe8; font-size: 13px; line-height: 1.5; }
-.connected-visual { min-height: 520px; position: relative; display: flex; align-items: center; justify-content: center; }
-.signal-ring { position: absolute; border: 1px solid rgba(197,194,255,.18); border-radius: 50%; }
-.signal-ring-one { width: 410px; height: 410px; }
-.signal-ring-two { width: 525px; height: 525px; }
-.connected-device-card { position: absolute; left: 10px; top: 50px; width: 270px; height: 335px; padding: 22px; display: flex; flex-direction: column; align-items: center; border-radius: 28px; background: #f8f7fb; color: var(--ink); box-shadow: 0 30px 65px rgba(21,18,59,.3); transform: rotate(-4deg); }
-.connected-device-card img { width: 240px; height: 225px; object-fit: contain; mix-blend-mode: multiply; margin-top: 8px; }
-.connected-device-card strong { max-width: 190px; font-size: 13px; line-height: 1.45; text-align: center; }
-.asset-label { align-self: flex-start; padding: 7px 10px; border-radius: 999px; color: var(--plum); background: #e9e8fb; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.care-dashboard { position: absolute; z-index: 2; right: 0; bottom: 35px; width: 310px; min-height: 370px; padding: 22px; border-radius: 24px; color: var(--ink); background: #f8f9fc; border: 1px solid rgba(255,255,255,.45); box-shadow: 0 30px 60px rgba(21,18,59,.3); transform: rotate(2deg); }
-.care-dashboard-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
-.care-dashboard-head > div { display: flex; flex-direction: column; gap: 3px; }
-.care-dashboard-head small, .care-summary small, .resident-row small { color: #85889a; font-size: 9px; }
-.care-dashboard-head strong { font-size: 14px; }
-.care-dashboard-head > span { display: flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 999px; color: #427b35; background: #e7f5e4; font-size: 9px; font-weight: 700; }
-.care-dashboard-head i { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
-.care-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0; }
-.care-summary > div { padding: 13px; display: flex; flex-direction: column; gap: 2px; border-radius: 12px; background: var(--lavender-light); }
-.care-summary strong { color: var(--plum); font-size: 19px; }
-.resident-row { padding: 11px 0; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 9px; border-top: 1px solid var(--line); }
-.resident-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--plum); background: var(--lavender); font-size: 9px; font-weight: 700; }
-.resident-row > div { display: flex; flex-direction: column; gap: 2px; }
-.resident-row > div strong { font-size: 10px; }
-.resident-row > b { padding: 5px 7px; border-radius: 7px; color: #417b35; background: #e6f4e3; font-size: 8px; }
-.resident-row.attention > b { color: #8b691d; background: #fff1c9; }
-.connection-note { position: absolute; z-index: 4; left: 105px; bottom: 25px; width: 290px; padding: 15px; display: flex; align-items: center; gap: 12px; border-radius: 15px; color: var(--ink); background: rgba(255,255,255,.95); box-shadow: 0 18px 42px rgba(21,18,59,.28); }
-.connection-note > span { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 50%; color: var(--white); background: var(--amethyst); }
-.connection-note div { display: flex; flex-direction: column; gap: 3px; }
-.connection-note strong { font-size: 11px; }
-.connection-note small { color: var(--muted); font-size: 9px; line-height: 1.4; }
+.portal-showcase { min-width: 0; position: relative; padding: 14px 0 64px; }
+.portal-tabs { display: flex; gap: 5px; margin: 0 0 13px 10px; }
+.portal-tabs button { padding: 8px 11px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: #cfd0e8; background: rgba(255,255,255,.05); font-size: 9px; font-weight: 600; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.portal-tabs button:hover { color: var(--white); border-color: rgba(255,255,255,.32); }
+.portal-tabs button.active { color: var(--plum-deep); background: #e6e7ff; border-color: #e6e7ff; }
+.portal-tabs button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.portal-window { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 20px; background: #f7f8fb; box-shadow: 0 34px 70px rgba(18,16,54,.38); transform: perspective(1200px) rotateY(-2deg) rotateX(1deg); transform-origin: center; }
+.portal-chrome { height: 32px; padding: 0 12px; display: flex; align-items: center; gap: 5px; color: #717486; background: #e9eaf0; border-bottom: 1px solid #d9dbe4; }
+.portal-chrome > span { width: 7px; height: 7px; border-radius: 50%; background: #c5c7d0; }
+.portal-chrome > span:first-child { background: #ee8585; }
+.portal-chrome > span:nth-child(2) { background: #e9c766; }
+.portal-chrome > span:nth-child(3) { background: #79c87c; }
+.portal-chrome p { margin-left: 7px; font-size: 8px; font-weight: 600; }
+.portal-screen { aspect-ratio: 1.78; overflow: hidden; background: var(--white); }
+.portal-screen img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top left; animation: portal-view-in .38s ease-out; }
+.portal-caption { padding: 13px 16px; display: flex; align-items: center; gap: 10px; color: var(--ink); background: var(--white); border-top: 1px solid var(--line); }
+.portal-caption > span { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 9px; color: var(--white); background: var(--amethyst); }
+.portal-caption > div { display: flex; flex-direction: column; gap: 2px; }
+.portal-caption strong { font-size: 10px; }
+.portal-caption small { color: var(--muted); font-size: 8px; line-height: 1.4; }
+.portal-device-badge { position: absolute; right: -14px; bottom: 3px; z-index: 3; width: 280px; padding: 11px 14px 11px 78px; display: flex; align-items: center; min-height: 68px; border-radius: 14px; color: var(--ink); background: rgba(255,255,255,.97); box-shadow: 0 16px 38px rgba(18,16,54,.3); }
+.portal-device-badge img { position: absolute; left: 8px; bottom: 0; width: 66px; height: 66px; object-fit: contain; mix-blend-mode: multiply; }
+.portal-device-badge div { display: flex; flex-direction: column; gap: 3px; }
+.portal-device-badge strong { font-size: 9px; line-height: 1.35; }
+.portal-device-badge small { color: var(--muted); font-size: 8px; }
+@keyframes portal-view-in {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
 
 .organizations { background: var(--cream); }
 .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
@@ -249,7 +249,7 @@ footer { padding: 64px 0 25px; background: #171823; color: var(--white); }
   .day-grid { grid-template-columns: 1fr; }
   .day-card > p { min-height: auto; }
   .feature-grid { gap: 52px; }
-  .connected-visual { max-width: 590px; width: 100%; margin: auto; }
+  .portal-showcase { max-width: 680px; width: 100%; margin: auto; }
   .org-image { height: 450px; order: 2; }
   .org-copy { order: 1; }
   .image-note { right: 14px; }
@@ -272,7 +272,10 @@ footer { padding: 64px 0 25px; background: #171823; color: var(--white); }
   .speech-card { width: 245px; bottom: 45px; }
   .status-pill { left: 0; }
   .partner-logo { width: 135px; flex-basis: 135px; }
-  .connected-visual { min-height: 500px; transform: scale(.86); transform-origin: center top; margin-bottom: -65px; }
+  .portal-tabs { margin-left: 0; flex-wrap: wrap; }
+  .portal-tabs button { padding: 7px 9px; }
+  .portal-window { transform: none; border-radius: 14px; }
+  .portal-device-badge { position: relative; right: auto; bottom: auto; width: calc(100% - 24px); margin: -8px auto 0; }
   .section-heading h2, .org-copy h2, .privacy h2, .final-cta h2, .feature-copy h2 { font-size: 34px; }
   .day-card { padding: 26px; }
   .dash-row { grid-template-columns: 1fr; }

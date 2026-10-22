@@ -62,6 +62,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activePartner, setActivePartner] = useState(0)
   const [partnerCyclePaused, setPartnerCyclePaused] = useState(false)
+  const [activePortalView, setActivePortalView] = useState(0)
 
   const partners = [
     { src: '/amethyst-assets/partners/tcd-logo.png', name: 'Trinity College Dublin' },
@@ -70,6 +71,29 @@ function App() {
     { src: '/amethyst-assets/partners/adapt-logo.png', name: 'ADAPT Centre' },
     { src: '/amethyst-assets/partners/ohio-living.png', name: 'Ohio Living' },
     { src: '/amethyst-assets/partners/relate-care-logo.png', name: 'RelateCare' },
+  ]
+
+  const portalViews = [
+    {
+      name: 'Network overview',
+      src: '/amethyst-assets/portal/analytics-overview.png',
+      description: 'Filter performance by date, clinic, patient, and device across your care network.',
+    },
+    {
+      name: 'Engagement',
+      src: '/amethyst-assets/portal/engagement-comparison.png',
+      description: 'Compare completed and missed engagements alongside clinic activity and resources.',
+    },
+    {
+      name: 'Schedules',
+      src: '/amethyst-assets/portal/schedule-insights.png',
+      description: 'Understand schedule categories, interaction volume, and engagement over time.',
+    },
+    {
+      name: 'Resident trends',
+      src: '/amethyst-assets/portal/resident-trends.png',
+      description: 'Explore resident demographics, schedule performance, and engagement channels.',
+    },
   ]
 
   useEffect(() => {
@@ -237,42 +261,44 @@ function App() {
                 <li><span><Icon name="check" size={16} /></span><div><strong>One scalable care layer</strong><small>Consistent resident engagement that extends staff reach across rooms, wings, and sites.</small></div></li>
               </ul>
             </div>
-            <div className="connected-visual">
-              <div className="signal-ring signal-ring-one" />
-              <div className="signal-ring signal-ring-two" />
-              <div className="connected-device-card">
-                <span className="asset-label">Resident room</span>
-                <img src="/amethyst-assets/device.png" alt="Amethyst Care Companion device" />
-                <strong>Simple, screen-free engagement for every resident.</strong>
+            <div className="portal-showcase">
+              <div className="portal-tabs" role="tablist" aria-label="Care portal views">
+                {portalViews.map((view, index) => (
+                  <button
+                    className={activePortalView === index ? 'active' : ''}
+                    key={view.name}
+                    onClick={() => setActivePortalView(index)}
+                    role="tab"
+                    type="button"
+                    aria-selected={activePortalView === index}
+                  >
+                    {view.name}
+                  </button>
+                ))}
               </div>
-              <div className="care-dashboard">
-                <div className="care-dashboard-head">
-                  <div><small>Community overview</small><strong>Resident wellbeing</strong></div>
-                  <span><i /> Live</span>
+              <div className="portal-window">
+                <div className="portal-chrome">
+                  <span /><span /><span />
+                  <p>Amethyst Care Portal</p>
                 </div>
-                <div className="care-summary">
-                  <div><strong>42</strong><small>Residents engaged</small></div>
-                  <div><strong>94%</strong><small>Routines completed</small></div>
+                <div className="portal-screen" role="tabpanel">
+                  <img
+                    key={portalViews[activePortalView].src}
+                    src={portalViews[activePortalView].src}
+                    alt={`${portalViews[activePortalView].name} view in the Amethyst care team portal`}
+                  />
                 </div>
-                <div className="resident-row">
-                  <span className="resident-avatar">MC</span>
-                  <div><strong>Margaret C.</strong><small>Daily check-in complete</small></div>
-                  <b>Stable</b>
-                </div>
-                <div className="resident-row attention">
-                  <span className="resident-avatar">JR</span>
-                  <div><strong>James R.</strong><small>Meal routine changed</small></div>
-                  <b>Review</b>
-                </div>
-                <div className="resident-row">
-                  <span className="resident-avatar">EL</span>
-                  <div><strong>Elaine L.</strong><small>Medication confirmed</small></div>
-                  <b>Stable</b>
+                <div className="portal-caption">
+                  <span><Icon name="shield" size={17} /></span>
+                  <div>
+                    <strong>{portalViews[activePortalView].name}</strong>
+                    <small>{portalViews[activePortalView].description}</small>
+                  </div>
                 </div>
               </div>
-              <div className="connection-note">
-                <span><Icon name="shield" size={17} /></span>
-                <div><strong>Visibility that supports action</strong><small>Give teams a clearer picture between scheduled interactions.</small></div>
+              <div className="portal-device-badge">
+                <img src="/amethyst-assets/device.png" alt="" />
+                <div><strong>From resident interaction to operational insight</strong><small>One connected care engagement system</small></div>
               </div>
             </div>
           </div>
