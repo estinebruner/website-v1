@@ -88,12 +88,12 @@ function App() {
         <div className="nav-wrap">
           <Logo />
           <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-            <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
-            <a href="#features" onClick={() => setMenuOpen(false)}>Capabilities</a>
-            <a href="#organizations" onClick={() => setMenuOpen(false)}>For organizations</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+            <a href="#challenges" onClick={() => setMenuOpen(false)}>Why Amethyst</a>
+            <a href="#solution" onClick={() => setMenuOpen(false)}>Solution</a>
+            <a href="#outcomes" onClick={() => setMenuOpen(false)}>Outcomes</a>
+            <a href="#deployment" onClick={() => setMenuOpen(false)}>Deployment</a>
           </nav>
-          <a className="button button-small nav-cta" href="#contact">Request a demo <Icon name="arrow" size={17} /></a>
+          <a className="button button-small nav-cta" href="#contact">Start a pilot <Icon name="arrow" size={17} /></a>
           <button
             className="menu-button"
             aria-label="Toggle navigation"
@@ -110,19 +110,19 @@ function App() {
           <div className="hero-glow" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="eyebrow"><Icon name="spark" size={16} /> Thoughtful technology for better aging</div>
-              <h1>A companion that&apos;s always there to listen.</h1>
+              <div className="eyebrow"><Icon name="spark" size={16} /> AI voice technology for proactive senior care</div>
+              <h1>Extend your care team&apos;s reach—every hour of the day.</h1>
               <p className="hero-lede">
-                Amethyst is a voice-first care companion that brings warmth, reassurance, and everyday support to older adults—while helping families and care teams stay connected.
+                Amethyst helps hospitals and senior living providers deliver continuous engagement, routine support, and actionable wellbeing visibility between human touchpoints—without proportionally increasing staffing.
               </p>
               <div className="hero-actions">
-                <a className="button" href="#contact">Request a demo <Icon name="arrow" size={18} /></a>
-                <a className="text-link" href="#how-it-works"><span className="play-icon">▶</span> See how it works</a>
+                <a className="button" href="#contact">Explore a 90-day pilot <Icon name="arrow" size={18} /></a>
+                <a className="text-link" href="#solution"><span className="play-icon">▶</span> See the solution</a>
               </div>
               <div className="trust-row">
-                <div><Icon name="shield" size={19} /><span><strong>Privacy-first</strong><small>Designed for dignity</small></span></div>
-                <div><Icon name="voice" size={19} /><span><strong>Voice-first</strong><small>No screens to learn</small></span></div>
-                <div><Icon name="heart" size={19} /><span><strong>Human-centered</strong><small>Built with care</small></span></div>
+                <div><Icon name="voice" size={19} /><span><strong>24/7 engagement</strong><small>Between staff touchpoints</small></span></div>
+                <div><Icon name="shield" size={19} /><span><strong>Care team visibility</strong><small>Signals that inform action</small></span></div>
+                <div><Icon name="spark" size={19} /><span><strong>Simple deployment</strong><small>Hardware and onboarding included</small></span></div>
               </div>
             </div>
 
@@ -140,9 +140,9 @@ function App() {
               </div>
               <div className="speech-card">
                 <span className="speech-icon"><Icon name="voice" size={18} /></span>
-                <p>“Good morning, Margaret. How are you feeling today?”</p>
+                <p>“Good morning, Margaret. It&apos;s time for your medication. Shall I remind you after breakfast?”</p>
               </div>
-              <div className="status-pill"><span /> Connected &amp; ready</div>
+              <div className="status-pill"><span /> Resident support active</div>
             </div>
           </div>
         </section>
@@ -192,72 +192,93 @@ function App() {
           </div>
         </section>
 
-        <section className="section intro" id="how-it-works">
+        <section className="section intro" id="challenges">
           <div className="container">
             <div className="section-heading centered">
-              <span className="section-kicker">More than a smart speaker</span>
-              <h2>Designed around the rhythms of real life</h2>
-              <p>Amethyst gets to know each person over time, creating consistent, meaningful support that feels natural—not clinical.</p>
+              <span className="section-kicker">The growing challenge</span>
+              <h2>Care teams are being asked to do more with less.</h2>
+              <p>Residents are arriving later in life with more complex needs, while staffing shortages and administrative work reduce the time available for meaningful human care.</p>
             </div>
             <div className="day-grid">
               <article className="day-card">
-                <div className="day-icon"><Icon name="sun" /></div>
-                <span>Morning</span>
-                <h3>Start the day with confidence</h3>
-                <p>Gentle check-ins, medication reminders, weather, and a friendly conversation to begin the day.</p>
-                <div className="quote-bubble">“It’s sunny today. Shall we open the curtains?”</div>
+                <div className="day-icon"><Icon name="heart" /></div>
+                <span>Resident complexity</span>
+                <h3>Needs are increasing</h3>
+                <p>Social isolation, missed medications and meals, and subtle changes in wellbeing can compound before teams have the opportunity to respond.</p>
+                <div className="stat-bubble"><strong>6 risks</strong><span>addressed through proactive daily engagement</span></div>
               </article>
               <article className="day-card featured">
-                <div className="day-icon"><Icon name="message" /></div>
-                <span>Throughout the day</span>
-                <h3>Conversation and connection</h3>
-                <p>Engaging chats, favorite music, family updates, and thoughtful prompts that encourage activity.</p>
-                <div className="quote-bubble">“Sarah sent a photo from the garden. Would you like to hear her message?”</div>
+                <div className="day-icon"><Icon name="calendar" /></div>
+                <span>Staff capacity</span>
+                <h3>Administration absorbs care time</h3>
+                <p>Routine calls, emails, check-ins, and documentation can pull staff away from the moments where their expertise and empathy matter most.</p>
+                <div className="stat-bubble"><strong>34–36%</strong><span>of long-term care staff time can be spent on administration</span></div>
               </article>
               <article className="day-card">
-                <div className="day-icon"><Icon name="moon" /></div>
-                <span>Evening</span>
-                <h3>Reassurance when it matters</h3>
-                <p>A calming presence at night, with routine reminders and simple ways to reach trusted people.</p>
-                <div className="quote-bubble">“Your front door is locked. Everything is all set for the night.”</div>
+                <div className="day-icon"><Icon name="shield" /></div>
+                <span>Reactive models</span>
+                <h3>Too many tools wait for an emergency</h3>
+                <p>Most existing solutions respond after an event. Care organizations need a scalable way to support routines and surface changes earlier.</p>
+                <div className="stat-bubble"><strong>24/7</strong><span>proactive support between human interactions</span></div>
               </article>
             </div>
           </div>
         </section>
 
-        <section className="section feature-section" id="features">
+        <section className="section feature-section" id="solution">
           <div className="container feature-grid">
             <div className="feature-copy">
-              <span className="section-kicker light">Intelligence with empathy</span>
-              <h2>Care that feels personal, because it is.</h2>
-              <p>Every interaction is shaped around the individual—their routines, interests, relationships, and preferences.</p>
+              <span className="section-kicker light">The Amethyst Companion</span>
+              <h2>Continuous support between human touchpoints.</h2>
+              <p>Amethyst combines an easy-to-use voice companion with screenings, reminders, voice biomarkers, and care-team analytics.</p>
               <ul className="check-list">
-                <li><span><Icon name="check" size={16} /></span><div><strong>Natural conversation</strong><small>Easy, unhurried voice interaction—no commands to memorize.</small></div></li>
-                <li><span><Icon name="check" size={16} /></span><div><strong>Personalized over time</strong><small>Learns preferences and routines to provide more relevant support.</small></div></li>
-                <li><span><Icon name="check" size={16} /></span><div><strong>Meaningful connection</strong><small>Helps families share moments, messages, and reassurance.</small></div></li>
+                <li><span><Icon name="check" size={16} /></span><div><strong>Voice-enabled daily support</strong><small>Natural conversation, routine prompts, medication reminders, and social engagement.</small></div></li>
+                <li><span><Icon name="check" size={16} /></span><div><strong>Proactive wellbeing visibility</strong><small>Structured check-ins and voice signals help teams identify meaningful changes.</small></div></li>
+                <li><span><Icon name="check" size={16} /></span><div><strong>One scalable care layer</strong><small>Consistent resident engagement that extends staff reach across rooms, wings, and sites.</small></div></li>
               </ul>
             </div>
             <div className="connected-visual">
               <div className="signal-ring signal-ring-one" />
               <div className="signal-ring signal-ring-two" />
               <div className="connected-device-card">
-                <span className="asset-label">At home</span>
+                <span className="asset-label">Resident room</span>
                 <img src="/amethyst-assets/device.png" alt="Amethyst Care Companion device" />
-                <strong>Simple for the person receiving care.</strong>
+                <strong>Simple, screen-free engagement for every resident.</strong>
               </div>
-              <div className="phone-asset">
-                <span className="asset-label">For family</span>
-                <img src="/amethyst-assets/iphone-rebecca.png" alt="Phone notification showing that a family member is doing well" />
+              <div className="care-dashboard">
+                <div className="care-dashboard-head">
+                  <div><small>Community overview</small><strong>Resident wellbeing</strong></div>
+                  <span><i /> Live</span>
+                </div>
+                <div className="care-summary">
+                  <div><strong>42</strong><small>Residents engaged</small></div>
+                  <div><strong>94%</strong><small>Routines completed</small></div>
+                </div>
+                <div className="resident-row">
+                  <span className="resident-avatar">MC</span>
+                  <div><strong>Margaret C.</strong><small>Daily check-in complete</small></div>
+                  <b>Stable</b>
+                </div>
+                <div className="resident-row attention">
+                  <span className="resident-avatar">JR</span>
+                  <div><strong>James R.</strong><small>Meal routine changed</small></div>
+                  <b>Review</b>
+                </div>
+                <div className="resident-row">
+                  <span className="resident-avatar">EL</span>
+                  <div><strong>Elaine L.</strong><small>Medication confirmed</small></div>
+                  <b>Stable</b>
+                </div>
               </div>
               <div className="connection-note">
                 <span><Icon name="shield" size={17} /></span>
-                <div><strong>Reassurance without intrusion</strong><small>Meaningful updates help trusted family stay connected.</small></div>
+                <div><strong>Visibility that supports action</strong><small>Give teams a clearer picture between scheduled interactions.</small></div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section organizations" id="organizations">
+        <section className="section organizations" id="outcomes">
           <div className="container">
             <div className="org-grid">
               <div className="org-image">
@@ -265,36 +286,38 @@ function App() {
                   src="https://images.unsplash.com/photo-1762955911235-adeb8838dcf1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
                   alt="An older adult enjoying a quiet activity in a comfortable care setting"
                 />
-                <div className="image-note"><strong>One companion.</strong><span>A wider circle of care.</span></div>
+                <div className="image-note"><strong>Human care remains essential.</strong><span>Amethyst helps it go further.</span></div>
               </div>
               <div className="org-copy">
-                <span className="section-kicker">For care organizations</span>
-                <h2>Extend your team&apos;s care beyond every visit.</h2>
-                <p>Amethyst helps senior living and healthcare organizations deliver more consistent engagement, surface meaningful wellbeing signals, and give staff more time for human care.</p>
+                <span className="section-kicker">Operational and care outcomes</span>
+                <h2>Improve resident experience. Scale meaningful engagement.</h2>
+                <p>Amethyst supports better daily structure, medication compliance, meal routines, motivation, and social interaction—while helping organizations deliver more consistent support at a predictable, scalable cost.</p>
                 <div className="metric-row">
-                  <div><strong>24/7</strong><span>Companionship &amp; support</span></div>
-                  <div><strong>1 view</strong><span>Actionable care insights</span></div>
-                  <div><strong>Zero</strong><span>New screens for residents</span></div>
+                  <div><strong>24/7</strong><span>Resident engagement opportunities</span></div>
+                  <div><strong>8 weeks</strong><span>Research pilot evaluation</span></div>
+                  <div><strong>Up to $4,390</strong><span>Potential annual savings per individual*</span></div>
                 </div>
-                <a className="button button-outline" href="#contact">Explore for your organization <Icon name="arrow" size={18} /></a>
+                <a className="button button-outline" href="#contact">Build your pilot case <Icon name="arrow" size={18} /></a>
+                <small className="metric-note">*Deck estimate based on an approximately $100/month subscription equivalent. Actual pricing and savings may vary.</small>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section privacy" id="about">
+        <section className="section privacy" id="deployment">
           <div className="container privacy-grid">
-            <div className="privacy-mark"><Icon name="lock" size={36} /><span /></div>
+            <div className="privacy-mark"><Icon name="calendar" size={36} /><span /></div>
             <div>
-              <span className="section-kicker light">Trust, built in</span>
-              <h2>Private by design.<br />Respectful by default.</h2>
+              <span className="section-kicker light">Simple deployment</span>
+              <h2>From installation<br />to insight.</h2>
             </div>
             <div className="privacy-copy">
-              <p>Amethyst is built to support independence, never to intrude. Clear consent, transparent controls, and rigorous data safeguards are central to every experience.</p>
+              <p>Start with a focused 90-day pilot. We provide the hardware, onboarding, seven-day support, and analytics needed to evaluate impact in your care environment.</p>
               <div className="privacy-points">
-                <span><Icon name="check" size={15} /> Clear consent</span>
-                <span><Icon name="check" size={15} /> Secure by design</span>
-                <span><Icon name="check" size={15} /> Individual control</span>
+                <span><Icon name="check" size={15} /> Install devices</span>
+                <span><Icon name="check" size={15} /> Configure resident profiles</span>
+                <span><Icon name="check" size={15} /> Begin engagement</span>
+                <span><Icon name="check" size={15} /> Monitor the dashboard</span>
               </div>
             </div>
           </div>
@@ -302,13 +325,13 @@ function App() {
 
         <section className="section final-cta" id="contact">
           <div className="container cta-inner">
-            <div className="cta-orb"><Icon name="heart" size={28} /></div>
-            <span className="section-kicker">A more connected kind of care</span>
-            <h2>Let&apos;s make every day feel a little less alone.</h2>
-            <p>See how Amethyst can support the people you care for.</p>
+            <div className="cta-orb"><Icon name="spark" size={28} /></div>
+            <span className="section-kicker">90-day pilot programs available</span>
+            <h2>See what continuous engagement could change across your organization.</h2>
+            <p>Evaluate Amethyst with your residents, your workflows, and the outcomes that matter to your team.</p>
             <div className="cta-actions">
-              <a className="button" href="mailto:hello@amethystcare.com?subject=Amethyst%20demo%20request">Request a demo <Icon name="arrow" size={18} /></a>
-              <a className="button button-quiet" href="mailto:hello@amethystcare.com"><Icon name="phone" size={18} /> Talk to our team</a>
+              <a className="button" href="mailto:rebecca.mcmanus@amethystcare.ie?subject=Amethyst%2090-day%20pilot">Start a pilot conversation <Icon name="arrow" size={18} /></a>
+              <a className="button button-quiet" href="mailto:rebecca.mcmanus@amethystcare.ie"><Icon name="phone" size={18} /> Contact our team</a>
             </div>
           </div>
         </section>
@@ -316,12 +339,12 @@ function App() {
 
       <footer>
         <div className="container footer-top">
-          <div className="footer-brand"><Logo /><p>Thoughtful technology for better aging.</p></div>
-          <div className="footer-links"><strong>Product</strong><a href="#how-it-works">How it works</a><a href="#features">Capabilities</a><a href="#organizations">For organizations</a></div>
-          <div className="footer-links"><strong>Company</strong><a href="#about">About</a><a href="#contact">Contact</a><a href="#contact">Careers</a></div>
-          <div className="footer-links"><strong>Resources</strong><a href="#about">Privacy</a><a href="#contact">Support</a><a href="#contact">Accessibility</a></div>
+          <div className="footer-brand"><Logo /><p>AI voice technology for proactive senior care.</p></div>
+          <div className="footer-links"><strong>Solution</strong><a href="#solution">Capabilities</a><a href="#outcomes">Outcomes</a><a href="#deployment">Deployment</a></div>
+          <div className="footer-links"><strong>Organizations</strong><a href="#contact">Hospitals</a><a href="#contact">Senior living</a><a href="#contact">Care providers</a></div>
+          <div className="footer-links"><strong>Get started</strong><a href="#contact">90-day pilot</a><a href="mailto:rebecca.mcmanus@amethystcare.ie">Contact</a><a href="#deployment">Implementation</a></div>
         </div>
-        <div className="container footer-bottom"><span>© 2025 Amethyst Care. All rights reserved.</span><span>Made with care for older adults and those who support them.</span></div>
+        <div className="container footer-bottom"><span>© 2026 Amethyst Care. All rights reserved.</span><span>Helping care organizations extend the reach of human care.</span></div>
       </footer>
     </div>
   )
