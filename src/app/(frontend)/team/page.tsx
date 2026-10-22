@@ -2,51 +2,60 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-const team = [
+interface TeamProfile {
+  name: string
+  role: string
+  image: string
+  linkedin: string
+  bio?: string
+}
+
+const team: TeamProfile[] = [
   {
     name: "Rebecca McManus",
     role: "CEO & Founder",
     image: "/amethyst-assets/team/rebecca-headshot.jpeg",
+    linkedin: "https://www.linkedin.com/in/rebecca-mcmanus-59344a77/",
     bio: "Rebecca founded Amethyst Care after caring for both of her parents and seeing how often existing care technologies fell short in everyday use. Tools for medication management, activity reporting, and reminders still depended on screens and fine motor skills, making them difficult or impossible for many people living with reduced mobility to use independently. She started Amethyst Care to create a more accessible, voice-first approach—supporting daily routines and social connection while giving care teams better visibility into meaningful changes in wellbeing.",
   },
   {
     name: "Hesham Gibriel",
     role: "Head of AI",
     image: "/amethyst-assets/team/hesham-headshot.jpeg",
-    bio: "Leads AI development, focusing on building intelligent systems that improve communication and accessibility for care environments.",
+    linkedin: "https://www.linkedin.com/in/hesham-gibriel-6239501b3/",
   },
   {
     name: "Milad Fartash",
     role: "Head of Technology Development",
     image: "/amethyst-assets/team/milad-headshot.jpeg",
-    bio: "Oversees platform architecture, system development, and technical delivery across all Amethyst Care products.",
+    linkedin: "https://www.linkedin.com/in/milad-fartash-318b00208/",
   },
   {
     name: "Emmy Stinebruner",
     role: "Product Manager",
     image: "/amethyst-assets/team/emmy-headshot.jpeg",
-    bio: "Leads product design and roadmap, ensuring solutions meet the real-world needs of patients and care providers.",
+    linkedin: "https://www.linkedin.com/in/emmy-stinebruner-8a876b252/",
   },
   {
     name: "Niall O’Kelly",
     role: "CFO",
     image: "/amethyst-assets/team/niall-headshot.jpeg",
-    bio: "Manages financial strategy, funding, and operations to support sustainable company growth and investment readiness.",
+    linkedin: "https://www.linkedin.com/in/niall-o-kelly-119ba35b/",
   },
 ]
 
-const advisors = [
+const advisors: TeamProfile[] = [
   {
     name: "Prof. Vinny Wade",
     role: "Advisor",
     image: "/amethyst-assets/team/vinny-headshot.jpeg",
-    bio: "Provides guidance on research, innovation strategy, and academic collaboration in AI and data-driven healthcare systems.",
+    linkedin: "https://www.linkedin.com/in/vincentwade/",
   },
   {
     name: "Sean McLaughlin",
     role: "Advisor",
     image: "/amethyst-assets/team/sean-headshot.jpeg",
-    bio: "Advises on healthcare systems, operational strategy, and scaling digital health solutions in clinical environments.",
+    linkedin: "https://www.linkedin.com/in/se%C3%A1n-mcloughlin/",
   },
 ]
 
@@ -122,7 +131,15 @@ export default function TeamPage() {
                   <div className="team-card-copy">
                     <span>{member.role}</span>
                     <h3>{member.name}</h3>
-                    <p>{member.bio}</p>
+                    {member.bio && <p>{member.bio}</p>}
+                    <a
+                      className="linkedin-link"
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View LinkedIn profile <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </article>
               ))}
@@ -149,7 +166,14 @@ export default function TeamPage() {
                   <div>
                     <span>{advisor.role}</span>
                     <h3>{advisor.name}</h3>
-                    <p>{advisor.bio}</p>
+                    <a
+                      className="linkedin-link linkedin-link-light"
+                      href={advisor.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View LinkedIn profile <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </article>
               ))}
