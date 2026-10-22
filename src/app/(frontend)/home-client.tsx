@@ -713,6 +713,11 @@ function App() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Amethyst Care. All rights reserved.</span>
+          <div className="footer-legal">
+            <a href="/terms-of-service">Terms of Service</a>
+            <a href="/terms-of-use">Terms of Use</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+          </div>
           <span>
             Helping care organizations extend the reach of human care.
           </span>

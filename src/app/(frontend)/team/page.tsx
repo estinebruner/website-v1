@@ -243,6 +243,11 @@ export default function TeamPage() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Amethyst Care. All rights reserved.</span>
+          <div className="footer-legal">
+            <Link href="/terms-of-service">Terms of Service</Link>
+            <Link href="/terms-of-use">Terms of Use</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+          </div>
           <span>Helping care organizations extend the reach of human care.</span>
         </div>
       </footer>
