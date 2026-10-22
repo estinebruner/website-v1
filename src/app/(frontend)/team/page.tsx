@@ -64,12 +64,14 @@ const advisors: TeamProfile[] = [
     role: "Advisor",
     image: "/amethyst-assets/team/vinny-headshot.jpeg",
     linkedin: "https://www.linkedin.com/in/vincentwade/",
+    bio: "Professor of Computer Science at Trinity College Dublin and Co-Founder and Director of the ADAPT Centre. Vinny has supported multiple successful spinouts, including SoapBox Labs, which exited in 2023.",
   },
   {
     name: "Sean McLaughlin",
     role: "Advisor",
     image: "/amethyst-assets/team/sean-headshot.jpeg",
     linkedin: "https://www.linkedin.com/in/se%C3%A1n-mcloughlin/",
+    bio: "Chief product manager with more than 15 years of experience building and scaling digital products. Sean was CEO of ResHub, which exited in 2024.",
   },
 ]
 
@@ -181,6 +183,7 @@ export default function TeamPage() {
                   <div>
                     <span>{advisor.role}</span>
                     <h3>{advisor.name}</h3>
+                    {advisor.bio && <p>{advisor.bio}</p>}
                     <a
                       className="linkedin-link linkedin-link-light"
                       href={advisor.linkedin}
