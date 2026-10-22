@@ -1,10 +1,1 @@
-{
-  "description": "Designed for older adults, this healthtech platform enhances companionship through a speaker/mic system, promoting social interaction and well-being.",
-  "robots": {
-    "index": false
-  },
-  "accessibility": {
-    "addBypassLinks": false,
-    "ignoreReducedMotion": false
-  }
-}
+{}
