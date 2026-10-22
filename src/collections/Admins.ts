@@ -1,9 +1,9 @@
-import type { Access, CollectionConfig } from 'payload'
+import type { Access, CollectionConfig } from "payload"
 
-const isPayloadAdmin: Access = ({ req }) => req.user?.collection === 'admins'
+const isPayloadAdmin: Access = ({ req }) => req.user?.collection === "admins"
 
 export const Admins: CollectionConfig = {
-  slug: 'admins',
+  slug: "admins",
   access: {
     create: () => false,
     delete: isPayloadAdmin,
@@ -11,7 +11,7 @@ export const Admins: CollectionConfig = {
     update: isPayloadAdmin,
   },
   admin: {
-    useAsTitle: 'email',
+    useAsTitle: "email",
   },
   auth: true,
   fields: [

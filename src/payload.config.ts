@@ -1,13 +1,13 @@
-import path from 'path'
-import { buildFigmaConfig } from '@payloadcms/figma'
-import { mcpPlugin } from '@payloadcms/plugin-mcp'
-import { en as adminLanguage } from '@payloadcms/translations/languages/en'
-import { fileURLToPath } from 'url'
-import { Admins } from './collections/Admins'
-import { Media } from './collections/Media'
-import { Folders } from './collections/Folders'
-import { Tags } from './collections/Tags'
-import { Posts } from './collections/Posts'
+import path from "path"
+import { buildFigmaConfig } from "@payloadcms/figma"
+import { mcpPlugin } from "@payloadcms/plugin-mcp"
+import { en as adminLanguage } from "@payloadcms/translations/languages/en"
+import { fileURLToPath } from "url"
+import { Admins } from "./collections/Admins"
+import { Media } from "./collections/Media"
+import { Folders } from "./collections/Folders"
+import { Tags } from "./collections/Tags"
+import { Posts } from "./collections/Posts"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,8 +19,8 @@ export default buildFigmaConfig({
     dashboard: {
       widgets: [],
       defaultLayout: [
-        { widgetSlug: 'activity', width: 'full' },
-        { widgetSlug: 'collections', width: 'full' },
+        { widgetSlug: "activity", width: "full" },
+        { widgetSlug: "collections", width: "full" },
       ],
     },
     importMap: {
@@ -28,17 +28,17 @@ export default buildFigmaConfig({
     },
   },
   i18n: {
-    fallbackLanguage: 'en',
-    supportedLanguages: { 'en': adminLanguage },
+    fallbackLanguage: "en",
+    supportedLanguages: { en: adminLanguage },
   },
   collections: [Admins, Media, Folders, Tags, Posts],
   localization: {
-    locales: [{ code: 'en', label: 'English' }],
+    locales: [{ code: "en", label: "English" }],
     fallback: true,
-    defaultLocale: 'en',
+    defaultLocale: "en",
   },
   typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+    outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   plugins: [mcpPlugin({})],
   figma: {},

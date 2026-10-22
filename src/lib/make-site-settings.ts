@@ -1,4 +1,4 @@
-import rawSiteSettings from '../../.figma/make/site.json'
+import rawSiteSettings from "../../.figma/make/site.json"
 
 export type MakeSiteSettings = {
   title?: string
@@ -30,5 +30,5 @@ export type MakeSiteSettings = {
 export const makeSiteSettings = rawSiteSettings as MakeSiteSettings
 
 export function sanitizeHtmlAttribute(value: string | undefined): string {
-  return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
+  return value?.replace(/[^a-zA-Z0-9_-]/g, "") || ""
 }
