@@ -10,6 +10,20 @@ interface TeamProfile {
   bio?: string
 }
 
+function LinkedInIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+    >
+      <path d="M6.5 8.25H3.25V21H6.5V8.25ZM4.88 3A1.88 1.88 0 1 0 4.88 6.75 1.88 1.88 0 0 0 4.88 3ZM21 13.7c0-3.84-2.05-5.63-4.78-5.63a4.14 4.14 0 0 0-3.73 2.05V8.25H9.25V21h3.24v-6.31c0-1.66.32-3.27 2.38-3.27 2.03 0 2.05 1.9 2.05 3.38V21H21v-7.3Z" />
+    </svg>
+  )
+}
+
 const team: TeamProfile[] = [
   {
     name: "Rebecca McManus",
@@ -137,8 +151,9 @@ export default function TeamPage() {
                       href={member.linkedin}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`View ${member.name} on LinkedIn`}
                     >
-                      View LinkedIn profile <span aria-hidden="true">↗</span>
+                      <LinkedInIcon />
                     </a>
                   </div>
                 </article>
@@ -171,8 +186,9 @@ export default function TeamPage() {
                       href={advisor.linkedin}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`View ${advisor.name} on LinkedIn`}
                     >
-                      View LinkedIn profile <span aria-hidden="true">↗</span>
+                      <LinkedInIcon />
                     </a>
                   </div>
                 </article>
