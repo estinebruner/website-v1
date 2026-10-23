@@ -699,7 +699,6 @@ function App() {
           </div>
           <div className="footer-links">
             <strong>Get started</strong>
-            <a href="/contact">90-day pilot</a>
             <a href="/contact">Contact us</a>
             <a href="#deployment">Implementation</a>
           </div>
