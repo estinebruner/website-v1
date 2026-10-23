@@ -231,7 +231,7 @@ export default function TeamPage() {
           </div>
           <div className="footer-links">
             <strong>About Us</strong>
-            <a href="/team">Our team</a>
+            <a href="/team">Our Team</a>
           </div>
           <div className="footer-links">
             <strong>Get Started</strong>
