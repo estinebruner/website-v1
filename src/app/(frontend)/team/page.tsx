@@ -225,20 +225,18 @@ export default function TeamPage() {
             <p>AI voice technology for proactive senior care.</p>
           </div>
           <div className="footer-links">
-            <strong>Solution</strong>
-            <Link href="/#solution">Capabilities</Link>
-            <Link href="/#outcomes">Outcomes</Link>
-            <Link href="/#deployment">Deployment</Link>
+            <strong>Our Solution</strong>
+            <a href="#solution">Features</a>
+            <a href="#outcomes">Outcomes</a>
           </div>
           <div className="footer-links">
-            <strong>Company</strong>
-            <Link href="/team">Our team</Link>
-            <Link href="/contact">Contact</Link>
+            <strong>About Us</strong>
+            <a href="/team">Our team</a>
           </div>
           <div className="footer-links">
-            <strong>Get started</strong>
-            <Link href="/contact">90-day pilot</Link>
-            <a href="mailto:info@amethystcare.ie">info@amethystcare.ie</a>
+            <strong>Get Started</strong>
+            <a href="#deployment">Deployment</a>
+            <a href="/contact">Contact us</a>
           </div>
         </div>
         <div className="container footer-bottom">
