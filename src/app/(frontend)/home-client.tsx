@@ -688,7 +688,7 @@ function App() {
             <p>AI voice technology for proactive senior care.</p>
           </div>
           <div className="footer-links">
-            <strong>Solution</strong>
+            <strong>Our Solution</strong>
             <a href="#solution">Features</a>
             <a href="#outcomes">Outcomes</a>
           </div>
