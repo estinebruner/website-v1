@@ -689,7 +689,7 @@ function App() {
           </div>
           <div className="footer-links">
             <strong>Solution</strong>
-            <a href="#solution">Capabilities</a>
+            <a href="#solution">Featu</a>
             <a href="#outcomes">Outcomes</a>
           </div>
           <div className="footer-links">
