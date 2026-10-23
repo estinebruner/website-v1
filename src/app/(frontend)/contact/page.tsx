@@ -92,7 +92,6 @@ export default function ContactPage() {
             <div className="contact-card-heading">
               <span>Start a conversation</span>
               <h2 id="contact-form-title">Tell us how we can help.</h2>
-            
             </div>
             <ContactForm />
           </section>
