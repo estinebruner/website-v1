@@ -92,7 +92,7 @@ export default function ContactPage() {
             <div className="contact-card-heading">
               <span>Start a conversation</span>
               <h2 id="contact-form-title">Tell us how we can help.</h2>
-              <p>Fields marked by the browser as required must be completed.</p>
+            
             </div>
             <ContactForm />
           </section>
