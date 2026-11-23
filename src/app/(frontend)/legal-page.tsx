@@ -1,4 +1,4 @@
-import Link from "next/link"
+import SiteHeader from "./site-header"
 
 export default function LegalPage({
   title,
@@ -9,17 +9,7 @@ export default function LegalPage({
 }) {
   return (
     <div className="legal-page">
-      <header className="contact-header">
-        <div className="nav-wrap">
-          <Link className="logo" href="/" aria-label="Amethyst Care home">
-            <img src="/amethyst-assets/amethyst-logo.png" alt="" />
-            <span>Amethyst Care</span>
-          </Link>
-          <Link className="button button-small" href="/">
-            Back to home
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="legal-main">
         <div className="container legal-card">
           <span className="section-kicker">Amethyst Care legal</span>

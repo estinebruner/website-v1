@@ -1,6 +1,10 @@
 "use client"
 
+import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useState } from "react"
+import SiteFooter from "./site-footer"
+import SiteHeader from "./site-header"
 
 type IconName = "arrow" | "calendar" | "check" | "family" | "heart" | "lock" | "message" | "moon" | "phone" | "shield" | "spark" | "sun" | "voice"
 
@@ -92,17 +96,7 @@ function Icon({ name, size = 20 }: IconProps) {
   )
 }
 
-function Logo() {
-  return (
-    <a className="logo" href="/" aria-label="Amethyst Care home">
-      <img src="/amethyst-assets/amethyst-logo.png" alt="" />
-      <span>Amethyst Care</span>
-    </a>
-  )
-}
-
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [activePartner, setActivePartner] = useState(0)
   const [partnerCyclePaused, setPartnerCyclePaused] = useState(false)
   const [activePortalView, setActivePortalView] = useState(0)
@@ -179,44 +173,7 @@ function App() {
 
   return (
     <div className="site-shell" id="top">
-      <header className="site-header">
-        <div className="nav-wrap">
-          <Logo />
-          <nav
-            className={menuOpen ? "nav-links open" : "nav-links"}
-            aria-label="Main navigation"
-          >
-            <a href="#challenges" onClick={() => setMenuOpen(false)}>
-              Why Amethyst Care
-            </a>
-            <a href="#solution" onClick={() => setMenuOpen(false)}>
-              Solution
-            </a>
-            <a href="#outcomes" onClick={() => setMenuOpen(false)}>
-              Outcomes
-            </a>
-            <a href="/team" onClick={() => setMenuOpen(false)}>
-              Team
-            </a>
-            <a href="#deployment" onClick={() => setMenuOpen(false)}>
-              Deployment
-            </a>
-          </nav>
-          <a className="button button-small nav-cta" href="/contact">
-            Start a pilot <Icon name="arrow" size={17} />
-          </a>
-          <button
-            className="menu-button"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero section">
@@ -235,12 +192,12 @@ function App() {
                 touchpoints—without proportionally increasing staffing.
               </p>
               <div className="hero-actions">
-                <a className="button" href="/contact">
+                <Link className="button" href="/contact">
                   Explore a 90-day pilot <Icon name="arrow" size={18} />
-                </a>
-                <a className="text-link" href="#solution">
-                  <span className="play-icon">▶</span> See the solution
-                </a>
+                </Link>
+                <Link className="text-link" href="/chatbot-demo">
+                  <span className="play-icon">▶</span> Preview the conversation
+                </Link>
               </div>
               <div className="trust-row">
                 <div>
@@ -272,17 +229,22 @@ function App() {
               aria-label="The Amethyst Care Companion device"
             >
               <div className="photo-card">
-                <img
+                <Image
                   src="https://images.unsplash.com/photo-1758686254563-5c5ab338c8b9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
                   alt="An older woman smiling comfortably in her living room"
+                  width={1200}
+                  height={900}
+                  priority
                 />
               </div>
               <div className="device-wrap">
                 <div className="device-aura" />
-                <img
+                <Image
                   className="device-image"
                   src="/amethyst-assets/device.png"
                   alt="The Amethyst Care Companion speaker and microphone device"
+                  width={460}
+                  height={430}
                 />
                 <div className="device-shadow" />
               </div>
@@ -357,7 +319,12 @@ function App() {
                       aria-label={`Show ${partner.name}`}
                       aria-pressed={activePartner === index}
                     >
-                      <img src={partner.src} alt={partner.name} />
+                      <Image
+                        src={partner.src}
+                        alt={partner.name}
+                        width={240}
+                        height={100}
+                      />
                     </button>
                   )
                 })}
@@ -534,10 +501,12 @@ function App() {
                   <p>Amethyst Care Portal</p>
                 </div>
                 <div className="portal-screen" role="tabpanel">
-                  <img
+                  <Image
                     key={portalViews[activePortalView].src}
                     src={portalViews[activePortalView].src}
                     alt={`${portalViews[activePortalView].name} view in the Amethyst Care portal`}
+                    width={1280}
+                    height={720}
                   />
                 </div>
                 <div className="portal-caption">
@@ -551,7 +520,12 @@ function App() {
                 </div>
               </div>
               <div className="portal-device-badge">
-                <img src="/amethyst-assets/device.png" alt="" />
+                <Image
+                  src="/amethyst-assets/device.png"
+                  alt=""
+                  width={132}
+                  height={132}
+                />
                 <div>
                   <strong>
                     From resident interaction to operational insight
@@ -567,9 +541,11 @@ function App() {
           <div className="container">
             <div className="org-grid">
               <div className="org-image">
-                <img
+                <Image
                   src="https://images.unsplash.com/photo-1762955911235-adeb8838dcf1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
                   alt="An older adult enjoying a quiet activity in a comfortable care setting"
+                  width={1200}
+                  height={1000}
                 />
                 <div className="image-note">
                   <strong>Human care remains essential.</strong>
@@ -603,9 +579,9 @@ function App() {
                     <span>Potential annual savings per individual*</span>
                   </div>
                 </div>
-                <a className="button button-outline" href="/contact">
+                <Link className="button button-outline" href="/contact">
                   Build your pilot case <Icon name="arrow" size={18} />
-                </a>
+                </Link>
                 <small className="metric-note">
                   *Deck estimate based on an approximately $100/month
                   subscription equivalent. Actual pricing and savings may vary.
@@ -653,6 +629,47 @@ function App() {
           </div>
         </section>
 
+        <section className="section customer-portal-cta">
+          <div className="container customer-portal-panel">
+            <div className="customer-portal-copy">
+              <span className="section-kicker light">
+                Already an Amethyst customer?
+              </span>
+              <h2>Your care network is one click away.</h2>
+              <p>
+                Access engagement trends, schedules, resident insights, and
+                device activity securely through the Amethyst Care Portal.
+              </p>
+              <a
+                className="button portal-button"
+                href="https://dashboard.amethystcareai.com/login"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Sign in to the customer portal <Icon name="arrow" size={18} />
+              </a>
+            </div>
+            <div className="customer-portal-visual">
+              <div className="portal-window">
+                <div className="portal-chrome">
+                  <span />
+                  <span />
+                  <span />
+                  <p>Amethyst Care Portal</p>
+                </div>
+                <div className="portal-screen">
+                  <Image
+                    src="/amethyst-assets/portal/analytics-overview.png"
+                    alt="Amethyst Care Portal network overview"
+                    width={1280}
+                    height={720}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="section final-cta" id="contact">
           <div className="container cta-inner">
             <div className="cta-orb">
@@ -670,50 +687,18 @@ function App() {
               workflows, and the outcomes that matter to your team.
             </p>
             <div className="cta-actions">
-              <a className="button" href="/contact">
+              <Link className="button" href="/contact">
                 Start a pilot conversation <Icon name="arrow" size={18} />
-              </a>
-              <a className="button button-quiet" href="/contact">
+              </Link>
+              <Link className="button button-quiet" href="/contact">
                 <Icon name="phone" size={18} /> Contact our team
-              </a>
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div className="container footer-top">
-          <div className="footer-brand">
-            <Logo />
-            <p>AI voice technology for proactive senior care.</p>
-          </div>
-          <div className="footer-links">
-            <strong>Our Solution</strong>
-            <a href="#solution">Features</a>
-            <a href="#outcomes">Outcomes</a>
-          </div>
-          <div className="footer-links">
-            <strong>About Us</strong>
-            <a href="/team">Our Team</a>
-          </div>
-          <div className="footer-links">
-            <strong>Get Started</strong>
-            <a href="#deployment">Deployment</a>
-            <a href="/contact">Contact Us</a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>© 2026 Amethyst Care. All rights reserved.</span>
-          <div className="footer-legal">
-            <a href="/terms-of-service">Terms of Service</a>
-            <a href="/terms-of-use">Terms of Use</a>
-            <a href="/privacy-policy">Privacy Policy</a>
-          </div>
-          <span>
-            Helping care organizations extend the reach of human care.
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import SiteFooter from "../site-footer"
+import SiteHeader from "../site-header"
 
 interface TeamProfile {
   name: string
@@ -84,34 +86,20 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <div className="team-page">
-      <header className="contact-header">
-        <div className="nav-wrap">
-          <Link className="logo" href="/" aria-label="Amethyst Care home">
-            <img src="/amethyst-assets/amethyst-logo.png" alt="" />
-            <span>Amethyst Care</span>
-          </Link>
-          <nav className="contact-nav" aria-label="Team page navigation">
-            <Link href="/#solution">Solution</Link>
-            <Link href="/#outcomes">Outcomes</Link>
-            <Link href="/#deployment">Deployment</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-          <Link className="button button-small" href="/contact">
-            Start a pilot
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="team-hero">
           <div className="team-hero-glow" />
           <div className="container team-hero-inner">
-            <span className="section-kicker">The people behind Amethyst Care</span>
+            <span className="section-kicker">
+              The people behind Amethyst Care
+            </span>
             <h1>Building technology around the realities of care.</h1>
             <p>
-              We bring together expertise in healthcare, artificial intelligence,
-              product development, research, and operations to help care teams
-              support older adults more consistently.
+              We bring together expertise in healthcare, artificial
+              intelligence, product development, research, and operations to
+              help care teams support older adults more consistently.
             </p>
           </div>
         </section>
@@ -123,15 +111,17 @@ export default function TeamPage() {
               <h2>One mission. Different disciplines.</h2>
               <p>
                 A multidisciplinary team developing the Amethyst Care Companion
-                and the tools care organizations need to put engagement data into
-                action.
+                and the tools care organizations need to put engagement data
+                into action.
               </p>
             </div>
 
             <div className="team-grid">
               {team.map((member, index) => (
                 <article
-                  className={index === 0 ? "team-card team-card-featured" : "team-card"}
+                  className={
+                    index === 0 ? "team-card team-card-featured" : "team-card"
+                  }
                   key={member.name}
                 >
                   <div className="team-photo">
@@ -140,7 +130,11 @@ export default function TeamPage() {
                       alt={`${member.name}, ${member.role} at Amethyst Care`}
                       width={800}
                       height={800}
-                      sizes={index === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 100vw, 33vw"}
+                      sizes={
+                        index === 0
+                          ? "(max-width: 760px) 100vw, 50vw"
+                          : "(max-width: 760px) 100vw, 33vw"
+                      }
                     />
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
@@ -215,40 +209,7 @@ export default function TeamPage() {
         </section>
       </main>
 
-      <footer>
-        <div className="container footer-top">
-          <div className="footer-brand">
-            <Link className="logo" href="/" aria-label="Amethyst Care home">
-              <img src="/amethyst-assets/amethyst-logo.png" alt="" />
-              <span>Amethyst Care</span>
-            </Link>
-            <p>AI voice technology for proactive senior care.</p>
-          </div>
-          <div className="footer-links">
-            <strong>Our Solution</strong>
-            <a href="#solution">Features</a>
-            <a href="#outcomes">Outcomes</a>
-          </div>
-          <div className="footer-links">
-            <strong>About Us</strong>
-            <a href="/team">Our Team</a>
-          </div>
-          <div className="footer-links">
-            <strong>Get Started</strong>
-            <a href="#deployment">Deployment</a>
-            <a href="/contact">Contact Us</a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>© 2026 Amethyst Care. All rights reserved.</span>
-          <div className="footer-legal">
-            <Link href="/terms-of-service">Terms of Service</Link>
-            <Link href="/terms-of-use">Terms of Use</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-          </div>
-          <span>Helping care organizations extend the reach of human care.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

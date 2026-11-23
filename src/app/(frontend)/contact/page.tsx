@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import ContactForm from "./contact-form"
+import SiteFooter from "../site-footer"
+import SiteHeader from "../site-header"
 
 export const metadata: Metadata = {
   title: "Contact Amethyst Care",
@@ -11,23 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="contact-page">
-      <header className="contact-header">
-        <div className="nav-wrap">
-          <Link className="logo" href="/" aria-label="Amethyst Care home">
-            <img src="/amethyst-assets/amethyst-logo.png" alt="" />
-            <span>Amethyst Care</span>
-          </Link>
-          <nav className="contact-nav" aria-label="Contact page navigation">
-            <Link href="/#solution">Solution</Link>
-            <Link href="/#outcomes">Outcomes</Link>
-            <Link href="/#deployment">Deployment</Link>
-            <Link href="/team">Team</Link>
-          </nav>
-          <Link className="button button-small" href="/">
-            Back to home
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="contact-main">
         <div className="contact-glow" />
@@ -98,19 +83,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <footer className="contact-footer">
-        <div className="container footer-bottom">
-          <span>© 2026 Amethyst Care. All rights reserved.</span>
-          <div className="footer-legal">
-            <Link href="/terms-of-service">Terms of Service</Link>
-            <Link href="/terms-of-use">Terms of Use</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-          </div>
-          <span>
-            Helping care organizations extend the reach of human care.
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
