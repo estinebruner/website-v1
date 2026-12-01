@@ -45,6 +45,7 @@ export default function SiteHeader() {
           <Link href="/case-studies">Case studies</Link>
           <Link href="/chatbot-demo">Our AI Companion</Link>
           <Link href="/team">Team</Link>
+          <Link href="/press">Press</Link>
         </nav>
 
         <Link className="button button-small header-cta" href="/contact">
@@ -62,6 +63,7 @@ export default function SiteHeader() {
             <Link href="/case-studies">Case studies</Link>
             <Link href="/chatbot-demo">Our AI Companion</Link>
             <Link href="/team">Team</Link>
+            <Link href="/press">Press</Link>
             <Link className="button button-small" href="/contact">
               Start a pilot
             </Link>

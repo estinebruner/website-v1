@@ -62,31 +62,32 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_408D056C".
+ * via the `definition` "LexicalNodes_EBBAF981".
  */
-export type LexicalNodes_408D056C =
+export type LexicalNodes_EBBAF981 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_408D056C>
+  | SerializedParagraphNode<LexicalNodes_EBBAF981>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_408D056C>
+  | SerializedQuoteNode<LexicalNodes_EBBAF981>
   | SerializedRelationshipNode<
       | 'admins'
       | 'folders'
       | 'tags'
       | 'posts'
+      | 'press-coverage'
       | 'payload-kv'
       | 'payload-locked-documents'
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_408D056C, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_408D056C, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_408D056C>
-  | SerializedListItemNode<LexicalNodes_408D056C>
-  | SerializedHeadingNode<LexicalNodes_408D056C>;
+  | SerializedAutoLinkNode<LexicalNodes_EBBAF981, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_EBBAF981, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_EBBAF981>
+  | SerializedListItemNode<LexicalNodes_EBBAF981>
+  | SerializedHeadingNode<LexicalNodes_EBBAF981>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -111,6 +112,7 @@ export interface Config {
     folders: Folder;
     tags: Tag;
     posts: Post;
+    'press-coverage': PressCoverage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -124,6 +126,7 @@ export interface Config {
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    'press-coverage': PressCoverageSelect<false> | PressCoverageSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -281,7 +284,7 @@ export interface Tag {
 export interface Post {
   id: string;
   title: string;
-  content?: LexicalRichText<LexicalNodes_408D056C> | null;
+  content?: LexicalRichText<LexicalNodes_EBBAF981> | null;
   createdBy?: {
     relationTo: 'admins';
     value: string | Admin;
@@ -292,6 +295,49 @@ export interface Post {
   } | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Add an article, YouTube appearance, podcast, or curated LinkedIn post. Publish to display it on /press. LinkedIn highlights are curated, not automatically synchronized.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-coverage".
+ */
+export interface PressCoverage {
+  id: string;
+  /**
+   * Use a short, accessible headline. Paraphrase external titles where appropriate.
+   */
+  title: string;
+  mediaType: 'article' | 'video' | 'podcast' | 'linkedin';
+  /**
+   * Publication, channel, podcast, or LinkedIn account name.
+   */
+  source: string;
+  /**
+   * Paste the original HTTPS article, video, episode, or LinkedIn post URL. No embed code is needed.
+   */
+  link: string;
+  summary?: string | null;
+  /**
+   * Original publication date, if known. Leave blank rather than guessing.
+   */
+  publicationDate?: string | null;
+  /**
+   * The newest featured article becomes the lead story.
+   */
+  featured?: boolean | null;
+  linkedinKind?: ('post' | 'repost') | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -336,6 +382,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: string | Post;
+      } | null)
+    | ({
+        relationTo: 'press-coverage';
+        value: string | PressCoverage;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -494,6 +544,25 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-coverage_select".
+ */
+export interface PressCoverageSelect<T extends boolean = true> {
+  title?: T;
+  mediaType?: T;
+  source?: T;
+  link?: T;
+  summary?: T;
+  publicationDate?: T;
+  featured?: T;
+  linkedinKind?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -575,7 +644,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'admins' | 'media' | 'folders' | 'tags' | 'posts';
+    relatedCollection: 'admins' | 'media' | 'folders' | 'tags' | 'posts' | 'press-coverage';
     where?:
       | {
           [k: string]: unknown;
@@ -597,7 +666,7 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags' | 'posts')[] | null;
+    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags' | 'posts' | 'press-coverage')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

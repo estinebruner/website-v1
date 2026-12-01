@@ -8,6 +8,7 @@ import { Media } from "./collections/Media"
 import { Folders } from "./collections/Folders"
 import { Tags } from "./collections/Tags"
 import { Posts } from "./collections/Posts"
+import { PressCoverage } from "./collections/PressCoverage"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -31,7 +32,7 @@ export default buildFigmaConfig({
     fallbackLanguage: "en",
     supportedLanguages: { en: adminLanguage },
   },
-  collections: [Admins, Media, Folders, Tags, Posts],
+  collections: [Admins, Media, Folders, Tags, Posts, PressCoverage],
   localization: {
     locales: [{ code: "en", label: "English" }],
     fallback: true,

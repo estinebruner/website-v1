@@ -28,6 +28,7 @@ export default function SiteFooter() {
           <Link href="/case-studies">Case studies</Link>
           <Link href="/chatbot-demo">Our AI Companion</Link>
           <Link href="/team">Our team</Link>
+          <Link href="/press">Press</Link>
           <Link href="/contact">Contact us</Link>
         </div>
         <div className="footer-links">
