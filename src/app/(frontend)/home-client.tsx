@@ -2,705 +2,179 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 
-type IconName = "arrow" | "calendar" | "check" | "family" | "heart" | "lock" | "message" | "moon" | "phone" | "shield" | "spark" | "sun" | "voice"
+const customers = [
+  { name: "Hospitals", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and identify gaps in engagement before the next clinical contact.", measure: "Evaluate: 30-day readmissions and follow-up completion" },
+  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support resident independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: resident engagement and staff time" },
+  { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "Give coordinators visibility between visits so teams can focus follow-up where it matters most.", measure: "Evaluate: care-plan follow-through and coordination time" },
+  { name: "Hospital at home", href: "/solutions/hospital-at-home", title: "Extend your pathway. Not your overhead.", text: "Reinforce recovery routines between clinical contacts and evaluate a repeatable model for distributed care.", measure: "Evaluate: pathway completion and unplanned transfers" },
+]
+const partners = [
+  ["tcd-logo.png", "Trinity College Dublin"],
+  ["enterprise-ireland.png", "Enterprise Ireland"],
+  ["eit-health.png", "EIT Health"],
+  ["adapt-logo.png", "ADAPT Centre"],
+  ["ohio-living.png", "Ohio Living"],
+  ["relate-care-logo.png", "RelateCare"],
+]
+const views = [
+  { name: "Network overview", file: "analytics-overview.png", description: "Bring engagement and device activity into one operational view across your care network." },
+  { name: "Engagement", file: "engagement-comparison.png", description: "Compare completed and missed interactions to inform where your team follows up." },
+  { name: "Schedules", file: "schedule-insights.png", description: "Review schedule activity and routine follow-through alongside your care workflows." },
+  { name: "Resident trends", file: "resident-trends.png", description: "Explore engagement patterns to support consistent delivery across communities." },
+]
+const action = "inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#373a94] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
+const kicker = "text-xs font-bold uppercase tracking-[0.16em] text-[#4447b2]"
+const heading = "text-3xl font-medium leading-tight tracking-tight md:text-4xl lg:text-5xl"
+const wrap = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
 
-interface IconProps {
-  name: IconName
-  size?: number
-}
-
-function Icon({ name, size = 20 }: IconProps) {
-  const paths: Record<IconName, React.ReactNode> = {
-    arrow: (
-      <>
-        <path d="M5 12h14" />
-        <path d="m13 6 6 6-6 6" />
-      </>
-    ),
-    calendar: (
-      <>
-        <path d="M6 2v4M18 2v4M3 9h18" />
-        <rect x="3" y="4" width="18" height="17" rx="3" />
-        <path d="M8 14h3M8 17h6" />
-      </>
-    ),
-    check: <path d="m5 12 4 4L19 6" />,
-    family: (
-      <>
-        <circle cx="9" cy="8" r="3" />
-        <circle cx="17" cy="9" r="2.5" />
-        <path d="M3 20c.5-4 2.5-6 6-6s5.5 2 6 6M15 15c3.2-.4 5.2 1.3 6 4.5" />
-      </>
-    ),
-    heart: (
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-    ),
-    lock: (
-      <>
-        <rect x="4" y="10" width="16" height="11" rx="2" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
-      </>
-    ),
-    message: (
-      <>
-        <path d="M21 14a4 4 0 0 1-4 4H9l-6 3V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" />
-        <path d="M8 10h.01M12 10h.01M16 10h.01" />
-      </>
-    ),
-    moon: (
-      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
-    ),
-    phone: (
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z" />
-    ),
-    shield: (
-      <>
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-        <path d="m9 12 2 2 4-5" />
-      </>
-    ),
-    spark: (
-      <path d="m12 3-1.2 4.2a5 5 0 0 1-3.5 3.5L3 12l4.3 1.2a5 5 0 0 1 3.5 3.5L12 21l1.2-4.3a5 5 0 0 1 3.5-3.5L21 12l-4.3-1.3a5 5 0 0 1-3.5-3.5Z" />
-    ),
-    sun: (
-      <>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </>
-    ),
-    voice: (
-      <>
-        <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" />
-      </>
-    ),
-  }
-
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      height={size}
-      viewBox="0 0 24 24"
-      width={size}
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-    >
-      {paths[name]}
-    </svg>
+function ProductImage({ src, alt, className = "", priority = false }: { src: string; alt: string; className?: string; priority?: boolean }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return (
+    <div className={`grid min-h-32 place-items-center bg-indigo-50 p-6 text-center text-sm text-slate-700 ${className}`}>
+      <svg className="mb-3 h-10 w-10 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="5" y="3" width="14" height="18" rx="4" /><path d="M9 9v6m3-8v10m3-8v6" /></svg>
+      {alt}
+    </div>
   )
+  return <Image src={src} alt={alt} width={1280} height={900} priority={priority} className={className} onError={() => setFailed(true)} />
 }
 
-function App() {
-  const [activePartner, setActivePartner] = useState(0)
-  const [partnerCyclePaused, setPartnerCyclePaused] = useState(false)
-  const [activePortalView, setActivePortalView] = useState(0)
-
-  const partners = [
-    {
-      src: "/amethyst-assets/partners/tcd-logo.png",
-      name: "Trinity College Dublin",
-      type: "Research partner",
-    },
-    {
-      src: "/amethyst-assets/partners/enterprise-ireland.png",
-      name: "Enterprise Ireland",
-      type: "Innovation partner",
-    },
-    {
-      src: "/amethyst-assets/partners/eit-health.png",
-      name: "EIT Health",
-      type: "Healthcare innovation",
-    },
-    {
-      src: "/amethyst-assets/partners/adapt-logo.png",
-      name: "ADAPT Centre",
-      type: "AI research partner",
-    },
-    {
-      src: "/amethyst-assets/partners/ohio-living.png",
-      name: "Ohio Living",
-      type: "Senior living partner",
-    },
-    {
-      src: "/amethyst-assets/partners/relate-care-logo.png",
-      name: "RelateCare",
-      type: "Care delivery partner",
-    },
-  ]
-
-  const portalViews = [
-    {
-      name: "Network overview",
-      src: "/amethyst-assets/portal/analytics-overview.png",
-      description:
-        "Filter performance by date, clinic, patient, and device across your care network.",
-    },
-    {
-      name: "Engagement",
-      src: "/amethyst-assets/portal/engagement-comparison.png",
-      description:
-        "Compare completed and missed engagements alongside clinic activity and resources.",
-    },
-    {
-      name: "Schedules",
-      src: "/amethyst-assets/portal/schedule-insights.png",
-      description:
-        "Understand schedule categories, interaction volume, and engagement over time.",
-    },
-    {
-      name: "Resident trends",
-      src: "/amethyst-assets/portal/resident-trends.png",
-      description:
-        "Explore resident demographics, schedule performance, and engagement channels.",
-    },
-  ]
-
-  useEffect(() => {
-    if (partnerCyclePaused) return
-
-    const cycle = window.setInterval(() => {
-      setActivePartner((current) => (current + 1) % partners.length)
-    }, 2400)
-
-    return () => window.clearInterval(cycle)
-  }, [partnerCyclePaused, partners.length])
-
+export default function HomePage() {
+  const [view, setView] = useState(0)
   return (
-    <div className="site-shell" id="top">
+    <div className="overflow-x-hidden bg-white text-[#191c36]">
       <SiteHeader />
-
       <main>
-        <section className="hero section">
-          <div className="hero-glow" />
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <div className="eyebrow">
-                <Icon name="spark" size={16} /> AI voice technology for
-                proactive senior care
-              </div>
-              <h1>Extend your care team&apos;s reach—every hour of the day.</h1>
-              <p className="hero-lede">
-                The Amethyst Care Companion helps hospitals and senior living
-                providers deliver continuous engagement, routine support, and
-                actionable wellbeing visibility between human
-                touchpoints—without proportionally increasing staffing.
+        <section className="relative border-b border-indigo-100 bg-[linear-gradient(120deg,#ffffff_25%,#eef0ff_100%)] pb-16 pt-36 lg:pb-24 lg:pt-44">
+          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16`}>
+            <div className="min-w-0">
+              <p className={kicker}>Built for value-based care</p>
+              <h1 className="mt-6 max-w-2xl text-5xl font-medium leading-[1.07] tracking-[-0.045em] md:text-6xl lg:text-[68px]">
+                Better outcomes.<br /><span className="text-[#4c4fcb]">Beyond the<br className="hidden lg:block" /> point of care.</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
+                We enable value-based care by connecting everyday engagement to
+                better-informed decisions. Help your organization address avoidable
+                readmissions, strengthen care-plan follow-through, and extend team capacity.
               </p>
-              <div className="hero-actions">
-                <Link className="button" href="/contact">
-                  Explore a 90-day pilot <Icon name="arrow" size={18} />
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                <Link className={action} href="/contact">Discuss your care priorities <span aria-hidden="true">→</span></Link>
+                <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#373a94] focus-visible:ring-2" href="/case-studies">Explore our approach ↗</Link>
+              </div>
+              <p className="mt-8 border-t border-indigo-100 pt-5 text-sm text-slate-600">For health systems, senior living, and care organizations.</p>
+            </div>
+            <div className="relative min-w-0">
+              <div className="rounded-xl border border-indigo-100 bg-white p-5 shadow-[0_24px_70px_-30px_#6066a0] md:p-7">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-4 text-xs font-semibold text-slate-600">
+                  <span>AMETHYST CARE COMPANION</span><span className="text-[#4447b2]">DEVICE + PLATFORM</span>
+                </div>
+                <div className="relative grid min-h-72 place-items-center bg-[radial-gradient(ellipse,#e6e8ff_0%,#ffffff_68%)] md:min-h-80">
+                  <ProductImage priority src="/amethyst-assets/device.png" alt="Amethyst Care Companion voice device, connected to the care-team platform" className="h-72 w-full object-contain mix-blend-multiply" />
+                </div>
+                <div className="grid grid-cols-3 gap-3 border-t border-slate-100 pt-5 text-center text-xs font-semibold text-slate-600">
+                  <span>Engage</span><span>Understand</span><span>Inform action</span>
+                </div>
+              </div>
+              <div className="relative ml-8 mt-[-12px] rounded-lg border border-indigo-100 bg-[#24264f] p-5 text-white shadow-xl md:ml-16">
+                <p className="text-xs font-semibold uppercase tracking-widest text-indigo-100">From interaction to insight</p>
+                <p className="mt-2 text-base">A connected view of care between visits.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-slate-100 py-9">
+          <div className={wrap}>
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-600">Our care, research & innovation ecosystem</p>
+            <div className="mt-7 grid grid-cols-3 items-center gap-7 lg:grid-cols-6 lg:gap-12">
+              {partners.map(([file, name]) => <ProductImage key={name} src={`/amethyst-assets/partners/${file}`} alt={name} className="h-14 w-full object-contain" />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 lg:py-28">
+          <div className={wrap}>
+            <div className="grid gap-7 lg:grid-cols-2 lg:gap-20">
+              <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Close the gap between care delivered and care followed.</h2></div>
+              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, rounds, and home visits. Amethyst gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
+            </div>
+            <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {[
+                ["01", "Address avoidable utilization", "Support discharge follow-through and recovery routines, with the goal of reducing preventable returns to higher-acuity care."],
+                ["02", "Extend workforce capacity", "Create a consistent engagement layer that complements your team and helps focus human follow-up."],
+                ["03", "Make value measurable", "Connect engagement insight with your own clinical and operational measures to evaluate the business case."],
+              ].map(([number, title, text]) => (
+                <article key={number} className="px-4 py-9 first:pl-0 lg:px-8">
+                  <span className="text-sm font-semibold text-[#4c4fcb]">{number} /</span><h3 className="mt-6 text-2xl font-medium">{title}</h3><p className="mt-4 text-base leading-relaxed text-slate-600">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#f5f6fc] py-20 lg:py-28">
+          <div className={wrap}>
+            <div className="max-w-2xl"><p className={kicker}>Your setting. Your priorities.</p><h2 className={`${heading} mt-4`}>Built around the outcomes your organization owns.</h2></div>
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {customers.map((customer) => (
+                <Link key={customer.name} href={customer.href} className="group flex min-w-0 flex-col rounded-lg border border-indigo-100 bg-white p-7 transition hover:border-indigo-500 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-indigo-600 lg:p-9">
+                  <span className={kicker}>{customer.name}</span><h3 className="mt-5 max-w-md text-2xl font-medium leading-tight lg:text-3xl">{customer.title}</h3>
+                  <p className="mb-7 mt-4 text-base leading-relaxed text-slate-600">{customer.text}</p>
+                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-slate-100 pt-5"><p className="text-sm text-slate-600">{customer.measure}</p><span aria-hidden="true" className="text-2xl text-[#4c4fcb] transition group-hover:translate-x-1">→</span></div>
                 </Link>
-                <Link className="text-link" href="/chatbot-demo">
-                  <span className="play-icon">▶</span> Preview the conversation
-                </Link>
-              </div>
-              <div className="trust-row">
-                <div>
-                  <Icon name="voice" size={19} />
-                  <span>
-                    <strong>24/7 engagement</strong>
-                    <small>Between staff touchpoints</small>
-                  </span>
-                </div>
-                <div>
-                  <Icon name="shield" size={19} />
-                  <span>
-                    <strong>Care team visibility</strong>
-                    <small>Signals that inform action</small>
-                  </span>
-                </div>
-                <div>
-                  <Icon name="spark" size={19} />
-                  <span>
-                    <strong>Simple deployment</strong>
-                    <small>Hardware and onboarding included</small>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="hero-visual"
-              aria-label="The Amethyst Care Companion device"
-            >
-              <div className="photo-card">
-                <Image
-                  src="https://images.unsplash.com/photo-1758686254563-5c5ab338c8b9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
-                  alt="An older woman smiling comfortably in her living room"
-                  width={1200}
-                  height={900}
-                  priority
-                />
-              </div>
-              <div className="device-wrap">
-                <div className="device-aura" />
-                <Image
-                  className="device-image"
-                  src="/amethyst-assets/device.png"
-                  alt="The Amethyst Care Companion speaker and microphone device"
-                  width={460}
-                  height={430}
-                />
-                <div className="device-shadow" />
-              </div>
-              <div className="speech-card">
-                <span className="speech-icon">
-                  <Icon name="voice" size={18} />
-                </span>
-                <p>
-                  “Good morning, Margaret. It&apos;s time for your medication.
-                  Shall I remind you after breakfast?”
-                </p>
-              </div>
-              <div className="status-pill">
-                <span /> Resident support active
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="partner-bar">
-          <div className="container">
-            <div className="partner-heading">
-              <span>Care and innovation partners</span>
-              <h2>Built alongside organizations advancing better care.</h2>
-            </div>
-            <div
-              className={
-                partnerCyclePaused ? "partner-logos paused" : "partner-logos"
-              }
-              onMouseEnter={() => setPartnerCyclePaused(true)}
-              onMouseLeave={() => setPartnerCyclePaused(false)}
-              onFocus={() => setPartnerCyclePaused(true)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                  setPartnerCyclePaused(false)
-                }
-              }}
-            >
-              <button
-                className="partner-arrow previous"
-                onClick={() =>
-                  setActivePartner(
-                    (activePartner - 1 + partners.length) % partners.length,
-                  )
-                }
-                type="button"
-                aria-label="Previous care partner"
-              >
-                <Icon name="arrow" size={18} />
-              </button>
-              <div className="partner-stage">
-                {partners.map((partner, index) => {
-                  const rawOffset =
-                    (index - activePartner + partners.length) % partners.length
-                  const offset =
-                    rawOffset > partners.length / 2
-                      ? rawOffset - partners.length
-                      : rawOffset
-                  const position =
-                    offset === 0
-                      ? "active"
-                      : offset < 0
-                        ? `before-${Math.abs(offset)}`
-                        : `after-${offset}`
-
-                  return (
-                    <button
-                      className={`partner-logo ${position}`}
-                      key={partner.name}
-                      onClick={() => setActivePartner(index)}
-                      type="button"
-                      aria-label={`Show ${partner.name}`}
-                      aria-pressed={activePartner === index}
-                    >
-                      <Image
-                        src={partner.src}
-                        alt={partner.name}
-                        width={240}
-                        height={100}
-                      />
-                    </button>
-                  )
-                })}
-              </div>
-              <button
-                className="partner-arrow next"
-                onClick={() =>
-                  setActivePartner((activePartner + 1) % partners.length)
-                }
-                type="button"
-                aria-label="Next care partner"
-              >
-                <Icon name="arrow" size={18} />
-              </button>
-            </div>
-            <div className="partner-cycle-status" aria-live="polite">
-              <span>
-                <strong>{partners[activePartner].name}</strong>
-                <small>{partners[activePartner].type}</small>
-              </span>
-              <div aria-hidden="true">
-                {partners.map((partner, index) => (
-                  <i
-                    className={activePartner === index ? "active" : ""}
-                    key={partner.name}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section intro" id="challenges">
-          <div className="container">
-            <div className="section-heading centered">
-              <span className="section-kicker">The growing challenge</span>
-              <h2>Care teams are being asked to do more with less.</h2>
-              <p>
-                Residents are arriving later in life with more complex needs,
-                while staffing shortages and administrative work reduce the time
-                available for meaningful human care.
-              </p>
-            </div>
-            <div className="day-grid">
-              <article className="day-card">
-                <div className="day-icon">
-                  <Icon name="heart" />
-                </div>
-                <span>Resident complexity</span>
-                <h3>Needs are increasing</h3>
-                <p>
-                  Social isolation, missed medications and meals, and subtle
-                  changes in wellbeing can compound before teams have the
-                  opportunity to respond.
-                </p>
-                <div className="stat-bubble">
-                  <strong>6 risks</strong>
-                  <span>addressed through proactive daily engagement</span>
-                </div>
-              </article>
-              <article className="day-card featured">
-                <div className="day-icon">
-                  <Icon name="calendar" />
-                </div>
-                <span>Staff capacity</span>
-                <h3>Administration absorbs care time</h3>
-                <p>
-                  Routine calls, emails, check-ins, and documentation can pull
-                  staff away from the moments where their expertise and empathy
-                  matter most.
-                </p>
-                <div className="stat-bubble">
-                  <strong>34–36%</strong>
-                  <span>
-                    of long-term care staff time can be spent on administration
-                  </span>
-                </div>
-              </article>
-              <article className="day-card">
-                <div className="day-icon">
-                  <Icon name="shield" />
-                </div>
-                <span>Reactive models</span>
-                <h3>Too many tools wait for an emergency</h3>
-                <p>
-                  Most existing solutions respond after an event. Care
-                  organizations need a scalable way to support routines and
-                  surface changes earlier.
-                </p>
-                <div className="stat-bubble">
-                  <strong>24/7</strong>
-                  <span>proactive support between human interactions</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="section feature-section" id="solution">
-          <div className="container feature-grid">
-            <div className="feature-copy">
-              <span className="section-kicker light">
-                The Amethyst Care Companion
-              </span>
-              <h2>Continuous support between human touchpoints.</h2>
-              <p>
-                The Amethyst Care Companion combines an easy-to-use voice
-                companion with screenings, reminders, voice biomarkers, and
-                care-team analytics.
-              </p>
-              <ul className="check-list">
-                <li>
-                  <span>
-                    <Icon name="check" size={16} />
-                  </span>
-                  <div>
-                    <strong>Voice-enabled daily support</strong>
-                    <small>
-                      Natural conversation, routine prompts, medication
-                      reminders, and social engagement.
-                    </small>
-                  </div>
-                </li>
-                <li>
-                  <span>
-                    <Icon name="check" size={16} />
-                  </span>
-                  <div>
-                    <strong>Proactive wellbeing visibility</strong>
-                    <small>
-                      Structured check-ins and voice signals help teams identify
-                      meaningful changes.
-                    </small>
-                  </div>
-                </li>
-                <li>
-                  <span>
-                    <Icon name="check" size={16} />
-                  </span>
-                  <div>
-                    <strong>One scalable care layer</strong>
-                    <small>
-                      Consistent resident engagement that extends staff reach
-                      across rooms, wings, and sites.
-                    </small>
-                  </div>
-                </li>
+        <section className="bg-[#23254e] py-20 text-white lg:py-28">
+          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">Operational visibility</p>
+              <h2 className={`${heading} mt-5`}>Turn everyday engagement into better-informed care.</h2>
+              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines. The care-team platform brings engagement patterns together—helping your organization see where follow-up may be needed.</p>
+              <ul className="mt-7 space-y-4 text-sm text-slate-200">
+                {["Review activity across sites and care populations", "Identify gaps in scheduled engagement", "Bring evidence to operational reviews"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
               </ul>
+              <Link href="/chatbot-demo" className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-indigo-300 underline-offset-8 focus-visible:ring-2">Explore the conversation preview →</Link>
             </div>
-            <div className="portal-showcase">
-              <div
-                className="portal-tabs"
-                role="tablist"
-                aria-label="Care portal views"
-              >
-                {portalViews.map((view, index) => (
-                  <button
-                    className={activePortalView === index ? "active" : ""}
-                    key={view.name}
-                    onClick={() => setActivePortalView(index)}
-                    role="tab"
-                    type="button"
-                    aria-selected={activePortalView === index}
-                  >
-                    {view.name}
-                  </button>
-                ))}
+            <div className="min-w-0">
+              <div role="tablist" aria-label="Care platform views" className="mb-5 flex flex-wrap gap-2">
+                {views.map((item, index) => <button key={item.name} role="tab" aria-selected={view === index} aria-controls="platform-panel" id={`platform-tab-${index}`} onClick={() => setView(index)} className={`min-h-11 rounded-md border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-white ${view === index ? "border-indigo-100 bg-indigo-100 text-[#24264f]" : "border-indigo-300/40 text-slate-200 hover:bg-indigo-900"}`}>{item.name}</button>)}
               </div>
-              <div className="portal-window">
-                <div className="portal-chrome">
-                  <span />
-                  <span />
-                  <span />
-                  <p>Amethyst Care Portal</p>
-                </div>
-                <div className="portal-screen" role="tabpanel">
-                  <Image
-                    key={portalViews[activePortalView].src}
-                    src={portalViews[activePortalView].src}
-                    alt={`${portalViews[activePortalView].name} view in the Amethyst Care portal`}
-                    width={1280}
-                    height={720}
-                  />
-                </div>
-                <div className="portal-caption">
-                  <span>
-                    <Icon name="shield" size={17} />
-                  </span>
-                  <div>
-                    <strong>{portalViews[activePortalView].name}</strong>
-                    <small>{portalViews[activePortalView].description}</small>
-                  </div>
-                </div>
+              <div id="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${view}`} className="overflow-hidden rounded-lg bg-white text-slate-800 shadow-2xl">
+                <div className="border-b border-slate-200 bg-slate-100 px-5 py-3 text-xs font-semibold text-slate-600">AMETHYST CARE / {views[view].name}</div>
+                <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} in the Amethyst Care platform`} className="aspect-video w-full object-cover object-top" />
+                <p className="border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-600">{views[view].description}</p>
               </div>
-              <div className="portal-device-badge">
-                <Image
-                  src="/amethyst-assets/device.png"
-                  alt=""
-                  width={132}
-                  height={132}
-                />
-                <div>
-                  <strong>
-                    From resident interaction to operational insight
-                  </strong>
-                  <small>One connected care engagement system</small>
-                </div>
-              </div>
+              <p className="mt-4 text-xs leading-relaxed text-slate-300">Platform screens shown for illustration. Engagement insight complements professional judgment; it is not an emergency monitoring service.</p>
             </div>
           </div>
         </section>
 
-        <section className="section organizations" id="outcomes">
-          <div className="container">
-            <div className="org-grid">
-              <div className="org-image">
-                <Image
-                  src="https://images.unsplash.com/photo-1762955911235-adeb8838dcf1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200"
-                  alt="An older adult enjoying a quiet activity in a comfortable care setting"
-                  width={1200}
-                  height={1000}
-                />
-                <div className="image-note">
-                  <strong>Human care remains essential.</strong>
-                  <span>The Amethyst Care Companion helps it go further.</span>
-                </div>
-              </div>
-              <div className="org-copy">
-                <span className="section-kicker">
-                  Operational and care outcomes
-                </span>
-                <h2>
-                  Improve resident experience. Scale meaningful engagement.
-                </h2>
-                <p>
-                  The Amethyst Care Companion supports better daily structure,
-                  medication compliance, meal routines, motivation, and social
-                  interaction—while helping organizations deliver more
-                  consistent support at a predictable, scalable cost.
-                </p>
-                <div className="metric-row">
-                  <div>
-                    <strong>24/7</strong>
-                    <span>Resident engagement opportunities</span>
-                  </div>
-                  <div>
-                    <strong>8 weeks</strong>
-                    <span>Research pilot evaluation</span>
-                  </div>
-                  <div>
-                    <strong>Up to $4,390</strong>
-                    <span>Potential annual savings per individual*</span>
-                  </div>
-                </div>
-                <Link className="button button-outline" href="/contact">
-                  Build your pilot case <Icon name="arrow" size={18} />
-                </Link>
-                <small className="metric-note">
-                  *Deck estimate based on an approximately $100/month
-                  subscription equivalent. Actual pricing and savings may vary.
-                </small>
-              </div>
+        <section className="py-20 lg:py-28">
+          <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-24`}>
+            <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href="/contact" className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
+            <div className="divide-y divide-indigo-100 border-y border-indigo-100">
+              {[
+                ["Agree the outcome", "Choose the cohort, establish a baseline, and define measures such as readmissions, follow-through, or coordination time."],
+                ["Deploy around your workflow", "Align device onboarding, engagement schedules, and review responsibilities with your care model."],
+                ["Evaluate before scaling", "Review platform activity alongside your organization’s outcome data and staff feedback."],
+              ].map(([title, text], index) => <article key={title} className="flex gap-5 py-7"><span className="pt-1 text-sm font-semibold text-[#4c4fcb]">0{index + 1}</span><div><h3 className="text-xl font-medium">{title}</h3><p className="mt-3 text-base leading-relaxed text-slate-600">{text}</p></div></article>)}
+              <p className="pt-5 text-sm leading-relaxed text-slate-600">Clinical and financial outcomes depend on the care setting and implementation. Reduction in readmissions or costs is an evaluation objective, not a guaranteed result.</p>
             </div>
           </div>
         </section>
 
-        <section className="section privacy" id="deployment">
-          <div className="container privacy-grid">
-            <div className="privacy-mark">
-              <Icon name="calendar" size={36} />
-              <span />
-            </div>
-            <div>
-              <span className="section-kicker light">Simple deployment</span>
-              <h2>
-                From installation
-                <br />
-                to insight.
-              </h2>
-            </div>
-            <div className="privacy-copy">
-              <p>
-                Start with a focused 90-day pilot. We provide the hardware,
-                onboarding, seven-day support, and analytics needed to evaluate
-                impact in your care environment.
-              </p>
-              <div className="privacy-points">
-                <span>
-                  <Icon name="check" size={15} /> Install devices
-                </span>
-                <span>
-                  <Icon name="check" size={15} /> Configure resident profiles
-                </span>
-                <span>
-                  <Icon name="check" size={15} /> Begin engagement
-                </span>
-                <span>
-                  <Icon name="check" size={15} /> Monitor the dashboard
-                </span>
-              </div>
-            </div>
-          </div>
+        <section className="border-y border-indigo-100 bg-[#f1f2fe] py-14">
+          <div className={`${wrap} flex flex-col justify-between gap-7 lg:flex-row lg:items-center`}><div><p className={kicker}>Current customers</p><h2 className="mt-3 text-3xl font-medium">Your care network. One connected view.</h2><p className="mt-3 text-base text-slate-600">Access your organization’s schedules, engagement trends, and device activity.</p></div><a href="https://dashboard.amethystcareai.com/login" target="_blank" rel="noreferrer" className={action}>Sign in to the customer portal ↗</a></div>
         </section>
-
-        <section className="section customer-portal-cta">
-          <div className="container customer-portal-panel">
-            <div className="customer-portal-copy">
-              <span className="section-kicker light">
-                Already an Amethyst customer?
-              </span>
-              <h2>Your care network is one click away.</h2>
-              <p>
-                Access engagement trends, schedules, resident insights, and
-                device activity securely through the Amethyst Care Portal.
-              </p>
-              <a
-                className="button portal-button"
-                href="https://dashboard.amethystcareai.com/login"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Sign in to the customer portal <Icon name="arrow" size={18} />
-              </a>
-            </div>
-            <div className="customer-portal-visual">
-              <div className="portal-window">
-                <div className="portal-chrome">
-                  <span />
-                  <span />
-                  <span />
-                  <p>Amethyst Care Portal</p>
-                </div>
-                <div className="portal-screen">
-                  <Image
-                    src="/amethyst-assets/portal/analytics-overview.png"
-                    alt="Amethyst Care Portal network overview"
-                    width={1280}
-                    height={720}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section final-cta" id="contact">
-          <div className="container cta-inner">
-            <div className="cta-orb">
-              <Icon name="spark" size={28} />
-            </div>
-            <span className="section-kicker">
-              90-day pilot programs available
-            </span>
-            <h2>
-              See what continuous engagement could change across your
-              organization.
-            </h2>
-            <p>
-              Evaluate the Amethyst Care Companion with your residents, your
-              workflows, and the outcomes that matter to your team.
-            </p>
-            <div className="cta-actions">
-              <Link className="button" href="/contact">
-                Start a pilot conversation <Icon name="arrow" size={18} />
-              </Link>
-              <Link className="button button-quiet" href="/contact">
-                <Icon name="phone" size={18} /> Contact our team
-              </Link>
-            </div>
-          </div>
-        </section>
+        <section className="py-20 text-center lg:py-28"><div className={`${wrap} max-w-3xl`}><p className={kicker}>Let’s talk about value</p><h2 className={`${heading} mt-5`}>Better care starts with your organization’s priorities.</h2><p className="mt-6 text-lg text-slate-600">Tell us what you need to improve. We’ll build the evaluation around it.</p><Link href="/contact" className={`${action} mt-8`}>Talk to our team →</Link></div></section>
       </main>
-
       <SiteFooter />
     </div>
   )
 }
-
-export default App

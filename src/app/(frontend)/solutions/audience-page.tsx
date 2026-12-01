@@ -46,7 +46,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           <div className="container audience-challenge-grid">
             <div>
               <span className="section-kicker">The opportunity</span>
-              <h2>Care cannot stop between human touchpoints.</h2>
+              <h2>Better outcomes depend on what happens between contacts.</h2>
             </div>
             <p>{audience.challenge}</p>
           </div>
@@ -56,7 +56,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           <div className="container">
             <div className="section-heading centered">
               <span className="section-kicker">Built for your care model</span>
-              <h2>One simple companion. A stronger layer of support.</h2>
+              <h2>Clinical priorities. Operational value.</h2>
             </div>
             <div className="benefit-grid">
               {audience.benefits.map((benefit, index) => (
@@ -97,7 +97,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
         <section className="section audience-outcomes">
           <div className="container outcomes-panel">
             <div>
-              <span className="section-kicker">The potential impact</span>
+              <span className="section-kicker">Your evaluation scorecard</span>
               <h2>{audience.outcomeTitle}</h2>
             </div>
             <ul>
@@ -111,6 +111,11 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
             <Link className="button" href="/contact">
               Build your pilot case <span aria-hidden="true">→</span>
             </Link>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Measures are proposed evaluation objectives, not demonstrated or guaranteed
+              improvements. Clinical and financial impact must be assessed using your
+              organization’s data and implementation context.
+            </p>
           </div>
         </section>
       </main>

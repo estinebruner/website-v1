@@ -19,7 +19,7 @@ export default function ContactPage() {
         <div className="container contact-grid">
           <section className="contact-intro">
             <span className="section-kicker">Contact Amethyst Care</span>
-            <h1>Let&apos;s extend the reach of your care team.</h1>
+            <h1>Let&apos;s build your value-based care case.</h1>
             <p>
               Tell us about your organization, the population you serve, and the
               outcomes you want to improve. We&apos;ll help you explore the
@@ -34,8 +34,8 @@ export default function ContactPage() {
                 <div>
                   <strong>Discuss your priorities</strong>
                   <small>
-                    Resident engagement, care-plan adherence, operational
-                    efficiency, or a combination.
+                    Avoidable readmissions, care-plan follow-through, workforce
+                    capacity, and the measures your organization owns.
                   </small>
                 </div>
               </div>
@@ -46,7 +46,7 @@ export default function ContactPage() {
                 <div>
                   <strong>Shape a focused pilot</strong>
                   <small>
-                    Define the resident group, timeline, workflows, and success
+                    Define the care population, baseline, workflows, and success
                     measures together.
                   </small>
                 </div>

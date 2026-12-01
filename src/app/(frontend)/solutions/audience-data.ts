@@ -12,24 +12,24 @@ export interface Audience {
 export const audiences = {
   hospitals: {
     eyebrow: "For hospitals",
-    title: "Extend support beyond the bedside.",
+    title: "Make fewer avoidable readmissions your next care objective.",
     description:
-      "Give older patients a simple voice-based companion for routine prompts, orientation, and connection—while helping clinical teams see engagement patterns between in-person touchpoints.",
+      "Strengthen discharge follow-through, support care-plan adherence, and give clinical leaders visibility between contacts. Build a value-based care evaluation around unplanned utilization and care continuity.",
     challenge:
       "Busy wards and constrained teams make it difficult to provide frequent, consistent non-clinical check-ins. Discharge transitions can also leave patients without the structure they relied on in hospital.",
     benefits: [
       {
-        title: "Consistent patient engagement",
+        title: "Address preventable returns",
         description:
-          "Voice-led check-ins and prompts support orientation, routines, and social connection throughout the day.",
+          "Reinforce medication and recovery routines after discharge, with fewer avoidable readmissions as a measurable pilot objective—not a guaranteed result.",
       },
       {
-        title: "Visibility between rounds",
+        title: "Focus clinical capacity",
         description:
-          "Engagement and schedule trends give teams another source of context for prioritising human attention.",
+          "Use gaps in scheduled engagement to inform follow-up priorities and evaluate coordination time alongside existing workflows.",
       },
       {
-        title: "A smoother transition home",
+        title: "Strengthen care continuity",
         description:
           "Maintain familiar routines and reminders as patients move from inpatient care into supported recovery.",
       },
@@ -55,33 +55,33 @@ export const audiences = {
       },
     ],
     outcomeTitle:
-      "Support the moments that fall between clinical interventions.",
+      "Evaluate impact against the measures your health system owns.",
     outcomes: [
-      "More opportunities for meaningful daily engagement",
-      "Consistent routine prompts without adding another screen",
-      "A scalable support layer across beds, wards, and pathways",
+      "30-day readmissions and unplanned care utilization",
+      "Post-discharge follow-up and care-plan follow-through",
+      "Staff coordination time and operational fit",
     ],
   },
   "senior-living": {
     eyebrow: "For independent & assisted living",
-    title: "Make every day feel more connected and supported.",
+    title: "Scale quality of care. Protect team capacity.",
     description:
-      "The Amethyst Care Companion provides residents with accessible conversation, reminders, and everyday structure while giving care teams a clearer view of engagement across the community.",
+      "Support resident independence and consistent service delivery across your communities. Give leadership the engagement visibility needed to evaluate resident experience, team workload, and a scalable operating model.",
     challenge:
       "Residents are arriving with more complex needs while staffing pressure and administrative work reduce the time available for sustained one-to-one engagement.",
     benefits: [
       {
-        title: "Companionship at any hour",
+        title: "Strengthen resident experience",
         description:
           "Natural voice interaction creates more opportunities for conversation, encouragement, and connection.",
       },
       {
-        title: "Everyday routine support",
+        title: "Support independence",
         description:
           "Medication, meal, activity, and appointment prompts help residents maintain structure and independence.",
       },
       {
-        title: "Community-wide insight",
+        title: "Improve operational consistency",
         description:
           "The care portal helps teams review engagement, schedules, and resident-level trends across rooms and sites.",
       },
@@ -106,33 +106,33 @@ export const audiences = {
           "Review the pilot with your care team and build the case for wider deployment.",
       },
     ],
-    outcomeTitle: "Help human care reach further across your community.",
+    outcomeTitle: "Build the case for quality and sustainable growth.",
     outcomes: [
-      "24/7 opportunities for resident engagement",
-      "More consistent support for meals, medication, and activities",
-      "A predictable model that can scale across locations",
+      "Resident engagement and experience feedback",
+      "Routine follow-through and staff workload",
+      "Consistency of delivery across communities",
     ],
   },
   homecare: {
     eyebrow: "For homecare organizations",
-    title: "Stay present between home visits.",
+    title: "Make every visit more informed. Every care hour count.",
     description:
-      "Support clients with conversation, routine prompts, and proactive check-ins between scheduled visits, while giving care coordinators a clearer picture of day-to-day engagement.",
+      "Give your homecare organization visibility between visits, strengthen care-plan follow-through, and help coordinators direct human attention where it can add the most value.",
     challenge:
       "Homecare teams have limited visibility between visits. Small changes in routine, motivation, or social engagement can be difficult to see until they begin to affect wellbeing.",
     benefits: [
       {
-        title: "Continuity between visits",
+        title: "Close gaps in care delivery",
         description:
           "A familiar voice companion reinforces agreed routines and provides support when a carer is not in the home.",
       },
       {
-        title: "Accessible by design",
+        title: "Support consistent adoption",
         description:
           "Voice interaction avoids the complexity of touchscreens, apps, and small controls for older clients.",
       },
       {
-        title: "Actionable coordination",
+        title: "Use coordination time effectively",
         description:
           "Portal trends can help coordinators focus follow-up where human attention may have the greatest value.",
       },
@@ -157,33 +157,33 @@ export const audiences = {
           "Review engagement across clients and use insight to guide follow-up.",
       },
     ],
-    outcomeTitle: "Add a dependable layer of support around every visit.",
+    outcomeTitle: "Measure value across a distributed client population.",
     outcomes: [
-      "Reinforcement of care-plan routines at home",
-      "More social interaction for people living alone",
-      "Scalable visibility across a distributed client base",
+      "Care-plan follow-through between visits",
+      "Coordinator time spent on routine follow-up",
+      "Client engagement and service experience",
     ],
   },
   "hospital-at-home": {
     eyebrow: "For hospital at home",
-    title: "Bring structure and reassurance into recovery at home.",
+    title: "Extend acute care pathways without extending overhead.",
     description:
-      "Complement remote clinical care with voice-based routine support, check-ins, and engagement that help older patients feel connected throughout an at-home care episode.",
+      "Support care delivery outside the hospital with consistent recovery routines and engagement visibility. Evaluate pathway completion, unplanned transfers, and the operational effort required to scale.",
     challenge:
       "Hospital-at-home pathways need more than remote observations. Patients also need clear routines, regular reassurance, and accessible support between clinical contacts.",
     benefits: [
       {
-        title: "Recovery routine support",
+        title: "Strengthen pathway completion",
         description:
           "Timed prompts help reinforce medication, meals, hydration, appointments, and agreed daily activities.",
       },
       {
-        title: "A low-friction interface",
+        title: "Reduce participation barriers",
         description:
           "Patients can engage naturally by voice without learning another app or managing a screen.",
       },
       {
-        title: "Connected pathway insight",
+        title: "Support scalable operations",
         description:
           "Engagement trends can add context to the operational view used by distributed care teams.",
       },
@@ -208,11 +208,11 @@ export const audiences = {
           "Review engagement data, staff experience, and patient feedback at the end of the pilot.",
       },
     ],
-    outcomeTitle: "Support confidence and consistency throughout at-home care.",
+    outcomeTitle: "Evaluate the pathway, not just the technology.",
     outcomes: [
-      "Clear routine prompts between virtual and in-person contacts",
-      "A familiar source of companionship during recovery",
-      "A repeatable engagement layer for distributed care delivery",
+      "Pathway completion and care-plan follow-through",
+      "Unplanned transfers and hospital utilization",
+      "Clinical coordination time per care episode",
     ],
   },
 } satisfies Record<string, Audience>

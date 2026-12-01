@@ -15,7 +15,7 @@ export default function SiteFooter() {
             />
             <span>Amethyst Care</span>
           </Link>
-          <p>AI voice technology for proactive senior care.</p>
+          <p>Connected engagement. Better-informed care.</p>
         </div>
         <div className="footer-links">
           <strong>Who we support</strong>
