@@ -48,7 +48,10 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <span className="section-kicker">The opportunity</span>
               <h2>Better outcomes depend on what happens between contacts.</h2>
             </div>
-            <p>{audience.challenge}</p>
+            <div className="min-w-0">
+              <p className="text-lg leading-relaxed text-slate-600">{audience.challenge}</p>
+              <p className="mt-6 border-l-4 border-indigo-600 bg-indigo-50 p-6 text-lg font-semibold leading-relaxed text-indigo-950">{audience.emphasis}</p>
+            </div>
           </div>
         </section>
 
@@ -67,6 +70,61 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-20 lg:py-28">
+          <div className="container">
+            <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Return on investment</p>
+            <h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight lg:text-5xl">Build the business case with your own numbers.</h2>
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {audience.roi.map(item => (
+                <article key={item.title} className="min-w-0 rounded-xl border border-indigo-100 bg-slate-50 p-7">
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-4 text-base leading-relaxed text-slate-600">{item.description}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-sm leading-relaxed text-slate-600">Agree the starting measures and review period before launch. Count each benefit once, distinguish potential savings from capacity released, and include all implementation and running costs. No fixed financial return is promised.</p>
+          </div>
+        </section>
+
+        {audience.hospitalAtHome && (
+          <section id="hospital-at-home" className="scroll-mt-10 bg-indigo-50 py-20 lg:py-28">
+            <div className="container grid gap-10 lg:grid-cols-2">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Hospital at home</p>
+                <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-5xl">Extend hospital care beyond the building.</h2>
+                <p className="mt-6 text-lg leading-relaxed text-slate-600">For hospitals delivering care at home, the Companion can reinforce recovery routines and maintain connection between clinical contacts. It complements your clinical service; it does not replace monitoring, professional judgment, or emergency response.</p>
+              </div>
+              <div className="rounded-xl border border-indigo-100 bg-white p-8">
+                <h3 className="text-2xl font-medium">The same buyer. A connected care model.</h3>
+                <p className="mt-5 text-base leading-relaxed text-slate-600">Introduce support before the patient leaves hospital, align prompts with the home-care plan, and define how your team reviews engagement. Evaluate safe completion of care at home, unplanned transfers, patient confidence, and staff time per episode.</p>
+                <p className="mt-5 text-base leading-relaxed text-slate-600">The ROI question is whether your hospital can support more care at home sustainably. Compare the full cost of delivery and clinical outcomes with the relevant alternative—not simply the cost of a bed day.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="bg-[#24264f] py-20 text-white lg:py-24">
+          <div className="container grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">Privacy & system fit</p>
+              <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-4xl">HIPAA and GDPR compliance belong in the deployment conversation.</h2>
+              <p className="mt-6 text-base leading-relaxed text-slate-200">Work with our team to review applicable HIPAA and GDPR requirements, data handling, access responsibilities, and required agreements before deployment. Compliance depends on the complete service and its use; this page is not a certification or a substitute for your organization’s privacy review.</p>
+            </div>
+            <div className="border-t border-indigo-300/30 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <h3 className="text-2xl font-medium">Connect with the systems you already use.</h3>
+              <p className="mt-5 text-base leading-relaxed text-slate-200">We can integrate with existing systems to support connected care and reduce disconnected workflows. We agree the scope, compatibility, data permissions, and implementation effort with your team—without assuming every connection is available out of the box.</p>
+              <Link href="/contact" className="mt-6 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-8 focus-visible:ring-2">Discuss integration and privacy requirements →</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-slate-50 py-16 lg:py-20">
+          <div className="container grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
+            <div><p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Funding & reimbursement</p><h2 className="mt-4 text-3xl font-medium leading-tight">Explore the reimbursement pathway.</h2></div>
+            <div><p className="text-lg leading-relaxed text-slate-600">{audience.reimbursement}</p><p className="mt-5 text-sm leading-relaxed text-slate-600">Coverage and eligibility must be confirmed by your billing, clinical, and compliance teams. No specific billing code, coverage decision, or payment is implied.</p></div>
           </div>
         </section>
 

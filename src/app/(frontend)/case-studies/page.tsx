@@ -17,7 +17,7 @@ const collaborations = [
     name: "Ohio Living",
     label: "Senior living collaboration",
     description:
-      "Working alongside senior living expertise to shape deployment around resident experience, team workflows, and practical care delivery.",
+      "Working alongside senior living expertise to shape deployment around patient experience, team workflows, and practical care delivery.",
   },
   {
     logo: "/amethyst-assets/partners/relate-care-logo.png",
@@ -59,7 +59,7 @@ export default function CaseStudiesPage() {
               <span className="section-kicker">Selected collaborations</span>
               <h2>From research question to operational insight.</h2>
               <p>
-                Every deployment is designed around a clear cohort, measurable
+                Every deployment is designed around a defined patient group, measurable
                 goals, and structured feedback from the people delivering and
                 receiving care.
               </p>

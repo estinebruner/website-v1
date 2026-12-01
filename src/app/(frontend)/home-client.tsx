@@ -7,10 +7,9 @@ import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 
 const customers = [
-  { name: "Hospitals", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and identify gaps in engagement before the next clinical contact.", measure: "Evaluate: 30-day readmissions and follow-up completion" },
-  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support resident independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: resident engagement and staff time" },
+  { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
+  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support patient independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: patient engagement and staff time" },
   { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "Give coordinators visibility between visits so teams can focus follow-up where it matters most.", measure: "Evaluate: care-plan follow-through and coordination time" },
-  { name: "Hospital at home", href: "/solutions/hospital-at-home", title: "Extend your pathway. Not your overhead.", text: "Reinforce recovery routines between clinical contacts and evaluate a repeatable model for distributed care.", measure: "Evaluate: pathway completion and unplanned transfers" },
 ]
 const partners = [
   ["tcd-logo.png", "Trinity College Dublin"],
@@ -24,7 +23,7 @@ const views = [
   { name: "Network overview", file: "analytics-overview.png", description: "Bring engagement and device activity into one operational view across your care network." },
   { name: "Engagement", file: "engagement-comparison.png", description: "Compare completed and missed interactions to inform where your team follows up." },
   { name: "Schedules", file: "schedule-insights.png", description: "Review schedule activity and routine follow-through alongside your care workflows." },
-  { name: "Resident trends", file: "resident-trends.png", description: "Explore engagement patterns to support consistent delivery across communities." },
+  { name: "Patient trends", file: "resident-trends.png", description: "Explore engagement patterns to support consistent delivery across communities." },
 ]
 const action = "inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#373a94] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
 const kicker = "text-xs font-bold uppercase tracking-[0.16em] text-[#4447b2]"
@@ -99,7 +98,7 @@ export default function HomePage() {
           <div className={wrap}>
             <div className="grid gap-7 lg:grid-cols-2 lg:gap-20">
               <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Close the gap between care delivered and care followed.</h2></div>
-              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, rounds, and home visits. Amethyst gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
+              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, hospital contacts, and home visits. Amethyst gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
             </div>
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[
@@ -118,7 +117,7 @@ export default function HomePage() {
         <section className="bg-[#f5f6fc] py-20 lg:py-28">
           <div className={wrap}>
             <div className="max-w-2xl"><p className={kicker}>Your setting. Your priorities.</p><h2 className={`${heading} mt-4`}>Built around the outcomes your organization owns.</h2></div>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {customers.map((customer) => (
                 <Link key={customer.name} href={customer.href} className="group flex min-w-0 flex-col rounded-lg border border-indigo-100 bg-white p-7 transition hover:border-indigo-500 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-indigo-600 lg:p-9">
                   <span className={kicker}>{customer.name}</span><h3 className="mt-5 max-w-md text-2xl font-medium leading-tight lg:text-3xl">{customer.title}</h3>
@@ -160,7 +159,7 @@ export default function HomePage() {
             <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href="/contact" className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
             <div className="divide-y divide-indigo-100 border-y border-indigo-100">
               {[
-                ["Agree the outcome", "Choose the cohort, establish a baseline, and define measures such as readmissions, follow-through, or coordination time."],
+                ["Agree the outcome", "Choose the patient group, record your starting measures, and define goals such as fewer readmissions, stronger follow-through, or less coordination time."],
                 ["Deploy around your workflow", "Align device onboarding, engagement schedules, and review responsibilities with your care model."],
                 ["Evaluate before scaling", "Review platform activity alongside your organization’s outcome data and staff feedback."],
               ].map(([title, text], index) => <article key={title} className="flex gap-5 py-7"><span className="pt-1 text-sm font-semibold text-[#4c4fcb]">0{index + 1}</span><div><h3 className="text-xl font-medium">{title}</h3><p className="mt-3 text-base leading-relaxed text-slate-600">{text}</p></div></article>)}

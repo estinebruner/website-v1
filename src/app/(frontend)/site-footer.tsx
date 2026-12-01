@@ -19,10 +19,9 @@ export default function SiteFooter() {
         </div>
         <div className="footer-links">
           <strong>Who we support</strong>
-          <Link href="/solutions/hospitals">Hospitals</Link>
+          <Link href="/solutions/hospitals">Hospitals & hospital at home</Link>
           <Link href="/solutions/senior-living">Senior living</Link>
           <Link href="/solutions/homecare">Homecare</Link>
-          <Link href="/solutions/hospital-at-home">Hospital at home</Link>
         </div>
         <div className="footer-links">
           <strong>Explore</strong>

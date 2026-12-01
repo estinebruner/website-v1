@@ -1,9 +1,18 @@
+interface ValuePoint {
+  title: string
+  description: string
+}
+
 export interface Audience {
   eyebrow: string
   title: string
   description: string
   challenge: string
-  benefits: Array<{ title: string; description: string }>
+  emphasis: string
+  benefits: ValuePoint[]
+  roi: ValuePoint[]
+  reimbursement: string
+  hospitalAtHome?: boolean
   workflow: Array<{ number: string; title: string; description: string }>
   outcomeTitle: string
   outcomes: string[]
@@ -11,208 +20,106 @@ export interface Audience {
 
 export const audiences = {
   hospitals: {
-    eyebrow: "For hospitals",
-    title: "Make fewer avoidable readmissions your next care objective.",
+    eyebrow: "For hospitals & health systems",
+    title: "Better recovery. Fewer avoidable returns.",
     description:
-      "Strengthen discharge follow-through, support care-plan adherence, and give clinical leaders visibility between contacts. Build a value-based care evaluation around unplanned utilization and care continuity.",
+      "Support patients from discharge through recovery at home. Amethyst helps hospitals reinforce care instructions, maintain everyday connection, and focus follow-up—with fewer avoidable readmissions and lower cost of care as key evaluation goals.",
     challenge:
-      "Busy wards and constrained teams make it difficult to provide frequent, consistent non-clinical check-ins. Discharge transitions can also leave patients without the structure they relied on in hospital.",
+      "When hospital care ends, patients still need support with medication, meals, appointments, and daily routines. Stretched teams cannot check in with every patient as often as they would like.",
+    emphasis:
+      "Discharge transitions can leave patients without the structure they relied on in hospital. This is a critical opportunity to reinforce recovery instructions and maintain connection before small gaps become bigger problems.",
+    hospitalAtHome: true,
     benefits: [
-      {
-        title: "Address preventable returns",
-        description:
-          "Reinforce medication and recovery routines after discharge, with fewer avoidable readmissions as a measurable pilot objective—not a guaranteed result.",
-      },
-      {
-        title: "Focus clinical capacity",
-        description:
-          "Use gaps in scheduled engagement to inform follow-up priorities and evaluate coordination time alongside existing workflows.",
-      },
-      {
-        title: "Strengthen care continuity",
-        description:
-          "Maintain familiar routines and reminders as patients move from inpatient care into supported recovery.",
-      },
+      { title: "Reduce avoidable readmissions", description: "Support medication routines and follow-up appointments after discharge. Evaluate whether more consistent follow-through contributes to fewer 30-day readmissions and emergency visits." },
+      { title: "Control the cost of care", description: "Help teams prioritize follow-up and reduce repetitive coordination. Assess staff time, unplanned care costs, and the full cost of delivery rather than assuming every avoided hospital visit is a saving." },
+      { title: "Address loneliness and isolation", description: "Offer regular conversation and encouragement between clinical contacts. Include patient-reported connection, wellbeing, and experience in the evaluation alongside clinical results." },
     ],
+    roi: [
+      { title: "Clinical and financial value", description: "Compare readmissions and emergency visits before and during the pilot for a comparable patient group. Use your own cost data and payment arrangements to estimate the value of changes." },
+      { title: "Time returned to care teams", description: "Measure time spent on routine check-ins and coordination, including time needed to review activity and follow up. Value only the capacity that your team can realistically use." },
+      { title: "A complete investment picture", description: "Compare potential benefits with subscription, implementation, integration, and ongoing staff costs. Separate cash savings from additional capacity and patient-experience improvements." },
+    ],
+    reimbursement:
+      "There may be a reimbursement pathway through eligible care-management or remote-care services. The right approach depends on the service delivered, payer, geography, and documentation—not the device alone. We can discuss potential fit with your reimbursement team without assuming coverage or payment.",
     workflow: [
-      {
-        number: "01",
-        title: "Select a focused cohort",
-        description:
-          "Choose a ward, pathway, or patient group with clear engagement needs.",
-      },
-      {
-        number: "02",
-        title: "Configure care routines",
-        description:
-          "Set up relevant reminders, prompts, and check-in schedules with your team.",
-      },
-      {
-        number: "03",
-        title: "Review pilot insight",
-        description:
-          "Use platform analytics and team feedback to evaluate engagement and operational fit.",
-      },
+      { number: "01", title: "Agree the patient group and goals", description: "Choose a hospital service or discharge program, record starting measures, and agree what improvement would justify investment." },
+      { number: "02", title: "Support the transition home", description: "Introduce the Companion before discharge, align reminders with care instructions, and agree who reviews engagement and follows up." },
+      { number: "03", title: "Review outcomes and costs", description: "Combine engagement activity with your hospital’s readmission, follow-up, patient feedback, and staff-time data before deciding to expand." },
     ],
-    outcomeTitle:
-      "Evaluate impact against the measures your health system owns.",
+    outcomeTitle: "A hospital scorecard that goes beyond device use.",
     outcomes: [
-      "30-day readmissions and unplanned care utilization",
-      "Post-discharge follow-up and care-plan follow-through",
-      "Staff coordination time and operational fit",
+      "30-day readmissions, emergency visits, and unplanned returns",
+      "Cost of delivery and staff coordination time",
+      "Medication routines and follow-up appointment completion",
+      "Patient-reported loneliness, connection, and experience",
     ],
   },
   "senior-living": {
     eyebrow: "For independent & assisted living",
-    title: "Scale quality of care. Protect team capacity.",
+    title: "Support independence. Make quality sustainable.",
     description:
-      "Support resident independence and consistent service delivery across your communities. Give leadership the engagement visibility needed to evaluate resident experience, team workload, and a scalable operating model.",
+      "Give patients consistent everyday support while helping your communities make the most of staff capacity. Evaluate quality of life, daily independence, patient experience, and the cost of delivering that support across locations.",
     challenge:
-      "Residents are arriving with more complex needs while staffing pressure and administrative work reduce the time available for sustained one-to-one engagement.",
+      "Care needs can increase faster than staffing capacity. Routine reminders and repeated check-ins take time, while meaningful connection and consistent service remain central to the experience your community promises.",
+    emphasis:
+      "Independence and connection are part of the business case—not extras. Better daily support should improve the experience of living in your community while making the delivery model sustainable.",
     benefits: [
-      {
-        title: "Strengthen resident experience",
-        description:
-          "Natural voice interaction creates more opportunities for conversation, encouragement, and connection.",
-      },
-      {
-        title: "Support independence",
-        description:
-          "Medication, meal, activity, and appointment prompts help residents maintain structure and independence.",
-      },
-      {
-        title: "Improve operational consistency",
-        description:
-          "The care platform helps teams review engagement, schedules, and resident-level trends across rooms and sites.",
-      },
+      { title: "Protect quality of life", description: "Provide conversation, activity prompts, and encouragement to support connection. Track patient feedback on loneliness, confidence, and everyday experience rather than relying on interaction counts alone." },
+      { title: "Use staff time where it matters", description: "Reinforce medication, meal, and appointment routines between staff contacts. Evaluate whether routine work becomes more manageable without reducing essential human care." },
+      { title: "Deliver consistently across sites", description: "Give leaders a clearer view of engagement and scheduled support across communities. Identify differences in adoption and delivery so successful approaches can be shared." },
     ],
+    roi: [
+      { title: "Understand cost per patient", description: "Compare the total monthly cost of the service with the staff time needed to provide routine support today. Include training, review, and follow-up effort in the comparison." },
+      { title: "Evaluate service value", description: "Use patient experience, independence, participation, and family feedback to assess service quality. Retention may be a longer-term measure, but should not be attributed to the Companion without evidence." },
+      { title: "Build a repeatable operating model", description: "Compare implementation effort and ongoing workload across locations. Expand only where adoption, experience, and cost support a sustainable model." },
+    ],
+    reimbursement:
+      "There may be a reimbursement pathway where eligible clinical services are delivered by an appropriately qualified care provider. Eligibility varies by payer, location, and service model; companionship alone should not be assumed reimbursable. We can help explore the right conversations with your clinical partners.",
     workflow: [
-      {
-        number: "01",
-        title: "Choose a resident group",
-        description:
-          "Start with residents who would benefit from additional routine or social support.",
-      },
-      {
-        number: "02",
-        title: "Personalise each companion",
-        description:
-          "Configure profiles, schedules, and engagement preferences during onboarding.",
-      },
-      {
-        number: "03",
-        title: "Measure and expand",
-        description:
-          "Review the pilot with your care team and build the case for wider deployment.",
-      },
+      { number: "01", title: "Choose a starting community", description: "Identify a patient group and agree goals for independence, connection, routine support, and staff workload." },
+      { number: "02", title: "Fit support to daily life", description: "Personalize schedules and preferences, train the team, and agree when engagement changes need human follow-up." },
+      { number: "03", title: "Review value before expanding", description: "Assess patient feedback, staff time, routine follow-through, and cost per patient before extending to more locations." },
     ],
-    outcomeTitle: "Build the case for quality and sustainable growth.",
+    outcomeTitle: "Measure the experience and the operating model.",
     outcomes: [
-      "Resident engagement and experience feedback",
-      "Routine follow-through and staff workload",
-      "Consistency of delivery across communities",
+      "Patient-reported connection, loneliness, and confidence",
+      "Participation in daily routines and community activities",
+      "Staff time and monthly cost per patient",
+      "Consistency of service across communities",
     ],
   },
   homecare: {
     eyebrow: "For homecare organizations",
     title: "Make every visit more informed. Every care hour count.",
     description:
-      "Give your homecare organization visibility between visits, strengthen care-plan follow-through, and help coordinators direct human attention where it can add the most value.",
+      "Extend support between home visits without relying only on additional calls. Help patients follow daily routines, stay connected, and give coordinators useful context for planning human follow-up.",
     challenge:
-      "Homecare teams have limited visibility between visits. Small changes in routine, motivation, or social engagement can be difficult to see until they begin to affect wellbeing.",
+      "Homecare teams have limited visibility between visits. Changes in routine or social engagement can be difficult to see, while repeated check-in calls and coordination consume time across a dispersed patient group.",
+    emphasis:
+      "The value of a visit depends on what happens before and after it. Consistent support between visits can help your organization deliver a more connected service without replacing personal care.",
     benefits: [
-      {
-        title: "Close gaps in care delivery",
-        description:
-          "A familiar voice companion reinforces agreed routines and provides support when a carer is not in the home.",
-      },
-      {
-        title: "Support consistent adoption",
-        description:
-          "Voice interaction avoids the complexity of touchscreens, apps, and small controls for older clients.",
-      },
-      {
-        title: "Use coordination time effectively",
-        description:
-          "Engagement trends can help coordinators focus follow-up where human attention may have the greatest value.",
-      },
+      { title: "Strengthen care-plan follow-through", description: "Reinforce agreed medication, meal, and appointment routines at home. Evaluate whether patients find it easier to follow their plan between scheduled visits." },
+      { title: "Improve coordination efficiency", description: "Use engagement patterns to help prioritize calls and follow-up. Measure time spent reviewing activity as well as any reduction in repetitive coordination." },
+      { title: "Reduce isolation between visits", description: "Offer accessible conversation and encouragement when a care professional is not present. Gather patient feedback on connection, confidence, and ease of use." },
     ],
+    roi: [
+      { title: "Value coordination capacity", description: "Compare call and administration time per patient before and during the pilot. Include all review and follow-up time to understand the net effect on workload." },
+      { title: "Assess service quality", description: "Track care-plan follow-through, patient feedback, and missed engagement. Where appropriate, work with clinical partners to review unplanned care use without assuming a causal reduction." },
+      { title: "Grow sustainably", description: "Estimate the cost of supporting additional patients, including device setup, training, and ongoing service. Test whether the model can grow without matching growth in routine coordination work." },
+    ],
+    reimbursement:
+      "There may be a reimbursement pathway when your organization or clinical partner provides eligible care-management or remote-care services. This depends on local rules, payer requirements, and the care actually delivered. We can discuss potential options with your team; payment is not guaranteed.",
     workflow: [
-      {
-        number: "01",
-        title: "Identify suitable clients",
-        description:
-          "Define the needs, routines, and support goals for a focused pilot group.",
-      },
-      {
-        number: "02",
-        title: "Deploy with care plans",
-        description:
-          "Align reminders and engagement schedules with existing homecare workflows.",
-      },
-      {
-        number: "03",
-        title: "Coordinate from one platform",
-        description:
-          "Review engagement across clients and use insight to guide follow-up.",
-      },
+      { number: "01", title: "Choose a patient group", description: "Agree care goals, record current coordination time, and identify the routines patients need help maintaining." },
+      { number: "02", title: "Connect support to existing care", description: "Align reminders with care plans and agree who reviews activity, makes follow-up calls, and updates the team." },
+      { number: "03", title: "Review quality and cost", description: "Compare patient experience, care-plan follow-through, coordination effort, and total service cost before expanding." },
     ],
-    outcomeTitle: "Measure value across a distributed client population.",
+    outcomeTitle: "Know what improves between visits.",
     outcomes: [
-      "Care-plan follow-through between visits",
-      "Coordinator time spent on routine follow-up",
-      "Client engagement and service experience",
-    ],
-  },
-  "hospital-at-home": {
-    eyebrow: "For hospital at home",
-    title: "Extend acute care pathways without extending overhead.",
-    description:
-      "Support care delivery outside the hospital with consistent recovery routines and engagement visibility. Evaluate pathway completion, unplanned transfers, and the operational effort required to scale.",
-    challenge:
-      "Hospital-at-home pathways need more than remote observations. Patients also need clear routines, regular reassurance, and accessible support between clinical contacts.",
-    benefits: [
-      {
-        title: "Strengthen pathway completion",
-        description:
-          "Timed prompts help reinforce medication, meals, hydration, appointments, and agreed daily activities.",
-      },
-      {
-        title: "Reduce participation barriers",
-        description:
-          "Patients can engage naturally by voice without learning another app or managing a screen.",
-      },
-      {
-        title: "Support scalable operations",
-        description:
-          "Engagement trends can add context to the operational view used by distributed care teams.",
-      },
-    ],
-    workflow: [
-      {
-        number: "01",
-        title: "Align to the pathway",
-        description:
-          "Select the patient cohort and define how the companion supports the model of care.",
-      },
-      {
-        number: "02",
-        title: "Deploy before transition",
-        description:
-          "Introduce the device and configure routines before or at the point of discharge.",
-      },
-      {
-        number: "03",
-        title: "Evaluate the episode",
-        description:
-          "Review engagement data, staff experience, and patient feedback at the end of the pilot.",
-      },
-    ],
-    outcomeTitle: "Evaluate the pathway, not just the technology.",
-    outcomes: [
-      "Pathway completion and care-plan follow-through",
-      "Unplanned transfers and hospital utilization",
-      "Clinical coordination time per care episode",
+      "Care-plan follow-through and patient confidence",
+      "Coordinator time per patient and cost of service",
+      "Patient-reported connection and loneliness",
+      "Follow-up responsiveness and service experience",
     ],
   },
 } satisfies Record<string, Audience>

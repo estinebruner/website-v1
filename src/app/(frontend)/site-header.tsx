@@ -2,13 +2,12 @@ import Image from "next/image"
 import Link from "next/link"
 
 const customerLinks = [
-  { href: "/solutions/hospitals", label: "Hospitals" },
+  { href: "/solutions/hospitals", label: "Hospitals & hospital at home" },
   {
     href: "/solutions/senior-living",
     label: "Independent & assisted living",
   },
   { href: "/solutions/homecare", label: "Homecare" },
-  { href: "/solutions/hospital-at-home", label: "Hospital at home" },
 ]
 
 function CustomerMenu({ mobile = false }: { mobile?: boolean }) {
