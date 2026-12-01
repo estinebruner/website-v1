@@ -9,6 +9,42 @@ export const metadata: Metadata = {
     "Talk to Amethyst Care about a pilot program for your hospital, senior living community, or care organization.",
 }
 
+const offices = [
+  {
+    city: "Dublin",
+    region: "Ireland",
+    venue: "Dogpatch Labs",
+    lines: [
+      "The CHQ Building, Custom House Quay",
+      "North Wall, Dublin 1",
+      "D01 Y6H7, Ireland",
+    ],
+    mapQuery: "Dogpatch Labs, The CHQ Building, Custom House Quay, North Wall, Dublin 1, D01 Y6H7, Ireland",
+  },
+  {
+    city: "Mentor",
+    region: "Ohio, USA",
+    venue: "Mentor office",
+    lines: [
+      "6990 Spinach Drive",
+      "Mentor, Ohio 44060",
+      "USA",
+    ],
+    mapQuery: "6990 Spinach Drive, Mentor, Ohio, USA 44060",
+  },
+  {
+    city: "Cleveland",
+    region: "Ohio, USA",
+    venue: "Global Cardiovascular Innovation Center (GCIC)",
+    lines: [
+      "10000 Cedar Avenue",
+      "Cleveland, Ohio 44106",
+      "USA",
+    ],
+    mapQuery: "Global Cardiovascular Innovation Center, 10000 Cedar Avenue, Cleveland, Ohio, USA 44106",
+  },
+]
+
 export default function ContactPage() {
   return (
     <div className="contact-page">
@@ -81,6 +117,61 @@ export default function ContactPage() {
             <ContactForm />
           </section>
         </div>
+
+        <section
+          id="our-offices"
+          aria-labelledby="offices-heading"
+          className="container relative mt-20 border-t border-indigo-200/70 pt-14 lg:mt-24 lg:pt-16"
+        >
+          <div className="mb-9 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-800">
+              Amethyst Care locations
+            </p>
+            <h2 id="offices-heading" className="mt-4 text-3xl font-medium tracking-tight md:text-4xl">
+              Our offices.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Find Amethyst Care in Ireland and the United States.
+            </p>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {offices.map((office) => (
+              <article
+                key={office.city}
+                className="flex min-w-0 flex-col rounded-xl border border-indigo-100 bg-white p-7 shadow-[0_12px_36px_-24px_#373a94] lg:p-8"
+              >
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-indigo-800">
+                      {office.region}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-medium">{office.city}</h3>
+                  </div>
+                  <span className="rounded-lg bg-indigo-50 p-3 text-indigo-800">
+                    <svg aria-hidden="true" className="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                      <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                  </span>
+                </div>
+                <address className="mb-6 text-base not-italic leading-relaxed text-slate-600">
+                  <span className="mb-2 block font-semibold text-slate-800">{office.venue}</span>
+                  {office.lines.map((line) => <span className="block" key={line}>{line}</span>)}
+                </address>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View the Amethyst Care ${office.city} office on Google Maps (opens in a new tab)`}
+                  className="mt-auto inline-flex min-h-11 items-center gap-3 self-start rounded-md text-sm font-semibold text-indigo-800 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
+                >
+                  View on map <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
 
       <SiteFooter />
