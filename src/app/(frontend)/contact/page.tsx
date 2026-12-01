@@ -58,7 +58,7 @@ export default function ContactPage() {
                 <div>
                   <strong>Evaluate real impact</strong>
                   <small>
-                    Use portal analytics and team feedback to understand the
+                    Use platform analytics and team feedback to understand the
                     opportunity for scale.
                   </small>
                 </div>

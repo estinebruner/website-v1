@@ -108,7 +108,7 @@ export default function CaseStudiesPage() {
                 <div>
                   <h3>Measure real engagement</h3>
                   <p>
-                    Use portal analytics, participant experience, and team
+                    Use platform analytics, participant experience, and team
                     feedback to understand adoption and fit.
                   </p>
                 </div>

@@ -169,9 +169,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="border-y border-indigo-100 bg-[#f1f2fe] py-14">
-          <div className={`${wrap} flex flex-col justify-between gap-7 lg:flex-row lg:items-center`}><div><p className={kicker}>Current customers</p><h2 className="mt-3 text-3xl font-medium">Your care network. One connected view.</h2><p className="mt-3 text-base text-slate-600">Access your organization’s schedules, engagement trends, and device activity.</p></div><a href="https://dashboard.amethystcareai.com/login" target="_blank" rel="noreferrer" className={action}>Sign in to the customer portal ↗</a></div>
-        </section>
         <section className="py-20 text-center lg:py-28"><div className={`${wrap} max-w-3xl`}><p className={kicker}>Let’s talk about value</p><h2 className={`${heading} mt-5`}>Better care starts with your organization’s priorities.</h2><p className="mt-6 text-lg text-slate-600">Tell us what you need to improve. We’ll build the evaluation around it.</p><Link href="/contact" className={`${action} mt-8`}>Talk to our team →</Link></div></section>
       </main>
       <SiteFooter />

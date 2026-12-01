@@ -51,7 +51,7 @@ export const audiences = {
         number: "03",
         title: "Review pilot insight",
         description:
-          "Use portal analytics and team feedback to evaluate engagement and operational fit.",
+          "Use platform analytics and team feedback to evaluate engagement and operational fit.",
       },
     ],
     outcomeTitle:
@@ -83,7 +83,7 @@ export const audiences = {
       {
         title: "Improve operational consistency",
         description:
-          "The care portal helps teams review engagement, schedules, and resident-level trends across rooms and sites.",
+          "The care platform helps teams review engagement, schedules, and resident-level trends across rooms and sites.",
       },
     ],
     workflow: [
@@ -134,7 +134,7 @@ export const audiences = {
       {
         title: "Use coordination time effectively",
         description:
-          "Portal trends can help coordinators focus follow-up where human attention may have the greatest value.",
+          "Engagement trends can help coordinators focus follow-up where human attention may have the greatest value.",
       },
     ],
     workflow: [
@@ -152,7 +152,7 @@ export const audiences = {
       },
       {
         number: "03",
-        title: "Coordinate from one portal",
+        title: "Coordinate from one platform",
         description:
           "Review engagement across clients and use insight to guide follow-up.",
       },

@@ -76,7 +76,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <span className="section-kicker light">Focused deployment</span>
               <h2>Start small. Learn quickly. Scale with confidence.</h2>
               <p>
-                We provide the hardware, onboarding, support, and portal access
+                We provide the hardware, onboarding, support, and platform access
                 needed to evaluate the Companion in your real care environment.
               </p>
             </div>

@@ -27,19 +27,12 @@ export default function SiteFooter() {
         <div className="footer-links">
           <strong>Explore</strong>
           <Link href="/case-studies">Case studies</Link>
-          <Link href="/chatbot-demo">Chatbot demo</Link>
+          <Link href="/chatbot-demo">Our AI Companion</Link>
           <Link href="/team">Our team</Link>
           <Link href="/contact">Contact us</Link>
         </div>
         <div className="footer-links">
-          <strong>Current customers</strong>
-          <a
-            href="https://dashboard.amethystcareai.com/login"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Sign in to the portal
-          </a>
+          <strong>Support</strong>
           <a href="mailto:info@amethystcare.ie">Customer support</a>
         </div>
       </div>

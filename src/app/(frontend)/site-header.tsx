@@ -44,16 +44,8 @@ export default function SiteHeader() {
         <nav className="primary-nav" aria-label="Main navigation">
           <CustomerMenu />
           <Link href="/case-studies">Case studies</Link>
-          <Link href="/chatbot-demo">Chatbot demo</Link>
+          <Link href="/chatbot-demo">Our AI Companion</Link>
           <Link href="/team">Team</Link>
-          <a
-            className="portal-nav-link"
-            href="https://dashboard.amethystcareai.com/login"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Customer portal
-          </a>
         </nav>
 
         <Link className="button button-small header-cta" href="/contact">
@@ -69,15 +61,8 @@ export default function SiteHeader() {
           <div className="mobile-nav-panel">
             <CustomerMenu mobile />
             <Link href="/case-studies">Case studies</Link>
-            <Link href="/chatbot-demo">Chatbot demo</Link>
+            <Link href="/chatbot-demo">Our AI Companion</Link>
             <Link href="/team">Team</Link>
-            <a
-              href="https://dashboard.amethystcareai.com/login"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Customer portal
-            </a>
             <Link className="button button-small" href="/contact">
               Start a pilot
             </Link>

@@ -4,7 +4,7 @@ import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
 
 export const metadata: Metadata = {
-  title: "Chatbot Demo | Amethyst Care",
+  title: "Our AI Companion | Amethyst Care",
   description:
     "Preview the conversational experience behind the Amethyst Care Companion.",
 }
