@@ -23,7 +23,7 @@ export const audiences = {
     eyebrow: "For hospitals & health systems",
     title: "Better recovery. Fewer avoidable returns.",
     description:
-      "Support patients from discharge through recovery at home. Amethyst helps hospitals reinforce care instructions, maintain everyday connection, and focus follow-up—with fewer avoidable readmissions and lower cost of care as key evaluation goals.",
+      "Support patients from discharge through recovery at home. Amethyst Care helps hospitals reinforce care instructions, maintain everyday connection, and focus follow-up—with fewer avoidable readmissions and lower cost of care as key evaluation goals.",
     challenge:
       "When hospital care ends, patients still need support with medication, meals, appointments, and daily routines. Stretched teams cannot check in with every patient as often as they would like.",
     emphasis:
@@ -43,7 +43,7 @@ export const audiences = {
       "There may be a reimbursement pathway through eligible care-management or remote-care services. The right approach depends on the service delivered, payer, geography, and documentation—not the device alone. We can discuss potential fit with your reimbursement team without assuming coverage or payment.",
     workflow: [
       { number: "01", title: "Agree the patient group and goals", description: "Choose a hospital service or discharge program, record starting measures, and agree what improvement would justify investment." },
-      { number: "02", title: "Support the transition home", description: "Introduce the Companion before discharge, align reminders with care instructions, and agree who reviews engagement and follows up." },
+      { number: "02", title: "Support the transition home", description: "Introduce the Amethyst Care Companion before discharge, align reminders with care instructions, and agree who reviews engagement and follows up." },
       { number: "03", title: "Review outcomes and costs", description: "Combine engagement activity with your hospital’s readmission, follow-up, patient feedback, and staff-time data before deciding to expand." },
     ],
     outcomeTitle: "A hospital scorecard that goes beyond device use.",
@@ -70,7 +70,7 @@ export const audiences = {
     ],
     roi: [
       { title: "Understand cost per patient", description: "Compare the total monthly cost of the service with the staff time needed to provide routine support today. Include training, review, and follow-up effort in the comparison." },
-      { title: "Evaluate service value", description: "Use patient experience, independence, participation, and family feedback to assess service quality. Retention may be a longer-term measure, but should not be attributed to the Companion without evidence." },
+      { title: "Evaluate service value", description: "Use patient experience, independence, participation, and family feedback to assess service quality. Retention may be a longer-term measure, but should not be attributed to the Amethyst Care Companion without evidence." },
       { title: "Build a repeatable operating model", description: "Compare implementation effort and ongoing workload across locations. Expand only where adoption, experience, and cost support a sustainable model." },
     ],
     reimbursement:

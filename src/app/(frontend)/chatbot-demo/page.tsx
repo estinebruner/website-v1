@@ -54,7 +54,7 @@ export default function ChatbotDemoPage() {
               A
             </div>
             <div>
-              <strong>Amethyst Companion</strong>
+              <strong>Amethyst Care Companion</strong>
               <span>
                 <i /> Preview mode
               </span>

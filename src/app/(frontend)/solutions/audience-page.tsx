@@ -95,7 +95,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Hospital at home</p>
                 <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-5xl">Extend hospital care beyond the building.</h2>
-                <p className="mt-6 text-lg leading-relaxed text-slate-600">For hospitals delivering care at home, the Companion can reinforce recovery routines and maintain connection between clinical contacts. It complements your clinical service; it does not replace monitoring, professional judgment, or emergency response.</p>
+                <p className="mt-6 text-lg leading-relaxed text-slate-600">For hospitals delivering care at home, the Amethyst Care Companion can reinforce recovery routines and maintain connection between clinical contacts. It complements your clinical service; it does not replace monitoring, professional judgment, or emergency response.</p>
               </div>
               <div className="rounded-xl border border-indigo-100 bg-white p-8">
                 <h3 className="text-2xl font-medium">The same buyer. A connected care model.</h3>
@@ -135,7 +135,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <h2>Start small. Learn quickly. Scale with confidence.</h2>
               <p>
                 We provide the hardware, onboarding, support, and platform access
-                needed to evaluate the Companion in your real care environment.
+                needed to evaluate the Amethyst Care Companion in your real care environment.
               </p>
             </div>
             <div className="workflow-steps">

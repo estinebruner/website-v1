@@ -31,7 +31,7 @@ const collaborations = [
 export const metadata: Metadata = {
   title: "Case Studies | Amethyst Care",
   description:
-    "Explore Amethyst Care research, care collaborations, and the approach used to evaluate the Care Companion.",
+    "Explore Amethyst Care research, care collaborations, and the approach used to evaluate the Amethyst Care Companion.",
 }
 
 export default function CaseStudiesPage() {

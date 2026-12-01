@@ -98,7 +98,7 @@ export default function HomePage() {
           <div className={wrap}>
             <div className="grid gap-7 lg:grid-cols-2 lg:gap-20">
               <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Close the gap between care delivered and care followed.</h2></div>
-              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, hospital contacts, and home visits. Amethyst gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
+              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, hospital contacts, and home visits. Amethyst Care gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
             </div>
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[

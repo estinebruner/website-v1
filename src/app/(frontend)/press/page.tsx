@@ -18,7 +18,7 @@ export default async function PressPage() {
         <section className="border-b border-indigo-100 bg-[linear-gradient(120deg,#ffffff,#edf0ff)] pb-14 pt-36 lg:pb-20 lg:pt-44">
           <div className="mx-auto grid w-[calc(100%-40px)] max-w-[1200px] gap-8 lg:grid-cols-[1.3fr_.7fr] lg:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-800">Amethyst in the conversation</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-800">Amethyst Care in the conversation</p>
               <h1 className="mt-5 text-5xl font-medium leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">Press &<br /><span className="text-[#4c4fcb]">perspectives.</span></h1>
             </div>
             <p className="max-w-lg text-lg leading-relaxed text-slate-600">The stories, ideas, and conversations shaping our work. Discover Amethyst Care through independent coverage, interviews, and updates from our team.</p>
