@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useState } from "react"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
+import DeckEvidence from "./deck-evidence"
 
 const customers = [
   { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
@@ -128,6 +129,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <DeckEvidence />
 
         <section className="bg-[#23254e] py-20 text-white lg:py-28">
           <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>

@@ -3,10 +3,11 @@ import Link from "next/link"
 import type { Audience } from "./audience-data"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
+import DeckEvidence from "../deck-evidence"
 
 export default function AudiencePage({ audience }: { audience: Audience }) {
   return (
-    <div className="inner-page">
+    <div className="inner-page overflow-x-hidden">
       <SiteHeader />
       <main>
         <section className="audience-hero">
@@ -72,6 +73,8 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
             </div>
           </div>
         </section>
+
+        <DeckEvidence setting={audience.evidenceSetting} />
 
         <section className="bg-white py-20 lg:py-28">
           <div className="container">

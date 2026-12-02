@@ -1,3 +1,5 @@
+import type { EvidenceSetting } from "../deck-evidence"
+
 interface ValuePoint {
   title: string
   description: string
@@ -12,6 +14,7 @@ export interface Audience {
   benefits: ValuePoint[]
   roi: ValuePoint[]
   reimbursement: string
+  evidenceSetting: EvidenceSetting
   hospitalAtHome?: boolean
   workflow: Array<{ number: string; title: string; description: string }>
   outcomeTitle: string
@@ -20,6 +23,7 @@ export interface Audience {
 
 export const audiences = {
   hospitals: {
+    evidenceSetting: "hospitals",
     eyebrow: "For hospitals & health systems",
     title: "Better recovery. Fewer avoidable returns.",
     description:
@@ -55,6 +59,7 @@ export const audiences = {
     ],
   },
   "senior-living": {
+    evidenceSetting: "senior-living",
     eyebrow: "For independent & assisted living",
     title: "Support independence. Make quality sustainable.",
     description:
@@ -89,6 +94,7 @@ export const audiences = {
     ],
   },
   homecare: {
+    evidenceSetting: "homecare",
     eyebrow: "For homecare organizations",
     title: "Make every visit more informed. Every care hour count.",
     description:
