@@ -27,7 +27,7 @@ export default function SiteFooter() {
           <strong>Explore</strong>
           <Link href="/case-studies">Case studies</Link>
           <Link href="/chatbot-demo">Our AI Companion</Link>
-          <Link href="/team">Our team</Link>
+          <Link href="/team">About us</Link>
           <Link href="/press">Press</Link>
           <Link href="/contact">Contact us</Link>
         </div>
