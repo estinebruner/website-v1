@@ -43,7 +43,7 @@ export default function SiteHeader() {
         <nav className="primary-nav" aria-label="Main navigation">
           <CustomerMenu />
           <Link href="/case-studies">Case studies</Link>
-          <Link href="/chatbot-demo">Our AI Companion</Link>
+          <Link href="/chatbot-demo">How it works</Link>
           <Link href="/team">About us</Link>
           <Link href="/press">Press</Link>
         </nav>
@@ -61,7 +61,7 @@ export default function SiteHeader() {
           <div className="mobile-nav-panel">
             <CustomerMenu mobile />
             <Link href="/case-studies">Case studies</Link>
-            <Link href="/chatbot-demo">Our AI Companion</Link>
+            <Link href="/chatbot-demo">How it works</Link>
             <Link href="/team">About us</Link>
             <Link href="/press">Press</Link>
             <Link className="button button-small" href="/contact">
