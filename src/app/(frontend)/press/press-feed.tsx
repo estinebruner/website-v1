@@ -77,7 +77,6 @@ function MediaCard({ entry }: { entry: PressCoverage }) {
 export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
   const [filter, setFilter] = useState("all")
   const [query, setQuery] = useState("")
-  const [expanded, setExpanded] = useState(false)
   const search = query.trim().toLowerCase()
   const filtered = entries.filter(entry =>
     (filter === "all" || entry.mediaType === filter) &&
@@ -98,10 +97,10 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
           <div role="group" aria-label="Filter press by media type" className="flex flex-wrap gap-2">
             {types.map(type => {
               const count = type.value === "all" ? entries.length : entries.filter(item => item.mediaType === type.value).length
-              return <button key={type.value} aria-pressed={filter === type.value} onClick={() => { setFilter(type.value); setExpanded(false) }} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${focus} ${filter === type.value ? "bg-[#373a94] text-white" : "bg-slate-50 text-slate-600 hover:bg-indigo-50"}`}>{type.label}<span className={`text-xs ${filter === type.value ? "text-indigo-100" : "text-slate-600"}`}>{count}</span></button>
+              return <button key={type.value} aria-pressed={filter === type.value} onClick={() => setFilter(type.value)} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${focus} ${filter === type.value ? "bg-[#373a94] text-white" : "bg-slate-50 text-slate-600 hover:bg-indigo-50"}`}>{type.label}<span className={`text-xs ${filter === type.value ? "text-indigo-100" : "text-slate-600"}`}>{count}</span></button>
             })}
           </div>
-          <label className="relative block min-w-0 lg:w-60"><span className="sr-only">Search press coverage</span><input type="search" value={query} onChange={event => { setQuery(event.target.value); setExpanded(false) }} placeholder="Search stories or sources" className={`min-h-11 w-full rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-800 placeholder:text-slate-600 ${focus}`} /></label>
+          <label className="relative block min-w-0 lg:w-60"><span className="sr-only">Search press coverage</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search stories or sources" className={`min-h-11 w-full rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-800 placeholder:text-slate-600 ${focus}`} /></label>
         </div>
       </div>
       <div aria-live="polite" className={`${container} pt-6 text-sm text-slate-600`}>{filtered.length} {filtered.length === 1 ? "feature" : "features"}{search ? ` matching “${query.trim()}”` : " in our curated archive"}</div>
@@ -122,8 +121,7 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
       {remaining.length > 0 && (
         <section className={`${container} py-14`} aria-labelledby="articles-heading">
           <div className="mb-8 flex items-end justify-between gap-5"><div><p className={eyebrow}>Read</p><h2 id="articles-heading" className="mt-3 text-3xl font-medium tracking-tight md:text-4xl">In the news.</h2></div><span className="text-sm text-slate-600">Independent perspectives</span></div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{(expanded ? remaining : remaining.slice(0, 6)).map(entry => <ArticleCard key={entry.id} entry={entry} />)}</div>
-          {remaining.length > 6 && <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className={`mx-auto mt-9 flex min-h-12 items-center rounded-md border border-indigo-200 px-6 text-sm font-semibold text-indigo-900 hover:bg-indigo-50 ${focus}`}>{expanded ? "Show fewer articles" : `View all ${remaining.length} articles`} <span aria-hidden="true" className="ml-3">{expanded ? "−" : "+"}</span></button>}
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{remaining.map(entry => <ArticleCard key={entry.id} entry={entry} />)}</div>
           <p className="mt-6 text-xs leading-relaxed text-slate-600">Features open on the original publication’s website. Some publications may require a subscription. Headlines and descriptions may be paraphrased.</p>
         </section>
       )}
