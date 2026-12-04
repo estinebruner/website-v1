@@ -53,10 +53,10 @@ const team: TeamProfile[] = [
     linkedin: "https://www.linkedin.com/in/emmy-stinebruner-8a876b252/",
   },
   {
-    name: "Niall O’Kelly",
-    role: "CFO",
-    image: "/amethyst-assets/team/niall-headshot.jpeg",
-    linkedin: "https://www.linkedin.com/in/niall-o-kelly-119ba35b/",
+    name: "Riddhi Parulekar",
+    role: "DevOps Engineer",
+    image: "/amethyst-assets/team/riddhi-headshot.jpeg",
+    linkedin: "https://www.linkedin.com/in/riddhiparulekar/",
   },
 ]
 
