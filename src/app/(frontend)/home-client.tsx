@@ -115,6 +115,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <DeckEvidence />
+
         <section className="bg-[#f5f6fc] py-20 lg:py-28">
           <div className={wrap}>
             <div className="max-w-2xl"><p className={kicker}>Your setting. Your priorities.</p><h2 className={`${heading} mt-4`}>Built around the outcomes your organization owns.</h2></div>
@@ -129,8 +131,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        <DeckEvidence />
 
         <section className="bg-[#23254e] py-20 text-white lg:py-28">
           <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
