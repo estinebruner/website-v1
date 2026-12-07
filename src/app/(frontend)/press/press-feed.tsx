@@ -8,7 +8,6 @@ const types = [
   { value: "article", label: "Articles" },
   { value: "video", label: "Videos" },
   { value: "podcast", label: "Podcasts" },
-  { value: "linkedin", label: "LinkedIn" },
 ]
 const container = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
 const eyebrow = "text-xs font-bold uppercase tracking-[0.16em] text-indigo-800"
