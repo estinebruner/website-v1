@@ -18,17 +18,17 @@ export default function SiteFooter() {
           <p>Connected engagement. Better-informed care.</p>
         </div>
         <div className="footer-links">
-          <strong>Who we support</strong>
+          <strong>Who We Support</strong>
           <Link href="/solutions/hospitals">Hospitals & hospital at home</Link>
           <Link href="/solutions/senior-living">Senior living</Link>
           <Link href="/solutions/homecare">Homecare</Link>
         </div>
         <div className="footer-links">
           <strong>Explore</strong>
-          <Link href="/case-studies">Case studies</Link>
-          <Link href="/chatbot-demo">How it works</Link>
-          <Link href="/team">About us</Link>
-          <Link href="/press">Press</Link>
+          <Link href="/chatbot-demo">How It Works</Link>
+          <Link href="/case-studies">Case Studies</Link>
+          <Link href="/team">About Us</Link>
+          <Link href="/press">In the News</Link>
           <Link href="/contact">Contact us</Link>
         </div>
         <div className="footer-links">
