@@ -44,6 +44,7 @@ const team: TeamProfile[] = [
     name: "Alison Brannigan",
     role: "Commercial Director",
     image: "/amethyst-assets/team/alison-headshot.png",
+    linkedin: "https://www.linkedin.com/in/alison-b-b35205107/",
   },
   {
     name: "Milad Fartash",
