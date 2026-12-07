@@ -11,6 +11,7 @@ const collaborations = [
     label: "Research collaboration",
     description:
       "An eight-week research pilot helped evaluate how voice technology can support engagement and daily routines for older adults.",
+    href: "/case-studies/trinity-college-dublin",
   },
   {
     logo: "/amethyst-assets/partners/ohio-living.png",
@@ -80,6 +81,14 @@ export default function CaseStudiesPage() {
                   </span>
                   <h3>{study.name}</h3>
                   <p>{study.description}</p>
+                  {study.href && (
+                    <Link
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 transition-colors hover:text-indigo-950 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
+                      href={study.href}
+                    >
+                      Read the pilot study <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>
