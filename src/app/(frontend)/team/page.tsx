@@ -8,7 +8,7 @@ interface TeamProfile {
   name: string
   role: string
   image: string
-  linkedin: string
+  linkedin?: string
   bio?: string
 }
 
@@ -41,6 +41,11 @@ const team: TeamProfile[] = [
     linkedin: "https://www.linkedin.com/in/hesham-gibriel-6239501b3/",
   },
   {
+    name: "Alison Brannigan",
+    role: "Commercial Director",
+    image: "/amethyst-assets/team/alison-headshot.png",
+  },
+  {
     name: "Milad Fartash",
     role: "Head of Technology Development",
     image: "/amethyst-assets/team/milad-headshot.jpeg",
@@ -48,7 +53,7 @@ const team: TeamProfile[] = [
   },
   {
     name: "Emmy Stinebruner",
-    role: "Product Manager",
+    role: "Technical Product Manager",
     image: "/amethyst-assets/team/emmy-headshot.jpeg",
     linkedin: "https://www.linkedin.com/in/emmy-stinebruner-8a876b252/",
   },
@@ -168,16 +173,18 @@ export default function TeamPage() {
                   <div className="mt-5 border-t border-indigo-100 pt-4">
                     <h3 className="text-xl font-medium leading-snug">{member.name}</h3>
                     <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{member.role}</p>
-                    <a
-                      className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${member.name} on LinkedIn (opens in a new tab)`}
-                    >
-                      <LinkedInIcon />
-                      LinkedIn <span aria-hidden="true">↗</span>
-                    </a>
+                    {member.linkedin && (
+                      <a
+                        className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${member.name} on LinkedIn (opens in a new tab)`}
+                      >
+                        <LinkedInIcon />
+                        LinkedIn <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
