@@ -18,6 +18,6 @@ export const getPressCoverage = unstable_cache(
     return result.docs
   },
   // Reset the pre-import cache, including the running preview's in-memory copy.
-  ["press-coverage-v3"],
+  ["press-coverage-v4"],
   { tags: ["press-coverage"] },
 )
