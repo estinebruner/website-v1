@@ -7,30 +7,30 @@ import SiteHeader from "../site-header"
 export const metadata: Metadata = {
   title: "How it works | Amethyst Care",
   description:
-    "See how the Amethyst Care Companion voice device and care-team portal work together, and explore an illustrative conversation demo.",
+    "See how the Amethyst Care AI Voice Companion supports patients and helps care teams turn everyday engagement into more informed decisions.",
 }
 
 const steps = [
   {
-    title: "Your team sets up the support.",
-    text: "Create a patient profile, assign the device, and schedule medication reminders, daily activities, appointments, and check-in questions in the portal. Your team chooses the timing and repeat interval.",
+    title: "Your team shapes the support.",
+    text: "Care teams identify the routines, reminders, and check-ins that matter for each patient and their care plan.",
   },
   {
-    title: "Patients respond by voice.",
-    text: "Patients use their configured wake phrase, wait for the beep, and speak. They can enjoy light conversation, answer a feelings check-in, or respond “Yes” or “No” to a reminder. Unanswered reminders repeat after the configured snooze period.",
+    title: "Patients interact using only their voice.",
+    text: "The AI Voice Companion makes everyday support accessible without a screen. Patients can talk naturally, respond to prompts, and engage with reminders and check-ins by voice.",
   },
   {
-    title: "Your team reviews and follows up.",
-    text: "The portal brings responses and reminder statuses together. Authorized staff review engagement and trends, check missed reminders, and decide when human follow-up is needed.",
+    title: "Your team reviews insights.",
+    text: "Everyday engagement can reveal useful patterns over time. Care teams use these insights to better understand patient needs, make more informed decisions, and determine when personal follow-up may help.",
   },
 ]
 
 const messages = [
-  { from: "device", text: "Good morning, Margaret. How are you feeling today?" },
+  { from: "companion", text: "Good morning, Margaret. How are you feeling today?" },
   { from: "patient", text: "I'm doing well, thank you." },
-  { from: "device", text: "I'm glad to hear that. It's time for your morning medication. Would you like me to remind you again after breakfast?" },
-  { from: "patient", text: "Yes, in about 30 minutes." },
-  { from: "device", text: "Of course. I'll remind you at 9:30. Is there anything else you'd like help with this morning?" },
+  { from: "companion", text: "I'm glad to hear that. Would you like some help with your morning routine?" },
+  { from: "patient", text: "Yes, please remind me what I have planned." },
+  { from: "companion", text: "Of course. Let's take it one step at a time." },
 ]
 
 const wrap = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
@@ -50,9 +50,10 @@ export default function HowItWorksPage() {
               <span className="text-indigo-700">A connected view for care teams.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600">
-              The Amethyst Care Companion pairs a voice device with a care-team
-              portal. Your team plans the support, patients interact naturally,
-              and their responses help inform your next step.
+              The Amethyst Care AI Voice Companion gives patients an accessible
+              way to engage with everyday support. Their interactions can help
+              care teams see patterns, understand changing needs, and make more
+              informed decisions.
             </p>
             <a href="#conversation-demo" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-indigo-700 px-6 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">
               See the conversation demo <span aria-hidden="true">↓</span>
@@ -76,23 +77,34 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        <section aria-label="The device and portal" className="bg-slate-50 py-16 lg:py-20">
+        <section aria-label="The patient and care-team experience" className="bg-slate-50 py-16 lg:py-20">
           <div className={`${wrap} grid gap-6 lg:grid-cols-2`}>
             <article className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-white">
               <div className="grid h-64 place-items-center bg-[radial-gradient(ellipse,#e6e8ff_0%,#ffffff_70%)]">
-                <Image src="/amethyst-assets/device.png" alt="Amethyst Care Companion voice device" width={560} height={520} className="h-56 w-full object-contain mix-blend-multiply" />
+                <div className="flex flex-col items-center" aria-hidden="true">
+                  <div className="flex h-28 items-center gap-2">
+                    {[32, 56, 88, 64, 104, 72, 44].map((height, index) => (
+                      <span
+                        className="w-2 rounded-full bg-indigo-600"
+                        key={`${height}-${index}`}
+                        style={{ height }}
+                      />
+                    ))}
+                  </div>
+                  <span className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700">Voice only · No screen required</span>
+                </div>
               </div>
               <div className="p-7 lg:p-9">
                 <p className={kicker}>For patients</p>
                 <h2 className="mt-3 text-3xl font-medium">Simple, screen-free support.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Say the configured wake phrase, such as “Hey Dotti,” and wait
-                  for the beep. Talk, listen, and answer reminders aloud. Say
-                  “Stop” after the beep to end a conversation.
+                  Patients interact with the Companion using only their voice.
+                  They can have a conversation, hear helpful prompts, and respond
+                  to reminders and check-ins without navigating a screen.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  A care professional helps with setup and checks that the patient
-                  can hear, speak to, and use the device reliably.
+                  The experience is introduced around the patient&apos;s needs,
+                  preferences, and ability to use voice independently.
                 </p>
               </div>
             </article>
@@ -102,16 +114,16 @@ export default function HowItWorksPage() {
               </div>
               <div className="p-7 lg:p-9">
                 <p className={kicker}>For care organizations</p>
-                <h2 className="mt-3 text-3xl font-medium">Plan support. Understand responses.</h2>
+                <h2 className="mt-3 text-3xl font-medium">Turn engagement into informed decisions.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Review pending, snoozed, completed, or missed interactions.
-                  Clinic administrators can also explore conversations,
-                  check-in answers, and engagement trends to inform follow-up.
+                  Care teams can review engagement and emerging patterns over
+                  time, helping them build a more connected understanding of
+                  each patient&apos;s routines and changing support needs.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  Access depends on each staff member’s role and clinic. A
-                  completed reminder records an answer—not confirmation that
-                  medication was taken.
+                  These insights support professional judgment, helping teams
+                  make more informed decisions and focus personal follow-up
+                  where it may have the greatest value.
                 </p>
               </div>
             </article>
@@ -124,14 +136,14 @@ export default function HowItWorksPage() {
               <p className={kicker}>Conversation demo</p>
               <h2 id="demo-heading" className={`${heading} mt-4`}>A conversation that feels natural.</h2>
               <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                This existing example shows the tone of a daily check-in and
-                medication reminder. It is a scripted illustration, not a live
-                chatbot or a connection to a patient’s device.
+                This example illustrates the warm, straightforward tone of an
+                everyday patient interaction. It is scripted and is not
+                connected to a real patient.
               </p>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
-                In use, your care team configures reminder timing and snooze
-                intervals in the portal. The device repeats those instructions;
-                it does not choose medicines, check doses, or give medical advice.
+                The Companion is designed to support agreed routines and care
+                priorities. It does not make clinical decisions or provide
+                medical advice.
               </p>
               <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-800 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
                 Arrange a live demonstration <span aria-hidden="true" className="ml-3">→</span>
@@ -166,8 +178,8 @@ export default function HowItWorksPage() {
           <div className={`${wrap} grid gap-5 lg:grid-cols-[.65fr_1.35fr] lg:gap-16`}>
             <h2 id="safe-use-heading" className="text-2xl font-medium">Designed to support care.<br />Not replace it.</h2>
             <div className="space-y-3 text-sm leading-relaxed text-slate-700">
-              <p>The device needs stable power and internet. It is silent from midnight to 6:00 a.m. local time, so reminders must be planned outside those hours. It is not suitable for people with hearing or speech impairments.</p>
-              <p>Care teams must verify medication details and follow up missed medication reminders. The device, portal, and safety alerts are not an emergency service or a substitute for professional judgment. In an emergency, contact local emergency services.</p>
+              <p>The AI Voice Companion requires reliable connectivity and is intended for patients who can interact independently by voice. Care teams should confirm that it is appropriate for each person and care setting.</p>
+              <p>The Companion and care-team insights are not an emergency service or a substitute for professional judgment. Care teams remain responsible for clinical decisions and personal follow-up. In an emergency, contact local emergency services.</p>
             </div>
           </div>
         </aside>
