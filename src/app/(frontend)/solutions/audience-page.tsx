@@ -26,18 +26,18 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 </Link>
               </div>
             </div>
-            <div className="audience-device-card">
-              <div className="device-ring" />
+            <div className="audience-photo-card">
               <Image
-                src="/amethyst-assets/device.png"
-                alt="Amethyst Care Companion voice device"
-                width={560}
-                height={520}
+                src={audience.heroImage}
+                alt={audience.heroImageAlt}
+                width={1024}
+                height={1280}
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1180px) 45vw, 500px"
                 priority
               />
               <div className="audience-signal">
                 <span />
-                Voice support active
+                {audience.heroSignal}
               </div>
             </div>
           </div>
