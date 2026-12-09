@@ -67,8 +67,8 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
     {
       value: "80%",
       unit: "OF PARTICIPANTS",
-      label: "Perceived improved medication adherence",
-      detail: "80% of participants felt that using the Amethyst Care Companion improved their ability to remember medication on time.",
+      label: "Self-reported improved medication adherence",
+      detail: "80% of participants self-reported that the Amethyst Care Companion improved their ability to remember medication on time.",
     },
     {
       value: "73%",
