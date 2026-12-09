@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import type { PressCoverage } from "@/payload-types"
 
@@ -22,6 +23,18 @@ const publicationThemes = [
   "border-amber-200 bg-amber-50 text-amber-950",
   "border-rose-200 bg-rose-50 text-rose-950",
 ]
+const publicationLogos: Record<string, { src: string; width: number; height: number }> = {
+  "ADAPT Centre": { src: "/amethyst-assets/press-logos/adapt.png", width: 187, height: 160 },
+  "Business Plus": { src: "/amethyst-assets/press-logos/business-plus.png", width: 600, height: 84 },
+  "Dealroom": { src: "/amethyst-assets/press-logos/dealroom.png", width: 600, height: 145 },
+  "EIT Health Innovators Community": { src: "/amethyst-assets/press-logos/eit-health.png", width: 366, height: 160 },
+  "InsTech.ie": { src: "/amethyst-assets/press-logos/instech.png", width: 425, height: 105 },
+  "RTÉ": { src: "/amethyst-assets/press-logos/rte.png", width: 303, height: 160 },
+  "Silicon Republic": { src: "/amethyst-assets/press-logos/silicon-republic.png", width: 490, height: 157 },
+  "The Currency": { src: "/amethyst-assets/press-logos/currency.png", width: 212, height: 28 },
+  "The Irish Times": { src: "/amethyst-assets/press-logos/irish-times.png", width: 600, height: 48 },
+  "Trinity College Dublin": { src: "/amethyst-assets/press-logos/tcd.png", width: 464, height: 122 },
+}
 
 function Icon({ kind, className = "" }: { kind: string; className?: string }) {
   return (
@@ -46,6 +59,20 @@ function publicationInitials(source: string) {
 }
 
 function PublicationLogo({ source, light = false }: { source: string; light?: boolean }) {
+  const logo = publicationLogos[source]
+  if (logo) {
+    return (
+      <span className={`inline-flex h-14 min-w-0 max-w-[13rem] items-center justify-center rounded-lg border bg-white px-4 py-2 ${light ? "border-white/25 shadow-sm" : "border-slate-200"}`}>
+        <Image
+          src={logo.src}
+          alt={`${source} logo`}
+          width={logo.width}
+          height={logo.height}
+          className="h-full w-auto max-w-full object-contain"
+        />
+      </span>
+    )
+  }
   const themeIndex = [...source].reduce((sum, character) => sum + character.charCodeAt(0), 0) % publicationThemes.length
   return (
     <span
