@@ -2,7 +2,8 @@ import Link from "next/link"
 
 export type EvidenceSetting = "overview" | "hospitals" | "senior-living" | "homecare"
 
-const reminderSavingPerDay = 15
+const reminderSavingPerHour = 7.5
+const reminderSavingPerDay = 30
 const illustrativeMonthDays = 30
 const monthlyOpportunity = reminderSavingPerDay * illustrativeMonthDays
 
@@ -17,19 +18,19 @@ const perspectives = {
     title: "A starting point for the transition-home business case.",
     intro: "Early experience in Ohio care settings offers a starting point for evaluating support after discharge, including medication routines, patient connection, and more informed follow-up.",
     application: "Translate the evidence into hospital measures",
-    context: "Assess medication follow-through, coordination time, and 30-day unplanned care after discharge. The potential $15 per patient per day reminder comparison is not a hospital cost-saving estimate. Any avoided admission value needs your own outcomes, costs, and payment model.",
+    context: "Assess medication follow-through, coordination time, and unplanned care during the 30 days after discharge. Potential medication-reminder savings of up to $7.50 per hour and up to $30 per patient per day are not a hospital cost-saving estimate. Use your own outcomes, costs, and payment model.",
   },
   "senior-living": {
     title: "Less routine coordination. More room for personal care.",
     intro: "Ohio Living’s feedback highlights a potential medication-reminder saving and the value of prioritizing patient care. Treat it as a starting point for your community’s operating model.",
     application: "Build the community-level business case",
-    context: "The illustrative $450 per patient over 30 days is gross potential reminder-service value—not net savings. Compare it with your existing service, subscription, onboarding, review time, and essential in-person care. Capacity released is not automatically a cash saving.",
+    context: "Potential medication-reminder savings are up to $7.50 per hour and up to $30 per patient per day. That is up to $900 over 30 days before service and implementation costs. Compare this with your existing service and essential in-person care; time released is not automatically a cash saving.",
   },
   homecare: {
     title: "Explore the value of support between home visits.",
     intro: "Care-provider feedback highlights medication reminders and support during isolated hours. Apply that learning to coordination and follow-through without replacing essential homecare.",
     application: "Value the time your team can actually use",
-    context: "The potential $15 per patient per day comparison concerns two daily home-health-aide visits for reminders, not visits that also provide personal or clinical care. Evaluate any change only where safe and appropriate; include device review, follow-up, training, and service costs.",
+    context: "Potential medication-reminder savings are up to $7.50 per hour and up to $30 per patient per day. This comparison applies only to reminder support, not visits that also provide personal or clinical care. Include review, follow-up, training, and service costs.",
   },
 }
 
@@ -58,10 +59,10 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
     : [setting === "hospitals" ? quotes.hospital : setting === "homecare" ? quotes.lake : quotes.ohio]
   const metrics = [
     {
-      value: `$${reminderSavingPerDay}/day`,
-      unit: "PER PATIENT",
+      value: `$${reminderSavingPerHour.toFixed(2)}/hour`,
+      unit: `UP TO $${reminderSavingPerDay}/DAY PER PATIENT`,
       label: "Potential medication-reminder savings",
-      detail: `Ohio Living’s potential saving compared with two daily home-health-aide visits for reminders. Equivalent to $${monthlyOpportunity} per patient over ${illustrativeMonthDays} days, before service and implementation costs.`,
+      detail: `Up to $${reminderSavingPerHour.toFixed(2)} per hour and up to $${reminderSavingPerDay} per patient per day for medication reminders. That is up to $${monthlyOpportunity} over ${illustrativeMonthDays} days, before service and implementation costs.`,
     },
     {
       value: "80%",
@@ -103,7 +104,7 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
           </summary>
           <div className="space-y-3 border-t border-indigo-100 py-5 text-sm leading-relaxed text-slate-600">
             <p>Amethyst Care reports an eight-week pilot across three Ohio sites. The percentages describe participants who perceived improvements as a result of using the Amethyst Care Companion—not the size of an objectively measured improvement. Participant numbers, a control group, and full methods are not provided in the supporting material.</p>
-            <p>The $15 per patient per day figure is a potential medication-reminder service comparison from Ohio Living feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.</p>
+            <p>The figures of up to $7.50 per hour and up to $30 per patient per day are a potential medication-reminder service comparison from Ohio Living feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.</p>
             <p>These are company-supplied pilot findings and individual perspectives, not independently verified clinical evidence or proof of reduced readmissions. Results may not transfer to other care settings. No financial, clinical, or reimbursement outcome is guaranteed.</p>
           </div>
         </details>

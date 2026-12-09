@@ -42,6 +42,32 @@ function ProductImage({ src, alt, className = "", priority = false }: { src: str
   return <Image src={src} alt={alt} width={1280} height={900} priority={priority} className={className} onError={() => setFailed(true)} />
 }
 
+function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
+  return (
+    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-indigo-50 text-[#4c4fcb]" aria-hidden="true">
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {kind === "follow-up" && (
+          <>
+            <path d="M5 3h11l3 3v15H5z" />
+            <path d="M15 3v4h4M8 12l2.2 2.2L16 9" />
+          </>
+        )}
+        {kind === "time" && (
+          <>
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 7v5l3 2M4 4l2 2M20 4l-2 2" />
+          </>
+        )}
+        {kind === "measure" && (
+          <>
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+          </>
+        )}
+      </svg>
+    </span>
+  )
+}
+
 export default function HomePage() {
   const [view, setView] = useState(0)
   return (
@@ -103,12 +129,17 @@ export default function HomePage() {
             </div>
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[
-                ["01", "Address avoidable utilization", "Support discharge follow-through and recovery routines, with the goal of reducing preventable returns to higher-acuity care."],
-                ["02", "Extend workforce capacity", "Create a consistent engagement layer that complements your team and helps focus human follow-up."],
-                ["03", "Make value measurable", "Connect engagement insight with your own clinical and operational measures to evaluate the business case."],
-              ].map(([number, title, text]) => (
+                ["01", "Support discharge follow-up", "Help patients follow recovery routines after leaving hospital, with the goal of preventing avoidable returns.", "follow-up"],
+                ["02", "Give care teams more time", "Provide consistent everyday support so your team can focus personal follow-up where it matters most.", "time"],
+                ["03", "Measure what improves", "Compare engagement with your own care and operational measures to understand the value.", "measure"],
+              ].map(([number, title, text, icon]) => (
                 <article key={number} className="px-4 py-9 first:pl-0 lg:px-8">
-                  <span className="text-sm font-semibold text-[#4c4fcb]">{number} /</span><h3 className="mt-6 text-2xl font-medium">{title}</h3><p className="mt-4 text-base leading-relaxed text-slate-600">{text}</p>
+                  <div className="flex items-center justify-between gap-4">
+                    <CloseGapIcon kind={icon as "follow-up" | "time" | "measure"} />
+                    <span className="text-sm font-semibold text-[#4c4fcb]">{number} /</span>
+                  </div>
+                  <h3 className="mt-6 text-2xl font-medium">{title}</h3>
+                  <p className="mt-4 text-base leading-relaxed text-slate-600">{text}</p>
                 </article>
               ))}
             </div>
