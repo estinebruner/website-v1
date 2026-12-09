@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { PressCoverage } from "@/payload-types"
 
 const types = [
@@ -13,6 +13,15 @@ const container = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
 const eyebrow = "text-xs font-bold uppercase tracking-[0.16em] text-indigo-800"
 const focus = "focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
 const linkedin = "https://www.linkedin.com/company/amethyst-care/"
+const initialArticleCount = 6
+const articlePageSize = 6
+const publicationThemes = [
+  "border-indigo-200 bg-indigo-50 text-indigo-900",
+  "border-violet-200 bg-violet-50 text-violet-900",
+  "border-cyan-200 bg-cyan-50 text-cyan-950",
+  "border-amber-200 bg-amber-50 text-amber-950",
+  "border-rose-200 bg-rose-50 text-rose-950",
+]
 
 function Icon({ kind, className = "" }: { kind: string; className?: string }) {
   return (
@@ -28,6 +37,28 @@ function Icon({ kind, className = "" }: { kind: string; className?: string }) {
 function displayDate(value?: string | null) {
   if (!value || Number.isNaN(Date.parse(value))) return null
   return new Intl.DateTimeFormat("en-IE", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value))
+}
+
+function publicationInitials(source: string) {
+  const shortSource = source.replace(/^The\s+/i, "").trim()
+  if (/^[A-ZÉ+]{2,5}$/.test(shortSource)) return shortSource
+  return shortSource.split(/[\s·]+/).filter(Boolean).slice(0, 2).map(word => word[0]?.toUpperCase()).join("")
+}
+
+function PublicationLogo({ source, light = false }: { source: string; light?: boolean }) {
+  const themeIndex = [...source].reduce((sum, character) => sum + character.charCodeAt(0), 0) % publicationThemes.length
+  return (
+    <span
+      role="img"
+      aria-label={`${source} publication logo`}
+      className={`inline-flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2 ${light ? "border-white/20 bg-white/10 text-white" : publicationThemes[themeIndex]}`}
+    >
+      <span aria-hidden="true" className={`grid h-8 min-w-8 place-items-center rounded-md px-1.5 text-[0.65rem] font-black tracking-[-0.02em] ${light ? "bg-white text-indigo-950" : "bg-white/90 shadow-sm"}`}>
+        {publicationInitials(source)}
+      </span>
+      <span aria-hidden="true" className="truncate text-xs font-bold tracking-tight">{source}</span>
+    </span>
+  )
 }
 
 function ExternalLink({ entry, children, className = "" }: { entry: PressCoverage; children: React.ReactNode; className?: string }) {
@@ -46,7 +77,7 @@ function ArticleCard({ entry }: { entry: PressCoverage }) {
   return (
     <article className="min-w-0">
       <ExternalLink entry={entry} className="group flex h-full flex-col rounded-xl border border-indigo-100 bg-white p-7 transition hover:border-indigo-400 hover:shadow-lg">
-        <div className="mb-6 flex items-center justify-between"><span className="rounded-md bg-indigo-50 p-3 text-indigo-700"><Icon kind="article" /></span><span aria-hidden="true" className="text-xl text-indigo-700">↗</span></div>
+        <div className="mb-6 flex items-start justify-between gap-4"><PublicationLogo source={entry.source} /><span aria-hidden="true" className="pt-2 text-xl text-indigo-700">↗</span></div>
         <Source entry={entry} />
         <h3 className="mt-4 text-2xl font-medium leading-tight group-hover:text-indigo-800">{entry.title}</h3>
         {entry.summary && <p className="mt-4 text-sm leading-relaxed text-slate-600">{entry.summary}</p>}
@@ -76,14 +107,24 @@ function MediaCard({ entry }: { entry: PressCoverage }) {
 export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
   const [filter, setFilter] = useState("all")
   const [query, setQuery] = useState("")
+  const [spotlightIndex, setSpotlightIndex] = useState(0)
+  const [visibleArticleCount, setVisibleArticleCount] = useState(initialArticleCount)
+  useEffect(() => {
+    setSpotlightIndex(0)
+    setVisibleArticleCount(initialArticleCount)
+  }, [filter, query])
   const search = query.trim().toLowerCase()
   const filtered = entries.filter(entry =>
     (filter === "all" || entry.mediaType === filter) &&
     `${entry.title} ${entry.source} ${entry.summary ?? ""}`.toLowerCase().includes(search),
   )
   const articles = filtered.filter(entry => entry.mediaType === "article")
-  const featured = articles.find(entry => entry.featured)
-  const remaining = articles.filter(entry => entry.id !== featured?.id)
+  const featured = articles.filter(entry => entry.featured)
+  const spotlight = featured.length > 0 ? featured[spotlightIndex % featured.length] : null
+  const featuredIds = new Set(featured.map(entry => entry.id))
+  const remaining = articles.filter(entry => !featuredIds.has(entry.id))
+  const visibleArticles = remaining.slice(0, visibleArticleCount)
+  const hiddenArticleCount = Math.max(remaining.length - visibleArticles.length, 0)
   const videos = filtered.filter(entry => entry.mediaType === "video")
   const podcasts = filtered.filter(entry => entry.mediaType === "podcast")
   const posts = filtered.filter(entry => entry.mediaType === "linkedin")
@@ -104,23 +145,48 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
       </div>
       <div aria-live="polite" className={`${container} pt-6 text-sm text-slate-600`}>{filtered.length} {filtered.length === 1 ? "feature" : "features"}{search ? ` matching “${query.trim()}”` : " in our curated archive"}</div>
 
-      {featured && (
-        <section className={`${container} pb-6 pt-8`} aria-label="Featured press story">
-          <ExternalLink entry={featured} className="group grid overflow-hidden rounded-xl bg-[#24264f] text-white lg:grid-cols-[.7fr_1.3fr]">
-            <div className="relative flex min-h-52 flex-col justify-between overflow-hidden border-b border-indigo-300/20 bg-[linear-gradient(145deg,#373a94,#5155bd)] p-8 lg:border-b-0 lg:border-r lg:p-10">
-              <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">In the spotlight</span>
-              <span className="relative mt-8 max-w-xs text-3xl font-medium tracking-tight lg:text-4xl">{featured.source}</span>
-              <span aria-hidden="true" className="absolute -right-14 top-10 h-56 w-56 rounded-full border-[32px] border-indigo-200/10" />
+      {spotlight && (
+        <section className={`${container} pb-6 pt-8`} aria-label="Highlighted press stories" aria-roledescription="carousel">
+          <div className="overflow-hidden rounded-xl bg-[#24264f] text-white">
+            <div role="group" aria-roledescription="slide" aria-label={`${spotlightIndex % featured.length + 1} of ${featured.length}`}>
+              <ExternalLink entry={spotlight} className="group grid lg:grid-cols-[.7fr_1.3fr]">
+                <div className="relative flex min-h-52 flex-col justify-between overflow-hidden border-b border-indigo-300/20 bg-[linear-gradient(145deg,#373a94,#5155bd)] p-8 lg:border-b-0 lg:border-r lg:p-10">
+                  <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">In the spotlight</span>
+                  <span className="relative mt-8 self-start"><PublicationLogo source={spotlight.source} light /></span>
+                  <span aria-hidden="true" className="absolute -right-14 top-10 h-56 w-56 rounded-full border-[32px] border-indigo-200/10" />
+                </div>
+                <div className="min-w-0 p-8 lg:p-10"><Source entry={spotlight} light /><h2 className="mt-5 max-w-2xl text-3xl font-medium leading-tight tracking-tight lg:text-4xl">{spotlight.title}</h2>{spotlight.summary && <p className="mt-5 text-base leading-relaxed text-slate-200">{spotlight.summary}</p>}<span className="mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-semibold">Read the feature <span aria-hidden="true">↗</span></span></div>
+              </ExternalLink>
             </div>
-            <div className="min-w-0 p-8 lg:p-10"><Source entry={featured} light /><h2 className="mt-5 max-w-2xl text-3xl font-medium leading-tight tracking-tight lg:text-4xl">{featured.title}</h2>{featured.summary && <p className="mt-5 text-base leading-relaxed text-slate-200">{featured.summary}</p>}<span className="mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-semibold">Read the feature <span aria-hidden="true">↗</span></span></div>
-          </ExternalLink>
+            {featured.length > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-4 lg:px-10">
+                <p className="text-xs font-semibold text-indigo-100">{spotlightIndex % featured.length + 1} of {featured.length} highlighted articles</p>
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={() => setSpotlightIndex(index => (index - 1 + featured.length) % featured.length)} aria-label="Show previous highlighted article" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>←</button>
+                  <div className="flex gap-2 px-2" aria-label="Choose a highlighted article">
+                    {featured.map((entry, index) => (
+                      <button key={entry.id} type="button" onClick={() => setSpotlightIndex(index)} aria-label={`Show highlighted article ${index + 1}: ${entry.title}`} aria-current={index === spotlightIndex % featured.length ? "true" : undefined} className={`h-2.5 w-2.5 rounded-full transition ${index === spotlightIndex % featured.length ? "bg-white" : "bg-white/35 hover:bg-white/60"} ${focus}`} />
+                    ))}
+                  </div>
+                  <button type="button" onClick={() => setSpotlightIndex(index => (index + 1) % featured.length)} aria-label="Show next highlighted article" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>→</button>
+                </div>
+              </div>
+            )}
+          </div>
         </section>
       )}
 
       {remaining.length > 0 && (
         <section className={`${container} py-14`} aria-labelledby="articles-heading">
           <div className="mb-8 flex items-end justify-between gap-5"><div><p className={eyebrow}>Read</p><h2 id="articles-heading" className="mt-3 text-3xl font-medium tracking-tight md:text-4xl">In the news.</h2></div><span className="text-sm text-slate-600">Independent perspectives</span></div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{remaining.map(entry => <ArticleCard key={entry.id} entry={entry} />)}</div>
+          <div id="recent-articles-grid" className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{visibleArticles.map(entry => <ArticleCard key={entry.id} entry={entry} />)}</div>
+          {hiddenArticleCount > 0 && (
+            <div className="mt-10 flex justify-center">
+              <button type="button" onClick={() => setVisibleArticleCount(count => count + articlePageSize)} aria-controls="recent-articles-grid" className={`inline-flex min-h-12 items-center gap-3 rounded-md border border-indigo-200 bg-white px-6 py-3 text-sm font-semibold text-indigo-900 transition hover:border-indigo-400 hover:bg-indigo-50 ${focus}`}>
+                Load more articles <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700">{Math.min(articlePageSize, hiddenArticleCount)} more</span>
+              </button>
+            </div>
+          )}
           <p className="mt-6 text-xs leading-relaxed text-slate-600">Features open on the original publication’s website. Some publications may require a subscription. Headlines and descriptions may be paraphrased.</p>
         </section>
       )}
