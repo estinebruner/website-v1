@@ -155,7 +155,7 @@ export default function TeamPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[520px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[520px]:grid-cols-2 md:grid-cols-3">
               {team.map((member) => (
                 <article
                   className="group min-w-0"
@@ -167,7 +167,7 @@ export default function TeamPage() {
                       alt={`${member.name}, ${member.role} at Amethyst Care`}
                       width={800}
                       height={800}
-                      sizes="(max-width: 519px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 20vw"
+                      sizes="(max-width: 519px) 100vw, (max-width: 767px) 50vw, 33vw"
                       className="h-full w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0 group-focus-within:grayscale-0 motion-reduce:transition-none"
                     />
                   </div>
