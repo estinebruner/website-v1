@@ -146,7 +146,7 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
     `${entry.title} ${entry.source} ${entry.summary ?? ""}`.toLowerCase().includes(search),
   )
   const articles = filtered.filter(entry => entry.mediaType === "article")
-  const featured = articles.filter(entry => entry.featured)
+  const featured = filtered.filter(entry => entry.featured && entry.mediaType !== "linkedin")
   const spotlight = featured.length > 0 ? featured[spotlightIndex % featured.length] : null
   const featuredIds = new Set(featured.map(entry => entry.id))
   const remaining = articles.filter(entry => !featuredIds.has(entry.id))
@@ -178,24 +178,24 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
             <div role="group" aria-roledescription="slide" aria-label={`${spotlightIndex % featured.length + 1} of ${featured.length}`}>
               <ExternalLink entry={spotlight} className="group grid lg:grid-cols-[.7fr_1.3fr]">
                 <div className="relative flex min-h-52 flex-col justify-between overflow-hidden border-b border-indigo-300/20 bg-[linear-gradient(145deg,#373a94,#5155bd)] p-8 lg:border-b-0 lg:border-r lg:p-10">
-                  <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">In the spotlight</span>
+                  <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">{spotlight.mediaType === "podcast" ? "Featured podcast" : "In the spotlight"}</span>
                   <span className="relative mt-8 self-start"><PublicationLogo source={spotlight.source} light /></span>
                   <span aria-hidden="true" className="absolute -right-14 top-10 h-56 w-56 rounded-full border-[32px] border-indigo-200/10" />
                 </div>
-                <div className="min-w-0 p-8 lg:p-10"><Source entry={spotlight} light /><h2 className="mt-5 max-w-2xl text-3xl font-medium leading-tight tracking-tight lg:text-4xl">{spotlight.title}</h2>{spotlight.summary && <p className="mt-5 text-base leading-relaxed text-slate-200">{spotlight.summary}</p>}<span className="mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-semibold">Read the feature <span aria-hidden="true">↗</span></span></div>
+                <div className="min-w-0 p-8 lg:p-10"><Source entry={spotlight} light /><h2 className="mt-5 max-w-2xl text-3xl font-medium leading-tight tracking-tight lg:text-4xl">{spotlight.title}</h2>{spotlight.summary && <p className="mt-5 text-base leading-relaxed text-slate-200">{spotlight.summary}</p>}<span className="mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-semibold">{spotlight.mediaType === "podcast" ? "Listen on Spotify" : spotlight.mediaType === "video" ? "Watch the feature" : "Read the feature"} <span aria-hidden="true">↗</span></span></div>
               </ExternalLink>
             </div>
             {featured.length > 1 && (
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-4 lg:px-10">
-                <p className="text-xs font-semibold text-indigo-100">{spotlightIndex % featured.length + 1} of {featured.length} highlighted articles</p>
+                <p className="text-xs font-semibold text-indigo-100">{spotlightIndex % featured.length + 1} of {featured.length} highlighted stories</p>
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => setSpotlightIndex(index => (index - 1 + featured.length) % featured.length)} aria-label="Show previous highlighted article" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>←</button>
+                  <button type="button" onClick={() => setSpotlightIndex(index => (index - 1 + featured.length) % featured.length)} aria-label="Show previous highlighted story" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>←</button>
                   <div className="flex gap-2 px-2" aria-label="Choose a highlighted article">
                     {featured.map((entry, index) => (
-                      <button key={entry.id} type="button" onClick={() => setSpotlightIndex(index)} aria-label={`Show highlighted article ${index + 1}: ${entry.title}`} aria-current={index === spotlightIndex % featured.length ? "true" : undefined} className={`h-2.5 w-2.5 rounded-full transition ${index === spotlightIndex % featured.length ? "bg-white" : "bg-white/35 hover:bg-white/60"} ${focus}`} />
+                      <button key={entry.id} type="button" onClick={() => setSpotlightIndex(index)} aria-label={`Show highlighted story ${index + 1}: ${entry.title}`} aria-current={index === spotlightIndex % featured.length ? "true" : undefined} className={`h-2.5 w-2.5 rounded-full transition ${index === spotlightIndex % featured.length ? "bg-white" : "bg-white/35 hover:bg-white/60"} ${focus}`} />
                     ))}
                   </div>
-                  <button type="button" onClick={() => setSpotlightIndex(index => (index + 1) % featured.length)} aria-label="Show next highlighted article" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>→</button>
+                  <button type="button" onClick={() => setSpotlightIndex(index => (index + 1) % featured.length)} aria-label="Show next highlighted story" className={`grid min-h-11 min-w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:bg-white/10 ${focus}`}>→</button>
                 </div>
               </div>
             )}
