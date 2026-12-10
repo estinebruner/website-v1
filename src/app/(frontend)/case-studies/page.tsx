@@ -21,11 +21,12 @@ const collaborations = [
       "Working alongside senior living expertise to shape deployment around patient experience, team workflows, and practical care delivery.",
   },
   {
-    logo: "/amethyst-assets/partners/relate-care-logo.png",
-    name: "RelateCare",
-    label: "Care delivery collaboration",
+    logo: "/amethyst-assets/partners/lake-county-council-on-aging-logo.jpg",
+    name: "Lake County Council on Aging",
+    label: "Community aging services pilot",
     description:
-      "Bringing operational care experience into the development of scalable, proactive engagement for complex healthcare environments.",
+      "An eight-week home-based pilot explored usability, social connection, and everyday reminder support for older adults living independently.",
+    href: "/case-studies/lake-county-council-on-aging",
   },
 ]
 
