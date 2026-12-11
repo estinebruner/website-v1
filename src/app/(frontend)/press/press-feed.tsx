@@ -26,14 +26,22 @@ const publicationThemes = [
 const publicationLogos: Record<string, { src: string; width: number; height: number }> = {
   "ADAPT Centre": { src: "/amethyst-assets/press-logos/adapt.png", width: 187, height: 160 },
   "Business Plus": { src: "/amethyst-assets/press-logos/business-plus.png", width: 600, height: 84 },
+  "Business Post": { src: "/amethyst-assets/press-logos/business-post.png", width: 600, height: 155 },
   "Dealroom": { src: "/amethyst-assets/press-logos/dealroom.png", width: 600, height: 145 },
   "EIT Health Innovators Community": { src: "/amethyst-assets/press-logos/eit-health.png", width: 366, height: 160 },
   "InsTech.ie": { src: "/amethyst-assets/press-logos/instech.png", width: 425, height: 105 },
+  "Irish Tech News": { src: "/amethyst-assets/press-logos/irish-tech-news.png", width: 600, height: 159 },
+  "Pulse+IT": { src: "/amethyst-assets/press-logos/pulse-it.png", width: 600, height: 74 },
   "RTÉ": { src: "/amethyst-assets/press-logos/rte.png", width: 303, height: 160 },
   "Silicon Republic": { src: "/amethyst-assets/press-logos/silicon-republic.png", width: 490, height: 157 },
+  "Techopia": { src: "/amethyst-assets/press-logos/techopia.png", width: 600, height: 155 },
+  "The Anglo-Celt": { src: "/amethyst-assets/press-logos/anglo-celt.png", width: 600, height: 98 },
+  "The Connaught Telegraph": { src: "/amethyst-assets/press-logos/connaught-telegraph.png", width: 600, height: 142 },
   "The Currency": { src: "/amethyst-assets/press-logos/currency.png", width: 212, height: 28 },
   "The Irish Times": { src: "/amethyst-assets/press-logos/irish-times.png", width: 600, height: 48 },
+  "ThinkBusiness": { src: "/amethyst-assets/press-logos/thinkbusiness.png", width: 474, height: 106 },
   "Trinity College Dublin": { src: "/amethyst-assets/press-logos/tcd.png", width: 464, height: 122 },
+  "Westmeath Independent": { src: "/amethyst-assets/press-logos/westmeath-independent.png", width: 600, height: 82 },
 }
 
 function Icon({ kind, className = "" }: { kind: string; className?: string }) {
