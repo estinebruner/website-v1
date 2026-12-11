@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 import DeckEvidence from "./deck-evidence"
@@ -40,6 +40,72 @@ function ProductImage({ src, alt, className = "", priority = false }: { src: str
     </div>
   )
   return <Image src={src} alt={alt} width={1280} height={900} priority={priority} className={className} onError={() => setFailed(true)} />
+}
+
+function HeroAnimation() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [isPlaying, setIsPlaying] = useState(true)
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const syncPlayback = () => {
+      const video = videoRef.current
+      if (!video) return
+      if (reducedMotion.matches) {
+        video.pause()
+        setIsPlaying(false)
+      } else {
+        void video.play().catch(() => setIsPlaying(false))
+      }
+    }
+
+    syncPlayback()
+    reducedMotion.addEventListener("change", syncPlayback)
+    return () => reducedMotion.removeEventListener("change", syncPlayback)
+  }, [])
+
+  const togglePlayback = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      void video.play().catch(() => setIsPlaying(false))
+    } else {
+      video.pause()
+    }
+  }
+
+  return (
+    <div className="relative w-full">
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/amethyst-assets/homepage-companion-loop-poster.webp"
+        preload="metadata"
+        aria-label="Animated demonstration of the Amethyst Care Companion voice interface"
+        className="h-72 w-full object-contain md:h-80"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      >
+        <source src="/amethyst-assets/homepage-companion-loop.mp4" type="video/mp4" />
+        Your browser does not support the Amethyst Care Companion animation.
+      </video>
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={isPlaying ? "Pause Companion animation" : "Play Companion animation"}
+        className="absolute bottom-3 right-3 grid min-h-11 min-w-11 place-items-center rounded-full border border-indigo-100 bg-white/90 text-[#373a94] shadow-sm backdrop-blur transition hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+      >
+        {isPlaying ? (
+          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zM10 2h3v12h-3z" /></svg>
+        ) : (
+          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16" fill="currentColor"><path d="m4 2 10 6-10 6z" /></svg>
+        )}
+      </button>
+    </div>
+  )
 }
 
 function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
@@ -98,7 +164,7 @@ export default function HomePage() {
                   <span>AMETHYST CARE COMPANION</span><span className="text-[#4447b2]">DEVICE + PLATFORM</span>
                 </div>
                 <div className="relative grid min-h-72 place-items-center bg-[radial-gradient(ellipse,#e6e8ff_0%,#ffffff_68%)] md:min-h-80">
-                  <ProductImage priority src="/amethyst-assets/device.png" alt="Amethyst Care Companion voice device, connected to the care-team platform" className="h-72 w-full object-contain mix-blend-multiply" />
+                  <HeroAnimation />
                 </div>
                 <div className="grid grid-cols-3 gap-3 border-t border-slate-100 pt-5 text-center text-xs font-semibold text-slate-600">
                   <span>Engage</span><span>Understand</span><span>Inform action</span>
