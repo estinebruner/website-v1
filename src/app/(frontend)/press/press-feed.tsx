@@ -43,6 +43,16 @@ const publicationLogos: Record<string, { src: string; width: number; height: num
   "Trinity College Dublin": { src: "/amethyst-assets/press-logos/tcd.png", width: 464, height: 122 },
   "Westmeath Independent": { src: "/amethyst-assets/press-logos/westmeath-independent.png", width: 600, height: 82 },
 }
+const spotlightImages: Record<string, { src: string; alt: string }> = {
+  "Companion AI That Cares: Rebecca McManus on Supporting Older People at Home": {
+    src: "/amethyst-assets/press/builders-in-health-podcast.jpg",
+    alt: "Builders in Health podcast artwork featuring Rebecca McManus",
+  },
+  "Family challenges provided spur for founding of AI healthtech business": {
+    src: "/amethyst-assets/press/business-post-feature.jpg",
+    alt: "Rebecca McManus photographed for the Business Post",
+  },
+}
 
 function Icon({ kind, className = "" }: { kind: string; className?: string }) {
   return (
@@ -156,6 +166,7 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
   const articles = filtered.filter(entry => entry.mediaType === "article")
   const featured = filtered.filter(entry => entry.featured && entry.mediaType !== "linkedin")
   const spotlight = featured.length > 0 ? featured[spotlightIndex % featured.length] : null
+  const spotlightImage = spotlight ? spotlightImages[spotlight.title] : undefined
   const featuredIds = new Set(featured.map(entry => entry.id))
   const remaining = articles.filter(entry => !featuredIds.has(entry.id))
   const visibleArticles = remaining.slice(0, visibleArticleCount)
@@ -184,12 +195,25 @@ export default function PressFeed({ entries }: { entries: PressCoverage[] }) {
         <section className={`${container} pb-6 pt-8`} aria-label="Highlighted press stories" aria-roledescription="carousel">
           <div className="overflow-hidden rounded-xl bg-[#24264f] text-white">
             <div role="group" aria-roledescription="slide" aria-label={`${spotlightIndex % featured.length + 1} of ${featured.length}`}>
-              <ExternalLink entry={spotlight} className="group grid lg:grid-cols-[.7fr_1.3fr]">
-                <div className="relative flex min-h-52 flex-col justify-between overflow-hidden border-b border-indigo-300/20 bg-[linear-gradient(145deg,#373a94,#5155bd)] p-8 lg:border-b-0 lg:border-r lg:p-10">
-                  <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">{spotlight.mediaType === "podcast" ? "Featured podcast" : "In the spotlight"}</span>
-                  <span className="relative mt-8 self-start"><PublicationLogo source={spotlight.source} light /></span>
-                  <span aria-hidden="true" className="absolute -right-14 top-10 h-56 w-56 rounded-full border-[32px] border-indigo-200/10" />
-                </div>
+              <ExternalLink entry={spotlight} className={`group grid ${spotlightImage ? "lg:grid-cols-[.9fr_1.1fr]" : "lg:grid-cols-[.7fr_1.3fr]"}`}>
+                {spotlightImage ? (
+                  <div className="relative aspect-[16/9] min-h-52 overflow-hidden border-b border-indigo-300/20 lg:aspect-auto lg:min-h-0 lg:border-b-0 lg:border-r">
+                    <Image
+                      src={spotlightImage.src}
+                      alt={spotlightImage.alt}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1023px) calc(100vw - 40px), 45vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex min-h-52 flex-col justify-between overflow-hidden border-b border-indigo-300/20 bg-[linear-gradient(145deg,#373a94,#5155bd)] p-8 lg:border-b-0 lg:border-r lg:p-10">
+                    <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">{spotlight.mediaType === "podcast" ? "Featured podcast" : "In the spotlight"}</span>
+                    <span className="relative mt-8 self-start"><PublicationLogo source={spotlight.source} light /></span>
+                    <span aria-hidden="true" className="absolute -right-14 top-10 h-56 w-56 rounded-full border-[32px] border-indigo-200/10" />
+                  </div>
+                )}
                 <div className="min-w-0 p-8 lg:p-10"><Source entry={spotlight} light /><h2 className="mt-5 max-w-2xl text-3xl font-medium leading-tight tracking-tight lg:text-4xl">{spotlight.title}</h2>{spotlight.summary && <p className="mt-5 text-base leading-relaxed text-slate-200">{spotlight.summary}</p>}<span className="mt-7 inline-flex min-h-11 items-center gap-5 text-sm font-semibold">{spotlight.mediaType === "podcast" ? "Listen on Spotify" : spotlight.mediaType === "video" ? "Watch the feature" : "Read the feature"} <span aria-hidden="true">↗</span></span></div>
               </ExternalLink>
             </div>
