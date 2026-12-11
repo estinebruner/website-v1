@@ -135,7 +135,15 @@ export default function HomePage() {
 
         <section className="border-b border-slate-100 py-9">
           <div className={wrap}>
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-600">Our care, research & innovation ecosystem</p>
+            <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">Our care, research & innovation ecosystem</p>
+              <Link
+                href="/partners"
+                className="inline-flex min-h-11 items-center text-xs font-bold text-[#4447b2] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
+              >
+                Meet our partners <span aria-hidden="true">&nbsp;→</span>
+              </Link>
+            </div>
             <div className="mt-7 grid grid-cols-3 items-center gap-7 lg:grid-cols-6 lg:gap-12">
               {partners.map(([file, name]) => <ProductImage key={name} src={`/amethyst-assets/partners/${file}`} alt={name} className="h-14 w-full object-contain" />)}
             </div>
