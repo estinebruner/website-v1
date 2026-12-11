@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 import DeckEvidence from "./deck-evidence"
@@ -43,68 +43,20 @@ function ProductImage({ src, alt, className = "", priority = false }: { src: str
 }
 
 function HeroAnimation() {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [isPlaying, setIsPlaying] = useState(true)
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const syncPlayback = () => {
-      const video = videoRef.current
-      if (!video) return
-      if (reducedMotion.matches) {
-        video.pause()
-        setIsPlaying(false)
-      } else {
-        void video.play().catch(() => setIsPlaying(false))
-      }
-    }
-
-    syncPlayback()
-    reducedMotion.addEventListener("change", syncPlayback)
-    return () => reducedMotion.removeEventListener("change", syncPlayback)
-  }, [])
-
-  const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
-    if (video.paused) {
-      void video.play().catch(() => setIsPlaying(false))
-    } else {
-      video.pause()
-    }
-  }
-
   return (
-    <div className="relative w-full">
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        poster="/amethyst-assets/homepage-companion-loop-poster.webp"
-        preload="metadata"
-        aria-label="Animated demonstration of the Amethyst Care Companion voice interface"
-        className="h-72 w-full object-contain md:h-80"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-      >
-        <source src="/amethyst-assets/homepage-companion-loop.mp4" type="video/mp4" />
-        Your browser does not support the Amethyst Care Companion animation.
-      </video>
-      <button
-        type="button"
-        onClick={togglePlayback}
-        aria-label={isPlaying ? "Pause Companion animation" : "Play Companion animation"}
-        className="absolute bottom-3 right-3 grid min-h-11 min-w-11 place-items-center rounded-full border border-indigo-100 bg-white/90 text-[#373a94] shadow-sm backdrop-blur transition hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-      >
-        {isPlaying ? (
-          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zM10 2h3v12h-3z" /></svg>
-        ) : (
-          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16" fill="currentColor"><path d="m4 2 10 6-10 6z" /></svg>
-        )}
-      </button>
-    </div>
+    <video
+      autoPlay
+      loop
+      muted
+      playsInline
+      poster="/amethyst-assets/homepage-companion-loop-poster.webp"
+      preload="metadata"
+      aria-label="Animated demonstration of the Amethyst Care Companion voice interface"
+      className="aspect-square h-auto w-full object-cover"
+    >
+      <source src="/amethyst-assets/homepage-companion-loop.mp4" type="video/mp4" />
+      Your browser does not support the Amethyst Care Companion animation.
+    </video>
   )
 }
 
@@ -158,21 +110,24 @@ export default function HomePage() {
               </div>
               <p className="mt-8 border-t border-indigo-100 pt-5 text-sm text-slate-600">For health systems, senior living, and care organizations.</p>
             </div>
-            <div className="relative min-w-0">
-              <div className="rounded-xl border border-indigo-100 bg-white p-5 shadow-[0_24px_70px_-30px_#6066a0] md:p-7">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4 text-xs font-semibold text-slate-600">
-                  <span>AMETHYST CARE COMPANION</span><span className="text-[#4447b2]">DEVICE + PLATFORM</span>
-                </div>
-                <div className="relative grid min-h-72 place-items-center bg-[radial-gradient(ellipse,#e6e8ff_0%,#ffffff_68%)] md:min-h-80">
+            <div className="relative min-w-0 lg:pl-4">
+              <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,#dfe1ff_0%,rgba(239,240,255,.7)_42%,transparent_72%)]" />
+              <div aria-hidden="true" className="absolute -right-10 top-4 h-36 w-36 rounded-full border border-indigo-200/70" />
+              <div className="relative mx-auto max-w-[34rem] pb-10">
+                <div className="overflow-hidden rounded-[2.5rem] bg-[#eeeafb] shadow-[0_32px_80px_-38px_rgba(49,46,110,.55)]">
                   <HeroAnimation />
                 </div>
-                <div className="grid grid-cols-3 gap-3 border-t border-slate-100 pt-5 text-center text-xs font-semibold text-slate-600">
-                  <span>Engage</span><span>Understand</span><span>Inform action</span>
+                <div className="absolute bottom-0 left-1/2 flex w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 items-center gap-4 rounded-xl border border-indigo-100 bg-white/95 px-5 py-4 shadow-[0_18px_45px_-24px_rgba(35,37,78,.55)] backdrop-blur">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-indigo-50 text-[#4c4fcb]" aria-hidden="true">
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                      <path d="M4 12h2m2-4v8m4-12v16m4-12v8m4-4h-2" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#4447b2]">Companion in action</p>
+                    <p className="mt-1 text-sm font-medium text-[#24264f]">Voice-first support, connected to care insight.</p>
+                  </div>
                 </div>
-              </div>
-              <div className="relative ml-8 mt-[-12px] rounded-lg border border-indigo-100 bg-[#24264f] p-5 text-white shadow-xl md:ml-16">
-                <p className="text-xs font-semibold uppercase tracking-widest text-indigo-100">From interaction to insight</p>
-                <p className="mt-2 text-base">A connected view of care between visits.</p>
               </div>
             </div>
           </div>
