@@ -26,6 +26,7 @@ export default function SiteFooter() {
         <div className="footer-links">
           <strong>Explore</strong>
           <Link href="/chatbot-demo">How It Works</Link>
+          <Link href="/partners">Our Partners</Link>
           <Link href="/case-studies">Case Studies</Link>
           <Link href="/team">About Us</Link>
           <Link href="/press">In the News</Link>
