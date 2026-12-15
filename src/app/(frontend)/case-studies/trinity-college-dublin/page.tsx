@@ -243,7 +243,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
             </p>
             <Link
               className="button mt-8"
-              href={contactHref({ inquiry: "case-study", setting: "research", study: "trinity-college-dublin" })}
+              href={contactHref({ inquiry: "case-study", study: "trinity-college-dublin" })}
             >
               Request the full case study <span aria-hidden="true">→</span>
             </Link>

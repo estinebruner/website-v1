@@ -4,7 +4,7 @@
 // contact) AND emails info@amethystcare.ie via Resend. The visitor sees
 // success if at least one of the two succeeds.
 
-import { careSettings, inquiryTypes, labelFor } from "../options"
+import { inquiryTypes, labelFor } from "../options"
 
 const DESTINATION_EMAIL = "info@amethystcare.ie"
 
@@ -15,7 +15,6 @@ type ContactSubmission = {
   organization: string
   role: string
   inquiryType: string
-  careSetting: string
   message: string
 }
 
@@ -64,7 +63,6 @@ async function sendToHubSpot(request: Request, data: ContactSubmission) {
     { objectTypeId: "0-1", name: "company", value: data.organization },
     { objectTypeId: "0-1", name: "jobtitle", value: data.role },
     { objectTypeId: "0-1", name: "inquiry_type", value: data.inquiryType },
-    { objectTypeId: "0-1", name: "care_setting", value: data.careSetting },
     { objectTypeId: "0-1", name: "message", value: data.message },
   ].filter((field) => field.value)
 
@@ -111,7 +109,6 @@ async function sendEmail(data: ContactSubmission) {
 
   const { firstName, lastName, email, organization, role, message } = data
   const inquiryType = labelFor(inquiryTypes, data.inquiryType) ?? data.inquiryType
-  const careSetting = labelFor(careSettings, data.careSetting) ?? data.careSetting
   const safeName = `${escapeHtml(firstName)} ${escapeHtml(lastName)}`
 
   try {
@@ -130,7 +127,6 @@ async function sendEmail(data: ContactSubmission) {
           <div style="font-family:Arial,sans-serif;color:#191a2b;line-height:1.6;max-width:680px">
             <h1 style="font-size:24px">New Amethyst Care website inquiry</h1>
             <p><strong>Inquiry:</strong> ${escapeHtml(inquiryType)}</p>
-            <p><strong>Care setting:</strong> ${escapeHtml(careSetting)}</p>
             <p><strong>Name:</strong> ${safeName}</p>
             <p><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p><strong>Organization:</strong> ${escapeHtml(organization)}</p>
@@ -183,7 +179,6 @@ export async function POST(request: Request) {
     organization: clean(body.organization, 140),
     role: clean(body.role, 120),
     inquiryType: clean(body.inquiryType, 40),
-    careSetting: clean(body.careSetting, 40),
     message: clean(body.message, 3000),
   }
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -194,8 +189,7 @@ export async function POST(request: Request) {
     !emailPattern.test(data.email) ||
     !data.organization ||
     !data.message ||
-    !labelFor(inquiryTypes, data.inquiryType) ||
-    !labelFor(careSettings, data.careSetting)
+    !labelFor(inquiryTypes, data.inquiryType)
   ) {
     return Response.json(
       { message: "Please complete all required fields with valid information." },

@@ -260,7 +260,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
             </p>
             <Link
               className="button mt-8"
-              href={contactHref({ inquiry: "case-study", setting: "aging-services", study: "lake-county-council-on-aging" })}
+              href={contactHref({ inquiry: "case-study", study: "lake-county-council-on-aging" })}
             >
               Request the full case study <span aria-hidden="true">→</span>
             </Link>

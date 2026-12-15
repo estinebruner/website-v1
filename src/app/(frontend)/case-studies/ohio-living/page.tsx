@@ -263,7 +263,7 @@ export default function OhioLivingCaseStudyPage() {
             </p>
             <Link
               className="button mt-8"
-              href={contactHref({ inquiry: "case-study", setting: "senior-living", study: "ohio-living" })}
+              href={contactHref({ inquiry: "case-study", study: "ohio-living" })}
             >
               Request the full case study <span aria-hidden="true">→</span>
             </Link>

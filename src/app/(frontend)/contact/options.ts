@@ -13,14 +13,6 @@ export const inquiryTypes = [
   { value: "other", label: "Other" },
 ] as const
 
-export const careSettings = [
-  { value: "hospital", label: "Hospital or hospital at home" },
-  { value: "senior-living", label: "Independent or assisted living" },
-  { value: "homecare", label: "Homecare" },
-  { value: "aging-services", label: "Community aging services" },
-  { value: "research", label: "Research or academic" },
-  { value: "other", label: "Other" },
-] as const
 
 export const caseStudies = {
   "ohio-living": "Ohio Living",
@@ -29,7 +21,6 @@ export const caseStudies = {
 } as const
 
 export type InquiryType = (typeof inquiryTypes)[number]["value"]
-export type CareSetting = (typeof careSettings)[number]["value"]
 export type CaseStudy = keyof typeof caseStudies
 
 export function labelFor(
@@ -43,12 +34,10 @@ export function labelFor(
 // contactHref({ inquiry: "demo" }) -> "/contact?inquiry=demo#contact-form-title"
 export function contactHref(params: {
   inquiry?: InquiryType
-  setting?: CareSetting
   study?: CaseStudy
 } = {}) {
   const search = new URLSearchParams()
   if (params.inquiry) search.set("inquiry", params.inquiry)
-  if (params.setting) search.set("setting", params.setting)
   if (params.study) search.set("study", params.study)
   const query = search.toString()
   return `/contact${query ? `?${query}` : ""}#contact-form-title`

@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react"
 import {
-  careSettings,
   caseStudies,
   inquiryTypes,
   labelFor,
@@ -15,18 +14,15 @@ export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle")
   const [message, setMessage] = useState("")
   const [inquiryType, setInquiryType] = useState("")
-  const [careSetting, setCareSetting] = useState("")
   const [details, setDetails] = useState("")
 
-  // Pre-fill from links such as /contact?inquiry=demo&setting=homecare
+  // Pre-fill from links such as /contact?inquiry=demo
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const inquiry = params.get("inquiry") ?? ""
-    const setting = params.get("setting") ?? ""
     const study = params.get("study") ?? ""
 
     if (labelFor(inquiryTypes, inquiry)) setInquiryType(inquiry)
-    if (labelFor(careSettings, setting)) setCareSetting(setting)
     if (study in caseStudies) {
       setDetails(
         `I'd like to receive the full ${caseStudies[study as CaseStudy]} case study.\n\n`,
@@ -56,7 +52,6 @@ export default function ContactForm() {
 
       form.reset()
       setInquiryType("")
-      setCareSetting("")
       setDetails("")
       setStatus("success")
       setMessage("Thank you. Our team will be in touch shortly.")
@@ -128,44 +123,24 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <div className="contact-form-row">
-        <label>
-          <span>How can we help?</span>
-          <select
-            name="inquiryType"
-            value={inquiryType}
-            onChange={(event) => setInquiryType(event.target.value)}
-            required
-          >
-            <option value="" disabled>
-              Select a topic
+      <label>
+        <span>How can we help?</span>
+        <select
+          name="inquiryType"
+          value={inquiryType}
+          onChange={(event) => setInquiryType(event.target.value)}
+          required
+        >
+          <option value="" disabled>
+            Select a topic
+          </option>
+          {inquiryTypes.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
             </option>
-            {inquiryTypes.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Care setting</span>
-          <select
-            name="careSetting"
-            value={careSetting}
-            onChange={(event) => setCareSetting(event.target.value)}
-            required
-          >
-            <option value="" disabled>
-              Select your setting
-            </option>
-            {careSettings.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+          ))}
+        </select>
+      </label>
 
       <label>
         <span>Tell us about your organization and goals</span>
