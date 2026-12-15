@@ -107,7 +107,7 @@ export default function OhioLivingCaseStudyPage() {
                 </p>
                 <p>
                   Pre- and post-pilot interviews focused on participants&apos;
-                  experience of using the Companion, perceived changes in
+                  experience of using the Amethyst Care Companion, perceived changes in
                   medication and task routines, and whether conversation
                   supported social engagement or reduced feelings of loneliness.
                 </p>
@@ -133,7 +133,7 @@ export default function OhioLivingCaseStudyPage() {
                 A voice-first companion shaped around everyday routines.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion provided conversational engagement,
+                The Amethyst Care Companion provided conversational engagement,
                 personalized medication and task reminders, emotional well-being
                 check-ins, and engagement insights that could help care teams
                 understand patterns over time.

@@ -66,7 +66,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot led through Trinity College Dublin&apos;s
-                  ADAPT Research Centre explored the Amethyst Companion&apos;s
+                  ADAPT Research Centre explored the Amethyst Care Companion&apos;s
                   usability, screening accuracy, and potential to support
                   everyday routines and emotional well-being.
                 </p>
@@ -133,7 +133,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
                 An AI voice companion shaped around everyday life.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion offered conversational support,
+                The Amethyst Care Companion offered conversational support,
                 personalized reminders, useful information, emotional well-being
                 check-ins, and healthcare screenings through an accessible
                 voice-first experience.

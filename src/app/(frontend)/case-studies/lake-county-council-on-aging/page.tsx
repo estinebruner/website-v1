@@ -107,7 +107,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 </p>
                 <p>
                   The study explored participants&apos; experience of using the
-                  Companion, perceived changes in loneliness and social
+                  Amethyst Care Companion, perceived changes in loneliness and social
                   engagement, and whether reminders helped with medications or
                   daily tasks.
                 </p>
@@ -133,7 +133,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 An AI voice companion shaped around life at home.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion provided conversational engagement,
+                The Amethyst Care Companion provided conversational engagement,
                 personalized reminders, everyday information, emotional
                 well-being check-ins, and a way for care teams to understand
                 engagement patterns over time.

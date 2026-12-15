@@ -8,7 +8,7 @@ import SiteHeader from "../site-header"
 export const metadata: Metadata = {
   title: "How it works | Amethyst Care",
   description:
-    "See how the Amethyst Care AI Voice Companion supports patients and helps care teams turn everyday engagement into more informed decisions.",
+    "See how the Amethyst Care Companion supports patients and helps care teams turn everyday engagement into more informed decisions.",
 }
 
 const steps = [
@@ -18,7 +18,7 @@ const steps = [
   },
   {
     title: "Patients interact using only their voice.",
-    text: "The AI Voice Companion makes everyday support accessible without a screen. Patients can talk naturally, respond to prompts, and engage with reminders and check-ins by voice.",
+    text: "The Companion makes everyday support accessible without a screen. Patients can talk naturally, respond to prompts, and engage with reminders and check-ins by voice.",
   },
   {
     title: "Your team reviews insights.",
@@ -51,7 +51,7 @@ export default function HowItWorksPage() {
               <span className="text-indigo-700">A connected view for care teams.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600">
-              The Amethyst Care AI Voice Companion gives patients an accessible
+              The Amethyst Care Companion gives patients an accessible
               way to engage with everyday support. Their interactions can help
               care teams see patterns, understand changing needs, and make more
               informed decisions.
@@ -183,7 +183,7 @@ export default function HowItWorksPage() {
           <div className={`${wrap} grid gap-5 lg:grid-cols-[.65fr_1.35fr] lg:gap-16`}>
             <h2 id="safe-use-heading" className="text-2xl font-medium">Designed to support care.<br />Not replace it.</h2>
             <div className="space-y-3 text-sm leading-relaxed text-slate-700">
-              <p>The AI Voice Companion requires reliable connectivity and is intended for patients who can interact independently by voice. Care teams should confirm that it is appropriate for each person and care setting.</p>
+              <p>The Companion requires reliable connectivity and is intended for patients who can interact independently by voice. Care teams should confirm that it is appropriate for each person and care setting.</p>
               <p>The Companion and care-team insights are not an emergency service or a substitute for professional judgment. Care teams remain responsible for clinical decisions and personal follow-up. In an emergency, contact local emergency services.</p>
             </div>
           </div>

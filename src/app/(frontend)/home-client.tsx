@@ -132,7 +132,7 @@ export default function HomePage() {
                     </svg>
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#4447b2]">Companion in action</p>
+                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#4447b2]">Amethyst Care Companion in action</p>
                     <p className="mt-1 text-sm font-medium text-[#24264f]">Voice-first support, connected to care insight.</p>
                   </div>
                 </div>
