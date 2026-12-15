@@ -55,8 +55,8 @@ export default function PartnersPage() {
               Our partners.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
-              We work with care, research, and innovation organizations that
-              share our commitment to extending the reach of human care.
+              We work with care providers, researchers, and innovators who want
+              to help older adults live well at home.
             </p>
           </div>
         </section>
@@ -68,8 +68,8 @@ export default function PartnersPage() {
                 Working together.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Partnerships across research, healthcare, aging services, and
-                innovation help us learn, evaluate, and build responsibly.
+                Our partners help us test Amethyst Care in real life, measure
+                what works, and keep improving.
               </p>
             </div>
 
@@ -103,8 +103,8 @@ export default function PartnersPage() {
               Want to become a partner?
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">
-              Tell us about your organization and the opportunity you see to
-              improve support between care contacts.
+              Tell us about your organization and how you’d like to work
+              together.
             </p>
             <Link
               href={contactHref({ inquiry: "partnership" })}

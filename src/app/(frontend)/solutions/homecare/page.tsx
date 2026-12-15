@@ -5,7 +5,7 @@ import { audiences } from "../audience-data"
 export const metadata: Metadata = {
   title: "Amethyst Care for Homecare Organizations",
   description:
-    "Help homecare teams support clients with voice-based routines and engagement between scheduled visits.",
+    "Help homecare clients keep up with medications and daily routines between visits, and show coordinators who needs a call.",
 }
 
 export default function HomecarePage() {

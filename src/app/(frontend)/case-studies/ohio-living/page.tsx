@@ -8,19 +8,19 @@ import SiteHeader from "../../site-header"
 const reportedOutcomes = [
   {
     value: "89%",
-    label: "self-reported that the Companion was not unnecessarily complex",
+    label: "said the Companion wasn’t too complicated",
   },
   {
     value: "78%",
-    label: "self-reported improved ability to remember medication on time",
+    label: "said it helped them remember their medications on time",
   },
   {
     value: "67%",
-    label: "self-reported that the Companion was easy to use",
+    label: "said the Companion was easy to use",
   },
   {
     value: "22%",
-    label: "self-reported increased social engagement",
+    label: "said they were more socially engaged",
   },
 ]
 
@@ -40,7 +40,7 @@ const participantQuotes = [
 export const metadata: Metadata = {
   title: "Ohio Living Pilot Study | Amethyst Care",
   description:
-    "Explore preliminary findings from an eight-week Ohio Living pilot of the Amethyst Care Companion with residents living independently.",
+    "See early results from an eight-week Ohio Living pilot of the Amethyst Care Companion with residents living independently.",
 }
 
 export default function OhioLivingCaseStudyPage() {
@@ -95,7 +95,7 @@ export default function OhioLivingCaseStudyPage() {
               <div>
                 <span className="section-kicker">Pilot overview</span>
                 <h2 id="study-overview" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  Exploring support between human care touchpoints.
+                  Support between staff visits.
                 </h2>
               </div>
               <div className="space-y-5 text-base leading-8 text-slate-600 lg:text-lg">
@@ -128,19 +128,19 @@ export default function OhioLivingCaseStudyPage() {
         <section aria-labelledby="what-was-tested" className="bg-slate-50 py-20 lg:py-28">
           <div className="container grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
             <div>
-              <span className="section-kicker">The intervention</span>
+              <span className="section-kicker">What they used</span>
               <h2 id="what-was-tested" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
                 A voice-first companion shaped around everyday routines.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
                 The Amethyst Companion provided conversational engagement,
-                personalised medication and task reminders, emotional wellbeing
+                personalized medication and task reminders, emotional well-being
                 check-ins, and engagement insights that could help care teams
                 understand patterns over time.
               </p>
               <p className="mt-8 border-l-2 border-indigo-300 pl-5 text-sm leading-6 text-slate-500">
-                The Companion complements rather than replaces human care. It
-                does not diagnose, treat, or provide emergency services.
+                The Companion adds to human care. It doesn’t replace it, and it
+                doesn’t diagnose, treat, or provide emergency services.
               </p>
             </div>
 
@@ -148,7 +148,7 @@ export default function OhioLivingCaseStudyPage() {
               {[
                 "Conversation around personal interests",
                 "Medication and daily task reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
@@ -166,7 +166,7 @@ export default function OhioLivingCaseStudyPage() {
               <div>
                 <span className="section-kicker light">Pilot findings</span>
                 <h2 id="pilot-findings" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  Participants reported encouraging early signals.
+                  What participants told us.
                 </h2>
               </div>
               <div className="text-base leading-8 text-indigo-100">
@@ -176,9 +176,8 @@ export default function OhioLivingCaseStudyPage() {
                   task completion, and social engagement after eight weeks.
                 </p>
                 <p className="mt-5 font-semibold text-white">
-                  All percentages below are self-reported findings from a small
-                  pilot and should be read as preliminary evidence rather than
-                  proof of clinical effectiveness.
+                  These percentages are what participants told us in a small pilot.
+                  They’re early results, not proof that it works clinically.
                 </p>
               </div>
             </div>
@@ -198,15 +197,15 @@ export default function OhioLivingCaseStudyPage() {
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
                 <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Daily tasks</span>
                 <p className="mt-5 text-lg leading-8 text-indigo-100">
-                  <strong className="text-white">Four of the seven participants who used task reminders</strong> self-reported
-                  that the Companion helped them remember activities such as
+                  <strong className="text-white">Four of the seven participants who used task reminders</strong> said
+                  the Companion helped them remember activities such as
                   watering plants, attending chair yoga, or setting a security system.
                 </p>
               </article>
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
                 <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Loneliness</span>
                 <p className="mt-5 text-lg leading-8 text-indigo-100">
-                  <strong className="text-white">11% of participants self-reported feeling less lonely.</strong> Most
+                  <strong className="text-white">11% of participants said they felt less lonely.</strong> Most
                   participants did not consider themselves lonely before the pilot,
                   while residents who spent more time alone described greater benefit.
                 </p>
@@ -254,12 +253,11 @@ export default function OhioLivingCaseStudyPage() {
           <div className="container max-w-3xl">
             <span className="section-kicker">Read the full case study</span>
             <h2 id="full-study" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-              Want to explore the pilot in more detail?
+              Want the full story?
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 lg:text-lg">
-              Use our contact form to request the full Ohio Living case study
-              or discuss what a focused pilot could look like for your
-              organization.
+              Ask for the full Ohio Living case study, or talk to us about a
+              pilot for your organization.
             </p>
             <Link
               className="button mt-8"
@@ -268,8 +266,8 @@ export default function OhioLivingCaseStudyPage() {
               Request the full case study <span aria-hidden="true">→</span>
             </Link>
             <p className="mx-auto mt-8 max-w-2xl text-xs leading-5 text-slate-500">
-              Findings are preliminary and should not be interpreted as
-              evidence of diagnosis, treatment, or guaranteed outcomes.
+              These are early findings. The Companion doesn’t diagnose or treat
+              any condition, and results aren’t guaranteed.
             </p>
           </div>
         </section>

@@ -12,7 +12,7 @@ const defaultTitle = "Amethyst Care"
 const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
-  "AI voice technology for proactive senior care."
+  "An AI voice companion that helps keep older adults independent and out of the hospital."
 const favicon = makeSiteSettings.icons?.icon
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(

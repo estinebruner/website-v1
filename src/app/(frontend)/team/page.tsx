@@ -101,11 +101,11 @@ export default function TeamPage() {
             <span className="section-kicker">
               About us
             </span>
-            <h1>Building technology around the realities of care.</h1>
+            <h1>Built by people who know what caregiving takes.</h1>
             <p>
-              We bring together expertise in healthcare, artificial
-              intelligence, product development, research, and operations to
-              help care teams support older adults more consistently.
+              Our team brings together experts in healthcare, AI, product,
+              research, and operations to help care teams support older adults
+              every day.
             </p>
           </div>
         </section>
@@ -115,29 +115,28 @@ export default function TeamPage() {
             <div>
               <span className="text-sm font-semibold uppercase tracking-widest text-indigo-700">Our story</span>
               <h2 id="story-heading" className="mt-4 max-w-md text-4xl font-medium leading-tight lg:text-5xl">
-                It began with the realities of care at home.
+                It started at home.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-relaxed text-slate-600 lg:text-lg">
               <p>
                 Rebecca McManus’s path to founding Amethyst Care began while caring
                 for both of her parents. She experienced the day-to-day work of
-                coordinating medication, appointments, routines, and communication,
-                often while trying to make systems designed for care fit the
-                realities of home.
+                keeping track of medications, appointments, and routines, often
+                with tools that weren’t built for life at home.
               </p>
               <p>
-                Watching her parents struggle with screen-based tools—especially
-                when reduced mobility made even simple inputs difficult—gave her
-                a firsthand understanding of the pressure placed on both older
-                adults and the people caring for them.
+                She watched her parents struggle with screens and apps, especially
+                when limited mobility made even simple taps hard. It showed her
+                the pressure that falls on older adults and the people who care
+                for them.
               </p>
               <p>
-                That experience continues to shape Amethyst Care: empathy for
-                patients and families, respect for independence, and a practical
-                understanding of care beyond the clinic. Today, our team is
-                building the Amethyst Care Companion to help care organizations
-                extend human connection and everyday support.
+                That experience still shapes Amethyst Care: empathy for older
+                adults and families, respect for independence, and a practical
+                understanding of care outside the clinic. Today, our team is
+                building the Amethyst Care Companion to help people stay
+                independent and out of the hospital.
               </p>
             </div>
           </div>
@@ -147,11 +146,10 @@ export default function TeamPage() {
           <div className="container">
             <div className="mb-12 max-w-2xl">
               <span className="text-sm font-semibold uppercase tracking-widest text-indigo-700">Core team</span>
-              <h2 id="core-team-heading" className="my-4 text-4xl font-medium leading-tight lg:text-5xl">One mission. Different disciplines.</h2>
+              <h2 id="core-team-heading" className="my-4 text-4xl font-medium leading-tight lg:text-5xl">One mission. Many skills.</h2>
               <p className="text-base leading-relaxed text-slate-600">
-                A multidisciplinary team developing the Amethyst Care Companion
-                and the tools care organizations need to put engagement data
-                into action.
+                The team building the Amethyst Care Companion and the dashboard
+                care teams use every day.
               </p>
             </div>
 
@@ -197,7 +195,7 @@ export default function TeamPage() {
           <div className="container">
             <div className="advisors-heading">
               <span>Advisors</span>
-              <h2>Guided by experience in research and care delivery.</h2>
+              <h2>Guided by experience in research and building companies.</h2>
             </div>
             <div className="advisors-grid">
               {advisors.map((advisor) => (
@@ -233,10 +231,10 @@ export default function TeamPage() {
         <section className="team-cta">
           <div className="container team-cta-inner">
             <span className="section-kicker">Work with Amethyst Care</span>
-            <h2>Let&apos;s build a stronger layer of everyday support.</h2>
+            <h2>Let&apos;s keep more people independent and out of the hospital.</h2>
             <p>
-              Talk to our team about a focused pilot for your hospital, senior
-              living community, or care organization.
+              Talk to our team about a pilot for your hospital, senior living
+              community, or homecare organization.
             </p>
             <Link className="button" href="/contact">
               Contact our team <span aria-hidden="true">→</span>

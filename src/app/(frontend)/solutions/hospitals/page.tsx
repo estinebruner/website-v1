@@ -5,7 +5,7 @@ import { audiences } from "../audience-data"
 export const metadata: Metadata = {
   title: "Amethyst Care for Hospitals",
   description:
-    "Extend patient engagement and routine support beyond bedside interactions with the Amethyst Care Companion.",
+    "Help patients stay on track with medications and recovery at home after discharge, to help reduce avoidable readmissions.",
 }
 
 export default function HospitalsPage() {

@@ -9,9 +9,9 @@ const collaborations = [
   {
     logo: "/amethyst-assets/partners/tcd-logo.png",
     name: "Trinity College Dublin",
-    label: "Research collaboration",
+    label: "Research study",
     description:
-      "An eight-week research pilot helped evaluate how voice technology can support engagement and daily routines for older adults.",
+      "An eight-week study with older adults aged 65–85 looked at whether the Companion was easy to use and helped with daily routines.",
     href: "/case-studies/trinity-college-dublin",
   },
   {
@@ -19,15 +19,15 @@ const collaborations = [
     name: "Ohio Living",
     label: "Independent living pilot",
     description:
-      "An eight-week pilot explored usability, medication and task reminders, social connection, and practical support between human care touchpoints.",
+      "Residents used the Companion for eight weeks for medication and task reminders, conversation, and support between staff visits.",
     href: "/case-studies/ohio-living",
   },
   {
     logo: "/amethyst-assets/partners/lake-county-council-on-aging-logo.jpg",
     name: "Lake County Council on Aging",
-    label: "Community aging services pilot",
+    label: "Aging services pilot",
     description:
-      "An eight-week home-based pilot explored usability, social connection, and everyday reminder support for older adults living independently.",
+      "Older adults living on their own at home used the Companion for eight weeks for reminders and company.",
     href: "/case-studies/lake-county-council-on-aging",
   },
 ]
@@ -35,7 +35,7 @@ const collaborations = [
 export const metadata: Metadata = {
   title: "Case Studies | Amethyst Care",
   description:
-    "Explore Amethyst Care research, care collaborations, and the approach used to evaluate the Amethyst Care Companion.",
+    "See results from Amethyst Care pilots with Ohio Living, Lake County Council on Aging, and Trinity College Dublin.",
 }
 
 export default function CaseStudiesPage() {
@@ -46,13 +46,13 @@ export default function CaseStudiesPage() {
         <section className="editorial-hero">
           <div className="container editorial-hero-inner">
             <span className="section-kicker">
-              Evidence in real care settings
+              Pilot results
             </span>
-            <h1>Learning alongside the organizations shaping better care.</h1>
+            <h1>What happened when older adults tried Amethyst Care.</h1>
             <p>
-              We work with research, senior living, and care delivery partners
-              to test the Amethyst Care Companion against real needs, workflows,
-              and outcomes.
+              We’ve run pilots with a senior living community, an aging services
+              organization, and university researchers to see what works in
+              real life.
             </p>
           </div>
         </section>
@@ -60,12 +60,11 @@ export default function CaseStudiesPage() {
         <section className="section studies-section">
           <div className="container">
             <div className="studies-intro">
-              <span className="section-kicker">Selected collaborations</span>
-              <h2>From research question to operational insight.</h2>
+              <span className="section-kicker">Our pilots</span>
+              <h2>Does it help in real life?</h2>
               <p>
-                Every deployment is designed around a defined patient group, measurable
-                goals, and structured feedback from the people delivering and
-                receiving care.
+                Each pilot starts with a clear group of people, clear goals, and
+                honest feedback from the people giving and receiving care.
               </p>
             </div>
             <div className="study-grid">
@@ -89,7 +88,7 @@ export default function CaseStudiesPage() {
                       className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 transition-colors hover:text-indigo-950 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
                       href={study.href}
                     >
-                      Read the pilot study <span aria-hidden="true">→</span>
+                      Read the case study <span aria-hidden="true">→</span>
                     </Link>
                   )}
                 </article>
@@ -101,37 +100,36 @@ export default function CaseStudiesPage() {
         <section className="section evidence-section">
           <div className="container evidence-grid">
             <div>
-              <span className="section-kicker light">How we evaluate</span>
-              <h2>Evidence that is useful to care teams.</h2>
+              <span className="section-kicker light">How we measure</span>
+              <h2>Results your team can use.</h2>
             </div>
             <div className="evidence-list">
               <article>
                 <strong>01</strong>
                 <div>
-                  <h3>Define the care question</h3>
+                  <h3>Agree what matters</h3>
                   <p>
-                    Agree the population, workflow, and outcomes that matter to
-                    your organization.
+                    Choose the people, the routines, and the results that matter
+                    to your organization.
                   </p>
                 </div>
               </article>
               <article>
                 <strong>02</strong>
                 <div>
-                  <h3>Measure real engagement</h3>
+                  <h3>Measure real use</h3>
                   <p>
-                    Use platform analytics, participant experience, and team
-                    feedback to understand adoption and fit.
+                    Use dashboard data and feedback from participants and staff
+                    to see what’s working.
                   </p>
                 </div>
               </article>
               <article>
                 <strong>03</strong>
                 <div>
-                  <h3>Build the scale case</h3>
+                  <h3>Decide what’s next</h3>
                   <p>
-                    Turn pilot learning into a practical deployment decision
-                    grounded in your environment.
+                    Use what you learned to decide whether to expand.
                   </p>
                 </div>
               </article>
@@ -144,13 +142,13 @@ export default function CaseStudiesPage() {
             <span className="section-kicker">
               Your organization could be next
             </span>
-            <h2>Design a focused case study around your care priorities.</h2>
+            <h2>Run a pilot with your own people.</h2>
             <p>
-              Talk to us about a 90-day pilot and the evidence your team needs
-              to make a confident decision.
+              Talk to us about a 90-day pilot and the results your team needs
+              to decide.
             </p>
             <Link className="button" href={contactHref({ inquiry: "pilot" })}>
-              Start a pilot conversation <span aria-hidden="true">→</span>
+              Talk to us about a pilot <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>

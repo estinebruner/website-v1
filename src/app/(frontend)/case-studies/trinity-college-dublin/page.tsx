@@ -8,19 +8,19 @@ import SiteHeader from "../../site-header"
 const reportedOutcomes = [
   {
     value: "80%",
-    label: "self-reported improvement in medication adherence",
+    label: "said it helped them take their medications as prescribed",
   },
   {
     value: "73%",
-    label: "self-reported improvement in daily task completion",
+    label: "said it helped them complete daily tasks",
   },
   {
     value: "40%",
-    label: "self-reported increased social engagement",
+    label: "said they were more socially engaged",
   },
   {
     value: "80%",
-    label: "self-reported that the Companion was easy to use",
+    label: "said the Companion was easy to use",
   },
 ]
 
@@ -68,7 +68,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
                   An eight-week pilot led through Trinity College Dublin&apos;s
                   ADAPT Research Centre explored the Amethyst Companion&apos;s
                   usability, screening accuracy, and potential to support
-                  everyday routines and emotional wellbeing.
+                  everyday routines and emotional well-being.
                 </p>
               </div>
 
@@ -95,7 +95,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
               <div>
                 <span className="section-kicker">Study overview</span>
                 <h2 id="study-overview" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  A focused test in real living environments.
+                  Tested where people actually live.
                 </h2>
               </div>
               <div className="space-y-5 text-base leading-8 text-slate-600 lg:text-lg">
@@ -128,13 +128,13 @@ export default function TrinityCollegeDublinCaseStudyPage() {
         <section aria-labelledby="what-was-tested" className="bg-slate-50 py-20 lg:py-28">
           <div className="container grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
             <div>
-              <span className="section-kicker">The intervention</span>
+              <span className="section-kicker">What they used</span>
               <h2 id="what-was-tested" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
                 An AI voice companion shaped around everyday life.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
                 The Amethyst Companion offered conversational support,
-                personalised reminders, useful information, emotional wellbeing
+                personalized reminders, useful information, emotional well-being
                 check-ins, and healthcare screenings through an accessible
                 voice-first experience.
               </p>
@@ -149,7 +149,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
               {[
                 "Daily engagement around personal interests",
                 "Medication and routine reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Healthcare screenings",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
@@ -167,18 +167,17 @@ export default function TrinityCollegeDublinCaseStudyPage() {
               <div>
                 <span className="section-kicker light">Pilot findings</span>
                 <h2 id="pilot-findings" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  Self-reported findings showed promising early signals.
+                  What participants told us.
                 </h2>
               </div>
               <div className="text-base leading-8 text-indigo-100">
                 <p>
-                  Residents and patients described changes in daily routines,
+                  Participants described changes in daily routines,
                   engagement, and their experience of using the Companion.
                 </p>
                 <p className="mt-5 font-semibold text-white">
-                  All percentages below are self-reported findings from the
-                  pilot and should be read as early evidence rather than proof
-                  of clinical effectiveness.
+                  These percentages are what participants told us in a small pilot.
+                  They’re early results, not proof that it works clinically.
                 </p>
               </div>
             </div>
@@ -212,7 +211,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
             <div className="max-w-2xl">
               <span className="section-kicker">In their own words</span>
               <h2 id="resident-voices" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                What residents and patients say.
+                What participants said.
               </h2>
             </div>
 
@@ -234,12 +233,11 @@ export default function TrinityCollegeDublinCaseStudyPage() {
           <div className="container max-w-3xl">
             <span className="section-kicker">Read the full case study</span>
             <h2 id="full-study" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-              Want to explore the research in more detail?
+              Want the full study?
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 lg:text-lg">
-              Use our contact form to request the full Trinity College Dublin
-              case study or discuss what a focused pilot could look like for
-              your organization.
+              Ask for the full Trinity College Dublin case study, or talk to us about a
+              pilot for your organization.
             </p>
             <Link
               className="button mt-8"
@@ -248,8 +246,8 @@ export default function TrinityCollegeDublinCaseStudyPage() {
               Request the full case study <span aria-hidden="true">→</span>
             </Link>
             <p className="mx-auto mt-8 max-w-2xl text-xs leading-5 text-slate-500">
-              Findings are preliminary and should not be interpreted as
-              evidence of diagnosis, treatment, or guaranteed outcomes.
+              These are early findings. The Companion doesn’t diagnose or treat
+              any condition, and results aren’t guaranteed.
             </p>
           </div>
         </section>

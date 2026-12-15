@@ -8,19 +8,19 @@ import SiteHeader from "../../site-header"
 const reportedOutcomes = [
   {
     value: "100%",
-    label: "self-reported that the Companion was easy to use",
+    label: "said the Companion was easy to use",
   },
   {
     value: "80%",
-    label: "self-reported a positive impact on their daily life",
+    label: "said it had a positive impact on their daily life",
   },
   {
     value: "60%",
-    label: "self-reported increased social engagement",
+    label: "said they were more socially engaged",
   },
   {
     value: "40%",
-    label: "self-reported feeling less lonely",
+    label: "said they felt less lonely",
   },
 ]
 
@@ -39,7 +39,7 @@ const participantQuotes = [
 export const metadata: Metadata = {
   title: "Lake County Council on Aging Pilot | Amethyst Care",
   description:
-    "Explore preliminary findings from an eight-week Lake County Council on Aging pilot of the Amethyst Care Companion with older adults living at home.",
+    "See early results from an eight-week Lake County Council on Aging pilot of the Amethyst Care Companion with older adults living at home.",
 }
 
 export default function LakeCountyCouncilOnAgingCaseStudyPage() {
@@ -67,7 +67,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                   An eight-week pilot with the Lake County Council on Aging
                   explored whether an AI voice companion could be easy to use
                   while supporting conversation, reminders, and emotional
-                  wellbeing for older adults living independently.
+                  well-being for older adults living independently.
                 </p>
               </div>
 
@@ -94,7 +94,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               <div>
                 <span className="section-kicker">Pilot overview</span>
                 <h2 id="study-overview" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  Extending connection between human touchpoints.
+                  Company and support between visits.
                 </h2>
               </div>
               <div className="space-y-5 text-base leading-8 text-slate-600 lg:text-lg">
@@ -128,19 +128,19 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
         <section aria-labelledby="what-was-tested" className="bg-slate-50 py-20 lg:py-28">
           <div className="container grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
             <div>
-              <span className="section-kicker">The intervention</span>
+              <span className="section-kicker">What they used</span>
               <h2 id="what-was-tested" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
                 An AI voice companion shaped around life at home.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
                 The Amethyst Companion provided conversational engagement,
-                personalised reminders, everyday information, emotional
-                wellbeing check-ins, and a way for care teams to understand
+                personalized reminders, everyday information, emotional
+                well-being check-ins, and a way for care teams to understand
                 engagement patterns over time.
               </p>
               <p className="mt-8 border-l-2 border-indigo-300 pl-5 text-sm leading-6 text-slate-500">
-                The Companion complements rather than replaces human care. It
-                does not diagnose, treat, or provide emergency services.
+                The Companion adds to human care. It doesn’t replace it, and it
+                doesn’t diagnose, treat, or provide emergency services.
               </p>
             </div>
 
@@ -148,7 +148,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               {[
                 "Daily conversation around personal interests",
                 "Medication and routine reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
@@ -166,7 +166,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               <div>
                 <span className="section-kicker light">Pilot findings</span>
                 <h2 id="pilot-findings" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-                  Participants reported encouraging early signals.
+                  What participants told us.
                 </h2>
               </div>
               <div className="text-base leading-8 text-indigo-100">
@@ -176,9 +176,8 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                   and loneliness after the eight-week pilot.
                 </p>
                 <p className="mt-5 font-semibold text-white">
-                  All percentages below are self-reported findings from a small
-                  pilot and should be read as early evidence rather than proof
-                  of clinical effectiveness.
+                  These percentages are what participants told us in a small pilot.
+                  They’re early results, not proof that it works clinically.
                 </p>
               </div>
             </div>
@@ -198,9 +197,8 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
                 <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Medication reminders</span>
                 <p className="mt-5 text-lg leading-8 text-indigo-100">
-                  <strong className="text-white">80% of participants self-reported</strong> that
-                  the Companion helped them better remember to take medication
-                  on time.
+                  <strong className="text-white">80% of participants said</strong> the Companion helped
+                  them remember to take their medications on time.
                 </p>
               </article>
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
@@ -251,12 +249,11 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
           <div className="container max-w-3xl">
             <span className="section-kicker">Read the full case study</span>
             <h2 id="full-study" className="mt-4 text-4xl font-medium leading-tight lg:text-5xl">
-              Want to explore the pilot in more detail?
+              Want the full story?
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 lg:text-lg">
-              Use our contact form to request the full Lake County Council on
-              Aging case study or discuss what a focused pilot could look like
-              for your organization.
+              Ask for the full Lake County Council on Aging case study, or talk to us about a
+              pilot for your organization.
             </p>
             <Link
               className="button mt-8"
@@ -265,8 +262,8 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               Request the full case study <span aria-hidden="true">→</span>
             </Link>
             <p className="mx-auto mt-8 max-w-2xl text-xs leading-5 text-slate-500">
-              Findings are preliminary and should not be interpreted as
-              evidence of diagnosis, treatment, or guaranteed outcomes.
+              These are early findings. The Companion doesn’t diagnose or treat
+              any condition, and results aren’t guaranteed.
             </p>
           </div>
         </section>

@@ -6,7 +6,7 @@ import SiteHeader from "../site-header"
 export const metadata: Metadata = {
   title: "Contact Amethyst Care",
   description:
-    "Talk to Amethyst Care about a pilot program for your hospital, senior living community, or care organization.",
+    "Talk to Amethyst Care about a pilot for your hospital, senior living community, or homecare organization.",
 }
 
 const offices = [
@@ -58,11 +58,11 @@ export default function ContactPage() {
         <div className="container contact-grid">
           <section className="contact-intro">
             <span className="section-kicker">Contact Amethyst Care</span>
-            <h1>Let&apos;s build your value-based care case.</h1>
+            <h1>Let&apos;s talk about your goals.</h1>
             <p>
-              Tell us about your organization, the population you serve, and the
-              outcomes you want to improve. We&apos;ll help you explore the
-              right next step.
+              Tell us about your organization, the people you care for, and
+              what you want to improve. We&apos;ll help you find the right next
+              step.
             </p>
 
             <div className="contact-details">
@@ -71,10 +71,10 @@ export default function ContactPage() {
                   01
                 </span>
                 <div>
-                  <strong>Discuss your priorities</strong>
+                  <strong>Tell us your priorities</strong>
                   <small>
-                    Avoidable readmissions, care-plan follow-through, workforce
-                    capacity, and the measures your organization owns.
+                    Readmissions, missed medications, loneliness, staff time:
+                    whatever matters most to you.
                   </small>
                 </div>
               </div>
@@ -83,10 +83,10 @@ export default function ContactPage() {
                   02
                 </span>
                 <div>
-                  <strong>Shape a focused pilot</strong>
+                  <strong>Plan a pilot</strong>
                   <small>
-                    Define the care population, baseline, workflows, and success
-                    measures together.
+                    Together, we&apos;ll choose the group, the goals, and how we&apos;ll
+                    measure success.
                   </small>
                 </div>
               </div>
@@ -95,10 +95,10 @@ export default function ContactPage() {
                   03
                 </span>
                 <div>
-                  <strong>Evaluate real impact</strong>
+                  <strong>See the results</strong>
                   <small>
-                    Use platform analytics and team feedback to understand the
-                    opportunity for scale.
+                    Use the dashboard and your team&apos;s feedback to decide
+                    whether to expand.
                   </small>
                 </div>
               </div>

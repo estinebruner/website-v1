@@ -15,7 +15,7 @@ export default function SiteFooter() {
             />
             <span>Amethyst Care</span>
           </Link>
-          <p>Connected engagement. Better-informed care.</p>
+          <p>Keeping people independent and out of the hospital.</p>
         </div>
         <div className="footer-links">
           <strong>Who We Support</strong>
@@ -44,7 +44,7 @@ export default function SiteFooter() {
           <Link href="/terms-of-use">Terms of Use</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
         </div>
-        <span>Helping care organizations extend the reach of human care.</span>
+        <span>Helping care teams reach more people, more often.</span>
       </div>
     </footer>
   )

@@ -27,7 +27,7 @@ export default async function PressPage() {
         <PressFeed entries={entries} />
         <section className="border-t border-indigo-100 bg-[#f4f5fc] py-14">
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1200px] flex-col justify-between gap-7 lg:flex-row lg:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-widest text-indigo-800">For journalists & media</p><h2 className="mt-3 text-3xl font-medium">Let’s continue the conversation.</h2><p className="mt-3 text-base text-slate-600">For interviews, company information, or press enquiries, contact our team.</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-widest text-indigo-800">For journalists & media</p><h2 className="mt-3 text-3xl font-medium">Let’s continue the conversation.</h2><p className="mt-3 text-base text-slate-600">For interviews, company information, or press inquiries, contact our team.</p></div>
             <a href="mailto:info@amethystcare.ie?subject=Press%20enquiry" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">Contact our press team ↗</a>
           </div>
         </section>

@@ -5,7 +5,7 @@ import { audiences } from "../audience-data"
 export const metadata: Metadata = {
   title: "Amethyst Care for Independent & Assisted Living",
   description:
-    "Support patient independence and connection while evaluating staff capacity, service quality, and return on investment.",
+    "Help residents stay independent, connected, and on track with daily routines, without adding to your team’s workload.",
 }
 
 export default function SeniorLivingPage() {

@@ -9,9 +9,9 @@ import DeckEvidence from "./deck-evidence"
 import { contactHref } from "./contact/options"
 
 const customers = [
-  { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
-  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support patient independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: patient engagement and staff time" },
-  { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "Give coordinators visibility between visits so teams can focus follow-up where it matters most.", measure: "Evaluate: care-plan follow-through and coordination time" },
+  { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Keep patients home after discharge.", text: "Help patients take their medications, keep their appointments, and stay on track with recovery once they leave the hospital.", measure: "We track: readmissions, ER visits, and medications" },
+  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Help residents stay independent longer.", text: "Keep residents on track with medications and meals, and less lonely—without adding to your team's workload.", measure: "We track: resident engagement and staff time" },
+  { name: "Homecare", href: "/solutions/homecare", title: "Support clients between visits.", text: "Clients get help with daily routines when your team isn't there. Coordinators see who needs a call first.", measure: "We track: care-plan follow-through and call time" },
 ]
 const partners = [
   ["tcd-logo.png", "Trinity College Dublin"],
@@ -22,10 +22,10 @@ const partners = [
   ["relate-care-logo.png", "RelateCare"],
 ]
 const views = [
-  { name: "Network overview", file: "analytics-overview.png", description: "Bring engagement and device activity into one operational view across your care network." },
-  { name: "Engagement", file: "engagement-comparison.png", description: "Compare completed and missed interactions to inform where your team follows up." },
-  { name: "Schedules", file: "schedule-insights.png", description: "Review schedule activity and routine follow-through alongside your care workflows." },
-  { name: "Patient trends", file: "resident-trends.png", description: "Explore engagement patterns to support consistent delivery across communities." },
+  { name: "Overview", file: "analytics-overview.png", description: "See activity across all your sites in one place." },
+  { name: "Check-ins", file: "engagement-comparison.png", description: "See who completed their check-ins and who missed them, so you know who to call." },
+  { name: "Reminders", file: "schedule-insights.png", description: "Check that medication and daily reminders are happening as planned." },
+  { name: "Trends", file: "resident-trends.png", description: "Spot changes in someone's routine over time." },
 ]
 const action = "inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#373a94] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
 const kicker = "text-xs font-bold uppercase tracking-[0.16em] text-[#4447b2]"
@@ -61,7 +61,7 @@ function HeroAnimation() {
   )
 }
 
-function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
+function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" | "people" }) {
   return (
     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-indigo-50 text-[#4c4fcb]" aria-hidden="true">
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -75,6 +75,12 @@ function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
           <>
             <circle cx="12" cy="12" r="8" />
             <path d="M12 7v5l3 2M4 4l2 2M20 4l-2 2" />
+          </>
+        )}
+        {kind === "people" && (
+          <>
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5M18 14.5c1.8.8 3 2.7 3 5.5" />
           </>
         )}
         {kind === "measure" && (
@@ -96,20 +102,20 @@ export default function HomePage() {
         <section className="relative border-b border-indigo-100 bg-[linear-gradient(120deg,#ffffff_25%,#eef0ff_100%)] pb-16 pt-36 lg:pb-24 lg:pt-44">
           <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16`}>
             <div className="min-w-0">
-              <p className={kicker}>Built for value-based care</p>
+              <p className={kicker}>For hospitals, senior living & homecare</p>
               <h1 className="mt-6 max-w-2xl text-5xl font-medium leading-[1.07] tracking-[-0.045em] md:text-6xl lg:text-[68px]">
-                Better outcomes.<br /><span className="text-[#4c4fcb]">Beyond the<br className="hidden lg:block" /> point of care.</span>
+                Keeping people independent.<br /><span className="text-[#4c4fcb]">And out of the hospital.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
-                We enable value-based care by connecting everyday engagement to
-                better-informed decisions. Help your organization address avoidable
-                readmissions, strengthen care-plan follow-through, and extend team capacity.
+                Missed medications, loneliness, and long gaps between visits send
+                too many older adults back to the hospital. We help your team close
+                those gaps, without adding staff.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <Link className={action} href={contactHref({ inquiry: "pilot" })}>Discuss your care priorities <span aria-hidden="true">→</span></Link>
-                <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#373a94] focus-visible:ring-2" href="/case-studies">Explore our approach ↗</Link>
+                <Link className={action} href={contactHref({ inquiry: "pilot" })}>Talk to us about a pilot <span aria-hidden="true">→</span></Link>
+                <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#373a94] focus-visible:ring-2" href="/case-studies">See the pilot results ↗</Link>
               </div>
-              <p className="mt-8 border-t border-indigo-100 pt-5 text-sm text-slate-600">For health systems, senior living, and care organizations.</p>
+              <p className="mt-8 border-t border-indigo-100 pt-5 text-sm text-slate-600">Piloted with senior living and aging services organizations in Ohio.</p>
             </div>
             <div className="relative min-w-0 lg:pl-4">
               <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,#dfe1ff_0%,rgba(239,240,255,.7)_42%,transparent_72%)]" />
@@ -126,7 +132,7 @@ export default function HomePage() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#4447b2]">Companion in action</p>
-                    <p className="mt-1 text-sm font-medium text-[#24264f]">Voice-first support, connected to care insight.</p>
+                    <p className="mt-1 text-sm font-medium text-[#24264f]">A friendly voice at home. A clear view for your team.</p>
                   </div>
                 </div>
               </div>
@@ -137,7 +143,7 @@ export default function HomePage() {
         <section className="border-b border-slate-100 py-9">
           <div className={wrap}>
             <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">Our care, research & innovation ecosystem</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">Who we work with</p>
               <Link
                 href="/partners"
                 className="inline-flex min-h-11 items-center text-xs font-bold text-[#4447b2] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
@@ -154,18 +160,18 @@ export default function HomePage() {
         <section className="py-20 lg:py-28">
           <div className={wrap}>
             <div className="grid gap-7 lg:grid-cols-2 lg:gap-20">
-              <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Close the gap between care delivered and care followed.</h2></div>
-              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, hospital contacts, and home visits. Amethyst Care gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
+              <div><p className={kicker}>The challenge</p><h2 className={`${heading} mt-4`}>Most care happens between visits. That&apos;s where people slip.</h2></div>
+              <p className="self-end text-lg leading-relaxed text-slate-600">People are living longer with chronic conditions like diabetes, heart disease, and dementia. At home, medications get missed, meals get skipped, and loneliness sets in. Small problems turn into hospital stays, and care teams can&apos;t be there every day.</p>
             </div>
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[
-                ["01", "Support discharge follow-up", "Help patients follow recovery routines after leaving hospital, with the goal of preventing avoidable returns.", "follow-up"],
-                ["02", "Give care teams more time", "Provide consistent everyday support so your team can focus personal follow-up where it matters most.", "time"],
-                ["03", "Measure what improves", "Compare engagement with your own care and operational measures to understand the value.", "measure"],
+                ["01", "Missed medications", "Not taking medications as prescribed is a common, costly, and avoidable reason older adults end up in the hospital.", "follow-up"],
+                ["02", "Loneliness and isolation", "Older adults who are lonely or isolated tend to have poorer health and more hospital readmissions.", "people"],
+                ["03", "Stretched teams and budgets", "Staff shortages, rising costs, and closer scrutiny of Medicare and Medicaid spending are squeezing every care budget.", "time"],
               ].map(([number, title, text, icon]) => (
                 <article key={number} className="px-4 py-9 first:pl-0 lg:px-8">
                   <div className="flex items-center justify-between gap-4">
-                    <CloseGapIcon kind={icon as "follow-up" | "time" | "measure"} />
+                    <CloseGapIcon kind={icon as "follow-up" | "time" | "measure" | "people"} />
                     <span className="text-sm font-semibold text-[#4c4fcb]">{number} /</span>
                   </div>
                   <h3 className="mt-6 text-2xl font-medium">{title}</h3>
@@ -180,7 +186,7 @@ export default function HomePage() {
 
         <section className="bg-[#f5f6fc] py-20 lg:py-28">
           <div className={wrap}>
-            <div className="max-w-2xl"><p className={kicker}>Your setting. Your priorities.</p><h2 className={`${heading} mt-4`}>Built around the outcomes your organization owns.</h2></div>
+            <div className="max-w-2xl"><p className={kicker}>Who we support</p><h2 className={`${heading} mt-4`}>Built for the people you care for.</h2></div>
             <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {customers.map((customer) => (
                 <Link key={customer.name} href={customer.href} className="group flex min-w-0 flex-col rounded-lg border border-indigo-100 bg-white p-7 transition hover:border-indigo-500 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-indigo-600 lg:p-9">
@@ -196,43 +202,43 @@ export default function HomePage() {
         <section className="bg-[#23254e] py-20 text-white lg:py-28">
           <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">Operational visibility</p>
-              <h2 className={`${heading} mt-5`}>Turn everyday engagement into better-informed care.</h2>
-              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines. The care-team platform brings engagement patterns together—helping your organization see where follow-up may be needed.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">How it works</p>
+              <h2 className={`${heading} mt-5`}>See who needs a call today.</h2>
+              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice companion helps people with their daily routines at home. Your team gets a dashboard that shows who&apos;s on track and who might need a check-in.</p>
               <ul className="mt-7 space-y-4 text-sm text-slate-200">
-                {["Review activity across sites and care populations", "Identify gaps in scheduled engagement", "Bring evidence to operational reviews"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
+                {["See activity across all your sites", "Spot missed medications and check-ins", "Share results with your leadership team"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
               </ul>
-              <Link href="/chatbot-demo" className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-indigo-300 underline-offset-8 focus-visible:ring-2">Explore the conversation preview →</Link>
+              <Link href="/chatbot-demo" className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-indigo-300 underline-offset-8 focus-visible:ring-2">See how it works →</Link>
             </div>
             <div className="min-w-0">
-              <div role="tablist" aria-label="Care platform views" className="mb-5 flex flex-wrap gap-2">
+              <div role="tablist" aria-label="Dashboard views" className="mb-5 flex flex-wrap gap-2">
                 {views.map((item, index) => <button key={item.name} role="tab" aria-selected={view === index} aria-controls="platform-panel" id={`platform-tab-${index}`} onClick={() => setView(index)} className={`min-h-11 rounded-md border px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-white ${view === index ? "border-indigo-100 bg-indigo-100 text-[#24264f]" : "border-indigo-300/40 text-slate-200 hover:bg-indigo-900"}`}>{item.name}</button>)}
               </div>
               <div id="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${view}`} className="overflow-hidden rounded-lg bg-white text-slate-800 shadow-2xl">
                 <div className="border-b border-slate-200 bg-slate-100 px-5 py-3 text-xs font-semibold text-slate-600">AMETHYST CARE / {views[view].name}</div>
-                <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} in the Amethyst Care platform`} className="aspect-video w-full object-cover object-top" />
+                <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} view in the Amethyst Care dashboard`} className="aspect-video w-full object-cover object-top" />
                 <p className="border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-600">{views[view].description}</p>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-slate-300">Platform screens shown for illustration. Engagement insight complements professional judgment; it is not an emergency monitoring service.</p>
+              <p className="mt-4 text-xs leading-relaxed text-slate-300">Screens shown as examples. The dashboard supports your team&apos;s judgment. It is not an emergency service.</p>
             </div>
           </div>
         </section>
 
         <section className="py-20 lg:py-28">
           <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-24`}>
-            <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href={contactHref({ inquiry: "business-case" })} className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
+            <div><p className={kicker}>Start with a 90-day pilot</p><h2 className={`${heading} mt-5`}>Try it with a small group first.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A 90-day pilot shows whether Amethyst Care works for your people, your team, and your budget before you commit.</p><Link href={contactHref({ inquiry: "pilot" })} className={`${action} mt-8`}>Plan your pilot →</Link></div>
             <div className="divide-y divide-indigo-100 border-y border-indigo-100">
               {[
-                ["Agree the outcome", "Choose the patient group, record your starting measures, and define goals such as fewer readmissions, stronger follow-through, or less coordination time."],
-                ["Deploy around your workflow", "Align device onboarding, engagement schedules, and review responsibilities with your care model."],
-                ["Evaluate before scaling", "Review platform activity alongside your organization’s outcome data and staff feedback."],
+                ["Pick your goals", "Choose a group of patients, residents, or clients, note where things stand today, and decide what success looks like, such as fewer readmissions or fewer missed medications."],
+                ["Set it up around your team", "We provide the devices, setup, and training, and fit reminders around your care routines."],
+                ["Review the results", "Look at the results alongside your own data and staff feedback, then decide whether to expand."],
               ].map(([title, text], index) => <article key={title} className="flex gap-5 py-7"><span className="pt-1 text-sm font-semibold text-[#4c4fcb]">0{index + 1}</span><div><h3 className="text-xl font-medium">{title}</h3><p className="mt-3 text-base leading-relaxed text-slate-600">{text}</p></div></article>)}
-              <p className="pt-5 text-sm leading-relaxed text-slate-600">Clinical and financial outcomes depend on the care setting and implementation. Reduction in readmissions or costs is an evaluation objective, not a guaranteed result.</p>
+              <p className="pt-5 text-sm leading-relaxed text-slate-600">Results depend on your setting. Fewer readmissions and lower costs are goals we measure with you, not guarantees.</p>
             </div>
           </div>
         </section>
 
-        <section className="py-20 text-center lg:py-28"><div className={`${wrap} max-w-3xl`}><p className={kicker}>Let’s talk about value</p><h2 className={`${heading} mt-5`}>Better care starts with your organization’s priorities.</h2><p className="mt-6 text-lg text-slate-600">Tell us what you need to improve. We’ll build the evaluation around it.</p><Link href="/contact" className={`${action} mt-8`}>Talk to our team →</Link></div></section>
+        <section className="py-20 text-center lg:py-28"><div className={`${wrap} max-w-3xl`}><p className={kicker}>Let’s talk</p><h2 className={`${heading} mt-5`}>Tell us what you want to improve.</h2><p className="mt-6 text-lg text-slate-600">We’ll build the pilot around it.</p><Link href="/contact" className={`${action} mt-8`}>Talk to our team →</Link></div></section>
       </main>
       <SiteFooter />
     </div>
