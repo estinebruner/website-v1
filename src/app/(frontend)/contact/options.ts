@@ -3,14 +3,14 @@
 // internal value there); `label` is what visitors and the email see.
 
 export const inquiryTypes = [
-  { value: "pilot", label: "Start a 90-day pilot" },
-  { value: "demo", label: "Arrange a live demonstration" },
-  { value: "case-study", label: "Request a full case study" },
+  { value: "pilot", label: "90-day pilot" },
+  { value: "demo", label: "Live demonstration" },
+  { value: "case-study", label: "Full case study" },
   { value: "business-case", label: "Savings or business-case assessment" },
   { value: "integration", label: "Integration and privacy requirements" },
   { value: "partnership", label: "Partnership" },
   { value: "press", label: "Press or media" },
-  { value: "other", label: "Something else" },
+  { value: "other", label: "Other" },
 ] as const
 
 export const careSettings = [
