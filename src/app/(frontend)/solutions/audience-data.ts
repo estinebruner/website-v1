@@ -9,6 +9,10 @@ export interface Audience {
   eyebrow: string
   title: string
   description: string
+  /** Who this organization cares for, e.g. "patients" or "residents" */
+  people: string
+  /** What the care portal shows this audience between visits */
+  portal: string
   heroImage: string
   heroImageAlt: string
   heroSignal: string
@@ -28,7 +32,10 @@ export const audiences = {
   hospitals: {
     evidenceSetting: "hospitals",
     eyebrow: "For hospitals & health systems",
-    title: "Better recovery. Fewer avoidable returns.",
+    title: "Support recovery at home, fewer avoidable readmissions.",
+    people: "patients",
+    portal:
+      "After discharge, the care portal shows your team how each patient is keeping up with their recovery routine at home, so you can focus follow-up on the patients who may need it most.",
     description:
       "Support patients from discharge through recovery at home. Amethyst Care helps hospitals reinforce care instructions, maintain everyday connection, and focus follow-up—with fewer avoidable readmissions and lower cost of care as key evaluation goals.",
     heroImage: "/amethyst-assets/customer-pages/hospitals-care.jpg",
@@ -67,7 +74,10 @@ export const audiences = {
   "senior-living": {
     evidenceSetting: "senior-living",
     eyebrow: "For independent & assisted living",
-    title: "Support independence. Make quality sustainable.",
+    title: "Help residents stay independent and connected.",
+    people: "residents",
+    portal:
+      "The care portal gives your team a view of each resident’s routines and engagement across your communities, so changes are easier to spot between staff contacts.",
     description:
       "Give residents consistent everyday support while helping your communities make the most of staff capacity. Evaluate quality of life, daily independence, resident experience, and the cost of delivering that support across locations.",
     heroImage: "/amethyst-assets/customer-pages/senior-living-care.jpg",
@@ -105,7 +115,10 @@ export const audiences = {
   homecare: {
     evidenceSetting: "homecare",
     eyebrow: "For homecare organizations",
-    title: "Make every visit more informed. Every care hour count.",
+    title: "Make every visit more informed and every care hour count.",
+    people: "clients",
+    portal:
+      "Between home visits, the care portal shows coordinators how each client is doing, so they can prioritize calls and plan follow-up before the next visit.",
     description:
       "Extend support between home visits without relying only on additional calls. Help clients follow daily routines, stay connected, and give coordinators useful context for planning human follow-up.",
     heroImage: "/amethyst-assets/customer-pages/homecare-care.jpg",

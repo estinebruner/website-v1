@@ -22,7 +22,7 @@ const steps = [
   },
   {
     title: "Your team reviews insights.",
-    text: "Everyday engagement can reveal useful patterns over time. Care teams use these insights to better understand patient needs, make more informed decisions, and determine when personal follow-up may help.",
+    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, helping them understand patient needs between visits and decide when personal follow-up may help.",
   },
 ]
 
@@ -117,9 +117,11 @@ export default function HowItWorksPage() {
                 <p className={kicker}>For care organizations</p>
                 <h2 className="mt-3 text-3xl font-medium">Turn engagement into informed decisions.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Care teams can review engagement and emerging patterns over
-                  time, helping them build a more connected understanding of
-                  each patient&apos;s routines and changing support needs.
+                  The care portal shows how each patient is doing between
+                  visits: completed and missed reminders, responses to
+                  well-being check-ins, and changes in routine over time. This
+                  helps teams build a more connected understanding of each
+                  patient&apos;s changing support needs.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
                   These insights support professional judgment, helping teams

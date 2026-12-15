@@ -107,9 +107,10 @@ export default function HomePage() {
                 Keeping people independent<br /><span className="text-[#4c4fcb]">and out of the hospital.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
-                We enable value-based care by connecting everyday engagement to
-                better-informed decisions. Help your organization address avoidable
-                readmissions, strengthen care-plan follow-through, and extend team capacity.
+                Enabling value-based care through everyday voice support at home and
+                a care portal that shows how people are doing between visits. Help
+                your organization address avoidable readmissions, strengthen care-plan
+                follow-through, and extend team capacity.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link className={action} href={contactHref({ inquiry: "pilot" })}>Discuss your care priorities <span aria-hidden="true">→</span></Link>
@@ -204,9 +205,9 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">Operational visibility</p>
               <h2 className={`${heading} mt-5`}>Turn everyday engagement into better-informed care.</h2>
-              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines. The care-team platform brings engagement patterns together—helping your organization see where follow-up may be needed.</p>
+              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines at home. The care portal shows your team how each person is doing between visits, helping your organization see where follow-up may be needed.</p>
               <ul className="mt-7 space-y-4 text-sm text-slate-200">
-                {["Review activity across sites and care populations", "Identify gaps in scheduled engagement", "Bring evidence to operational reviews"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
+                {["See completed and missed reminders and check-ins", "Review responses to well-being check-ins", "Spot changes in routine and engagement over time", "Review activity across sites and care populations", "Bring evidence to operational reviews"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
               </ul>
               <Link href="/chatbot-demo" className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-indigo-300 underline-offset-8 focus-visible:ring-2">Explore the conversation preview →</Link>
             </div>

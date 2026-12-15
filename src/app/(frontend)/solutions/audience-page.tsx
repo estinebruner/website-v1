@@ -75,6 +75,46 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           </div>
         </section>
 
+        <section aria-labelledby="portal-heading" className="bg-white py-20 lg:py-28">
+          <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Care portal</p>
+              <h2 id="portal-heading" className="mt-4 text-3xl font-medium leading-tight lg:text-5xl">
+                See how your {audience.people} are doing between visits.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-slate-600">{audience.portal}</p>
+              <ul className="mt-7 space-y-3 text-base text-slate-700">
+                {[
+                  "Completed and missed reminders",
+                  "Responses to well-being check-ins",
+                  "Changes in routine and engagement over time",
+                  `Which ${audience.people} may need a follow-up call`,
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="text-indigo-600">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm leading-relaxed text-slate-600">
+                The portal supports your team&apos;s professional judgment. It is not
+                an emergency monitoring service.
+              </p>
+            </div>
+            <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-indigo-50 p-4 shadow-[0_24px_60px_-36px_rgba(49,46,110,.5)]">
+              <Image
+                src="/amethyst-assets/portal/engagement-comparison.png"
+                alt="Example of the Amethyst Care portal showing completed and missed interactions"
+                width={1280}
+                height={720}
+                sizes="(max-width: 1024px) calc(100vw - 40px), 560px"
+                className="h-auto w-full rounded-md"
+              />
+              <p className="mt-3 px-1 text-xs text-slate-600">Portal screen shown for illustration.</p>
+            </div>
+          </div>
+        </section>
+
         <DeckEvidence setting={audience.evidenceSetting} />
 
         <section className="bg-white py-20 lg:py-28">
