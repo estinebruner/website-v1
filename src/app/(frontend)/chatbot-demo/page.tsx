@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
 
@@ -145,7 +146,7 @@ export default function HowItWorksPage() {
                 priorities. It does not make clinical decisions or provide
                 medical advice.
               </p>
-              <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-800 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
+              <Link href={contactHref({ inquiry: "demo" })} className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-800 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
                 Arrange a live demonstration <span aria-hidden="true" className="ml-3">→</span>
               </Link>
             </div>

@@ -6,6 +6,7 @@ import { useState } from "react"
 import SiteFooter from "./site-footer"
 import SiteHeader from "./site-header"
 import DeckEvidence from "./deck-evidence"
+import { contactHref } from "./contact/options"
 
 const customers = [
   { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
@@ -105,7 +106,7 @@ export default function HomePage() {
                 readmissions, strengthen care-plan follow-through, and extend team capacity.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <Link className={action} href="/contact">Discuss your care priorities <span aria-hidden="true">→</span></Link>
+                <Link className={action} href={contactHref({ inquiry: "pilot" })}>Discuss your care priorities <span aria-hidden="true">→</span></Link>
                 <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#373a94] focus-visible:ring-2" href="/case-studies">Explore our approach ↗</Link>
               </div>
               <p className="mt-8 border-t border-indigo-100 pt-5 text-sm text-slate-600">For health systems, senior living, and care organizations.</p>
@@ -219,7 +220,7 @@ export default function HomePage() {
 
         <section className="py-20 lg:py-28">
           <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-24`}>
-            <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href="/contact" className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
+            <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href={contactHref({ inquiry: "business-case" })} className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
             <div className="divide-y divide-indigo-100 border-y border-indigo-100">
               {[
                 ["Agree the outcome", "Choose the patient group, record your starting measures, and define goals such as fewer readmissions, stronger follow-through, or less coordination time."],

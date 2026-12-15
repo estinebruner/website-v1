@@ -3,9 +3,12 @@ import Link from "next/link"
 import type { Audience } from "./audience-data"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
-import DeckEvidence from "../deck-evidence"
+import DeckEvidence, { contactSettingFor } from "../deck-evidence"
+import { contactHref } from "../contact/options"
 
 export default function AudiencePage({ audience }: { audience: Audience }) {
+  const setting = contactSettingFor[audience.evidenceSetting]
+
   return (
     <div className="inner-page overflow-x-hidden">
       <SiteHeader />
@@ -18,7 +21,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <h1>{audience.title}</h1>
               <p>{audience.description}</p>
               <div className="hero-actions">
-                <Link className="button" href="/contact">
+                <Link className="button" href={contactHref({ inquiry: "pilot", setting })}>
                   Discuss a 90-day pilot <span aria-hidden="true">→</span>
                 </Link>
                 <Link className="text-link" href="/case-studies">
@@ -119,7 +122,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
             <div className="border-t border-indigo-300/30 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <h3 className="text-2xl font-medium">Connect with the systems you already use.</h3>
               <p className="mt-5 text-base leading-relaxed text-slate-200">We can integrate with existing systems to support connected care and reduce disconnected workflows. We agree the scope, compatibility, data permissions, and implementation effort with your team—without assuming every connection is available out of the box.</p>
-              <Link href="/contact" className="mt-6 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-8 focus-visible:ring-2">Discuss integration and privacy requirements →</Link>
+              <Link href={contactHref({ inquiry: "integration", setting })} className="mt-6 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-8 focus-visible:ring-2">Discuss integration and privacy requirements →</Link>
             </div>
           </div>
         </section>
@@ -169,7 +172,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 </li>
               ))}
             </ul>
-            <Link className="button" href="/contact">
+            <Link className="button" href={contactHref({ inquiry: "pilot", setting })}>
               Build your pilot case <span aria-hidden="true">→</span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-600">

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { contactHref } from "./contact/options"
 
 const customerLinks = [
   { href: "/solutions/hospitals", label: "Hospitals & hospital at home" },
@@ -49,7 +50,7 @@ export default function SiteHeader() {
           <Link href="/press">In the News</Link>
         </nav>
 
-        <Link className="button button-small header-cta" href="/contact">
+        <Link className="button button-small header-cta" href={contactHref({ inquiry: "pilot" })}>
           Start a pilot
         </Link>
 
@@ -66,7 +67,7 @@ export default function SiteHeader() {
             <Link href="/case-studies">Case Studies</Link>
             <Link href="/team">About Us</Link>
             <Link href="/press">In the News</Link>
-            <Link className="button button-small" href="/contact">
+            <Link className="button button-small" href={contactHref({ inquiry: "pilot" })}>
               Start a pilot
             </Link>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
 
@@ -148,7 +149,7 @@ export default function CaseStudiesPage() {
               Talk to us about a 90-day pilot and the evidence your team needs
               to make a confident decision.
             </p>
-            <Link className="button" href="/contact">
+            <Link className="button" href={contactHref({ inquiry: "pilot" })}>
               Start a pilot conversation <span aria-hidden="true">→</span>
             </Link>
           </div>

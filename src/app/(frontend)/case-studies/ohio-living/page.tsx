@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { contactHref } from "../../contact/options"
 import SiteFooter from "../../site-footer"
 import SiteHeader from "../../site-header"
 
@@ -260,7 +261,10 @@ export default function OhioLivingCaseStudyPage() {
               or discuss what a focused pilot could look like for your
               organization.
             </p>
-            <Link className="button mt-8" href="/contact">
+            <Link
+              className="button mt-8"
+              href={contactHref({ inquiry: "case-study", setting: "senior-living", study: "ohio-living" })}
+            >
               Request the full case study <span aria-hidden="true">→</span>
             </Link>
             <p className="mx-auto mt-8 max-w-2xl text-xs leading-5 text-slate-500">
