@@ -65,8 +65,8 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot with the Lake County Council on Aging
-                  explored whether an AI voice companion could be easy to use
-                  while supporting conversation, reminders, and emotional
+                  explored the usability of the Amethyst Care Companion while it
+                  supported conversation, reminders, and emotional
                   well-being for older adults living independently.
                 </p>
               </div>
@@ -107,7 +107,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 </p>
                 <p>
                   The study explored participants&apos; experience of using the
-                  Amethyst Care Companion, perceived changes in loneliness and social
+                  Companion, perceived changes in loneliness and social
                   engagement, and whether reminders helped with medications or
                   daily tasks.
                 </p>

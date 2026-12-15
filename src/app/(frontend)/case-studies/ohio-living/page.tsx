@@ -66,8 +66,8 @@ export default function OhioLivingCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot at Ohio Living Breckenridge Village
-                  explored whether an AI voice companion could be easy to use
-                  while supporting medication reminders, daily tasks, and
+                  explored the usability of the Amethyst Care Companion while it
+                  supported medication reminders, daily tasks, and
                   connection for residents living independently.
                 </p>
               </div>
@@ -107,7 +107,7 @@ export default function OhioLivingCaseStudyPage() {
                 </p>
                 <p>
                   Pre- and post-pilot interviews focused on participants&apos;
-                  experience of using the Amethyst Care Companion, perceived changes in
+                  experience of using the Companion, perceived changes in
                   medication and task routines, and whether conversation
                   supported social engagement or reduced feelings of loneliness.
                 </p>
