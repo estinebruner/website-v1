@@ -16,9 +16,10 @@ const collaborations = [
   {
     logo: "/amethyst-assets/partners/ohio-living.png",
     name: "Ohio Living",
-    label: "Senior living collaboration",
+    label: "Independent living pilot",
     description:
-      "Working alongside senior living expertise to shape deployment around patient experience, team workflows, and practical care delivery.",
+      "An eight-week pilot explored usability, medication and task reminders, social connection, and practical support between human care touchpoints.",
+    href: "/case-studies/ohio-living",
   },
   {
     logo: "/amethyst-assets/partners/lake-county-council-on-aging-logo.jpg",
