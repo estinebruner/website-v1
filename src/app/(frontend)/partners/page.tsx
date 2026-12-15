@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
 
@@ -106,7 +107,7 @@ export default function PartnersPage() {
               improve support between care contacts.
             </p>
             <Link
-              href="/contact#contact-form-title"
+              href={contactHref({ inquiry: "partnership" })}
               className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#24264f] transition hover:bg-indigo-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#24264f]"
             >
               Start a conversation <span aria-hidden="true">→</span>

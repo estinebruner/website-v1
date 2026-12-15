@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { contactHref } from "./contact/options"
 
 export type EvidenceSetting = "overview" | "hospitals" | "senior-living" | "homecare"
 
@@ -111,7 +112,7 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
         <div className="mt-10 rounded-xl bg-[#24264f] p-7 text-white lg:p-9">
           <h3 className="text-2xl font-medium">{content.application}</h3>
           <p className="mt-4 max-w-4xl text-base leading-relaxed text-slate-200">{content.context}</p>
-          <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-white underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-white">
+          <Link href={contactHref({ inquiry: "business-case" })} className="mt-5 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-white underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-white">
             Discuss a setting-specific savings assessment <span aria-hidden="true">→</span>
           </Link>
         </div>
