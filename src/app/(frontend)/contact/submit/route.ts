@@ -8,6 +8,11 @@ import { inquiryTypes, labelFor } from "../options"
 
 const DESTINATION_EMAIL = "info@amethystcare.ie"
 
+// HubSpot contact form (the account is EU-hosted, so it uses the eu1 API host)
+const HUBSPOT_PORTAL_ID = "149964245"
+const HUBSPOT_FORM_GUID = "824e8b0c-0a7b-48cf-8b57-d11714d99a5e"
+const HUBSPOT_FORMS_HOST = "api-eu1.hsforms.com"
+
 type ContactSubmission = {
   firstName: string
   lastName: string
@@ -43,12 +48,11 @@ function readCookie(request: Request, name: string) {
 // ---------- HubSpot ----------
 
 async function sendToHubSpot(request: Request, data: ContactSubmission) {
-  const portalId = process.env.HUBSPOT_PORTAL_ID
-  const formGuid = process.env.HUBSPOT_FORM_GUID
-  if (!portalId || !formGuid) return false
-
-  // EU-hosted HubSpot accounts must use "api-eu1.hsforms.com"
-  const apiHost = process.env.HUBSPOT_FORMS_HOST || "api.hsforms.com"
+  // These IDs are public (they appear in HubSpot's embed code). Environment
+  // variables can override them, e.g. to point a preview at a test form.
+  const portalId = process.env.HUBSPOT_PORTAL_ID || HUBSPOT_PORTAL_ID
+  const formGuid = process.env.HUBSPOT_FORM_GUID || HUBSPOT_FORM_GUID
+  const apiHost = process.env.HUBSPOT_FORMS_HOST || HUBSPOT_FORMS_HOST
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://amethystcare.ie"
 
   // Set by the HubSpot tracking code; links the submission to the visitor's
