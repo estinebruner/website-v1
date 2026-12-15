@@ -10,7 +10,7 @@ import { contactHref } from "./contact/options"
 
 const customers = [
   { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
-  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support patient independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: patient engagement and staff time" },
+  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support resident independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: resident engagement and staff time" },
   { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "Give coordinators visibility between visits so teams can focus follow-up where it matters most.", measure: "Evaluate: care-plan follow-through and coordination time" },
 ]
 const partners = [
@@ -61,7 +61,7 @@ function HeroAnimation() {
   )
 }
 
-function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
+function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" | "people" }) {
   return (
     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-indigo-50 text-[#4c4fcb]" aria-hidden="true">
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -75,6 +75,12 @@ function CloseGapIcon({ kind }: { kind: "follow-up" | "time" | "measure" }) {
           <>
             <circle cx="12" cy="12" r="8" />
             <path d="M12 7v5l3 2M4 4l2 2M20 4l-2 2" />
+          </>
+        )}
+        {kind === "people" && (
+          <>
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5M18 14.5c1.8.8 3 2.7 3 5.5" />
           </>
         )}
         {kind === "measure" && (
@@ -98,7 +104,7 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className={kicker}>Built for value-based care</p>
               <h1 className="mt-6 max-w-2xl text-5xl font-medium leading-[1.07] tracking-[-0.045em] md:text-6xl lg:text-[68px]">
-                Better outcomes.<br /><span className="text-[#4c4fcb]">Beyond the<br className="hidden lg:block" /> point of care.</span>
+                Keeping people independent<br /><span className="text-[#4c4fcb]">and out of the hospital.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
                 We enable value-based care by connecting everyday engagement to
@@ -154,18 +160,18 @@ export default function HomePage() {
         <section className="py-20 lg:py-28">
           <div className={wrap}>
             <div className="grid gap-7 lg:grid-cols-2 lg:gap-20">
-              <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Close the gap between care delivered and care followed.</h2></div>
-              <p className="self-end text-lg leading-relaxed text-slate-600">Outcomes are shaped by what happens between appointments, hospital contacts, and home visits. Amethyst Care gives organizations a scalable way to reinforce care routines and understand engagement—so human expertise can go further.</p>
+              <div><p className={kicker}>The value of staying connected</p><h2 className={`${heading} mt-4`}>Extend care between visits.</h2></div>
+              <p className="self-end text-lg leading-relaxed text-slate-600">People are living longer with chronic conditions. Between visits, medications get missed, meals get skipped, and loneliness can set in, and small problems can turn into hospital stays. At the same time, rising costs and staff shortages are increasing pressure on healthcare margins. Amethyst Care gives organizations a scalable way to support people between visits, so human expertise can go further.</p>
             </div>
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[
-                ["01", "Support discharge follow-up", "Help patients follow recovery routines after leaving hospital, with the goal of preventing avoidable returns.", "follow-up"],
-                ["02", "Give care teams more time", "Provide consistent everyday support so your team can focus personal follow-up where it matters most.", "time"],
-                ["03", "Measure what improves", "Compare engagement with your own care and operational measures to understand the value.", "measure"],
+                ["01", "Missed medications", "When medications are missed or taken at the wrong time, health can decline and people may end up back in the hospital.", "follow-up"],
+                ["02", "Loneliness and isolation", "Loneliness and social isolation are linked to poorer health and more hospital readmissions.", "people"],
+                ["03", "Pressure on margins and staff", "Rising costs and stretched teams make it harder to check in with everyone as often as they need.", "time"],
               ].map(([number, title, text, icon]) => (
                 <article key={number} className="px-4 py-9 first:pl-0 lg:px-8">
                   <div className="flex items-center justify-between gap-4">
-                    <CloseGapIcon kind={icon as "follow-up" | "time" | "measure"} />
+                    <CloseGapIcon kind={icon as "follow-up" | "time" | "measure" | "people"} />
                     <span className="text-sm font-semibold text-[#4c4fcb]">{number} /</span>
                   </div>
                   <h3 className="mt-6 text-2xl font-medium">{title}</h3>

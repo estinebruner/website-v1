@@ -67,7 +67,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                   An eight-week pilot with the Lake County Council on Aging
                   explored whether an AI voice companion could be easy to use
                   while supporting conversation, reminders, and emotional
-                  wellbeing for older adults living independently.
+                  well-being for older adults living independently.
                 </p>
               </div>
 
@@ -134,8 +134,8 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
                 The Amethyst Companion provided conversational engagement,
-                personalised reminders, everyday information, emotional
-                wellbeing check-ins, and a way for care teams to understand
+                personalized reminders, everyday information, emotional
+                well-being check-ins, and a way for care teams to understand
                 engagement patterns over time.
               </p>
               <p className="mt-8 border-l-2 border-indigo-300 pl-5 text-sm leading-6 text-slate-500">
@@ -148,7 +148,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               {[
                 "Daily conversation around personal interests",
                 "Medication and routine reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>

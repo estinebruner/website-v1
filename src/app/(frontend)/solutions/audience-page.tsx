@@ -48,7 +48,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           <div className="container audience-challenge-grid">
             <div>
               <span className="section-kicker">The opportunity</span>
-              <h2>Better outcomes depend on what happens between contacts.</h2>
+              <h2>Better outcomes depend on what happens between visits.</h2>
             </div>
             <div className="min-w-0">
               <p className="text-lg leading-relaxed text-slate-600">{audience.challenge}</p>
@@ -103,7 +103,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               </div>
               <div className="rounded-xl border border-indigo-100 bg-white p-8">
                 <h3 className="text-2xl font-medium">The same buyer. A connected care model.</h3>
-                <p className="mt-5 text-base leading-relaxed text-slate-600">Introduce support before the patient leaves hospital, align prompts with the home-care plan, and define how your team reviews engagement. Evaluate safe completion of care at home, unplanned transfers, patient confidence, and staff time per episode.</p>
+                <p className="mt-5 text-base leading-relaxed text-slate-600">Introduce support before the patient leaves the hospital, align prompts with the home-care plan, and define how your team reviews engagement. Evaluate safe completion of care at home, unplanned transfers, patient confidence, and staff time per episode.</p>
                 <p className="mt-5 text-base leading-relaxed text-slate-600">The ROI question is whether your hospital can support more care at home sustainably. Compare the full cost of delivery and clinical outcomes with the relevant alternative—not simply the cost of a bed day.</p>
               </div>
             </div>

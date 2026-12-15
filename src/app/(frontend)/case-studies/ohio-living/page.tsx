@@ -134,7 +134,7 @@ export default function OhioLivingCaseStudyPage() {
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
                 The Amethyst Companion provided conversational engagement,
-                personalised medication and task reminders, emotional wellbeing
+                personalized medication and task reminders, emotional well-being
                 check-ins, and engagement insights that could help care teams
                 understand patterns over time.
               </p>
@@ -148,7 +148,7 @@ export default function OhioLivingCaseStudyPage() {
               {[
                 "Conversation around personal interests",
                 "Medication and daily task reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
