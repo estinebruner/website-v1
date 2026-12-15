@@ -109,8 +109,8 @@ export default function HomePage() {
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
                 Enabling value-based care through everyday voice support at home and
                 a care portal that shows how people are doing between visits. Help
-                your organization address avoidable readmissions, strengthen care-plan
-                follow-through, and extend team capacity.
+                your organization strengthen care-plan follow-through and extend team
+                capacity.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link className={action} href={contactHref({ inquiry: "pilot" })}>Discuss your care priorities <span aria-hidden="true">→</span></Link>
@@ -167,7 +167,7 @@ export default function HomePage() {
             <div className="mt-14 grid divide-y divide-indigo-100 border-y border-indigo-100 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {[
                 ["01", "Missed medications", "When medications are missed or taken at the wrong time, health can decline and people may end up back in the hospital.", "follow-up"],
-                ["02", "Loneliness and isolation", "Loneliness and social isolation are linked to poorer health and more hospital readmissions.", "people"],
+                ["02", "Loneliness and isolation", "Loneliness and social isolation are linked to poorer health and more hospital stays.", "people"],
                 ["03", "Pressure on margins and staff", "Rising costs and stretched teams make it harder to check in with everyone as often as they need.", "time"],
               ].map(([number, title, text, icon]) => (
                 <article key={number} className="px-4 py-9 first:pl-0 lg:px-8">
@@ -230,11 +230,11 @@ export default function HomePage() {
             <div><p className={kicker}>Start with the business case</p><h2 className={`${heading} mt-5`}>Define success before you deploy.</h2><p className="mt-6 text-lg leading-relaxed text-slate-600">A focused 90-day pilot gives your leadership team a practical framework to evaluate adoption, workflow fit, and the potential for clinical and operational value.</p><Link href={contactHref({ inquiry: "business-case" })} className={`${action} mt-8`}>Build your evaluation plan →</Link></div>
             <div className="divide-y divide-indigo-100 border-y border-indigo-100">
               {[
-                ["Agree the outcome", "Choose the patient group, record your starting measures, and define goals such as fewer readmissions, stronger follow-through, or less coordination time."],
+                ["Agree the outcome", "Choose the patient group, record your starting measures, and define goals such as fewer missed medications, stronger follow-through, or less coordination time."],
                 ["Deploy around your workflow", "Align device onboarding, engagement schedules, and review responsibilities with your care model."],
                 ["Evaluate before scaling", "Review platform activity alongside your organization’s outcome data and staff feedback."],
               ].map(([title, text], index) => <article key={title} className="flex gap-5 py-7"><span className="pt-1 text-sm font-semibold text-[#4c4fcb]">0{index + 1}</span><div><h3 className="text-xl font-medium">{title}</h3><p className="mt-3 text-base leading-relaxed text-slate-600">{text}</p></div></article>)}
-              <p className="pt-5 text-sm leading-relaxed text-slate-600">Clinical and financial outcomes depend on the care setting and implementation. Reduction in readmissions or costs is an evaluation objective, not a guaranteed result.</p>
+              <p className="pt-5 text-sm leading-relaxed text-slate-600">Clinical and financial outcomes depend on the care setting and implementation. Improvements in outcomes or costs are evaluation objectives, not guaranteed results.</p>
             </div>
           </div>
         </section>
