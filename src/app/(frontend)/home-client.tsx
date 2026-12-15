@@ -108,7 +108,7 @@ export default function HomePage() {
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
                 Enabling value-based care through everyday voice support at home and
-                a care portal that shows how people are doing between visits. Help
+                a care portal that gives insight into people’s health between visits. Help
                 your organization strengthen care-plan follow-through and extend team
                 capacity.
               </p>
@@ -205,7 +205,7 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">Operational visibility</p>
               <h2 className={`${heading} mt-5`}>Turn everyday engagement into better-informed care.</h2>
-              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines at home. The care portal shows your team how each person is doing between visits, helping your organization see where follow-up may be needed.</p>
+              <p className="mt-6 text-base leading-relaxed text-slate-300">A simple voice device supports daily routines at home. The care portal gives your team insight into each person’s health and well-being between visits. That information could help your team make better-informed decisions, act earlier where follow-up may be needed, and support improved health outcomes.</p>
               <ul className="mt-7 space-y-4 text-sm text-slate-200">
                 {["See completed and missed reminders and check-ins", "Review responses to well-being check-ins", "Spot changes in routine and engagement over time", "Review activity across sites and care populations", "Bring evidence to operational reviews"].map(text => <li key={text} className="flex gap-3"><span aria-hidden="true" className="text-indigo-200">✓</span>{text}</li>)}
               </ul>
@@ -220,7 +220,7 @@ export default function HomePage() {
                 <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} in the Amethyst Care platform`} className="aspect-video w-full object-cover object-top" />
                 <p className="border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-600">{views[view].description}</p>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-slate-300">Platform screens shown for illustration. Engagement insight complements professional judgment; it is not an emergency monitoring service.</p>
+              <p className="mt-4 text-xs leading-relaxed text-slate-300">Platform screens shown for illustration. Portal insights support professional judgment and do not diagnose any condition. The portal is not an emergency monitoring service, and outcomes are not guaranteed.</p>
             </div>
           </div>
         </section>

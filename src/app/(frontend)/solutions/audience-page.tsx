@@ -96,9 +96,15 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm leading-relaxed text-slate-600">
-                The portal supports your team&apos;s professional judgment. It is not
-                an emergency monitoring service.
+              <p className="mt-6 text-base leading-relaxed text-slate-700">
+                With better insight into the health of your {audience.people} between
+                visits, your team can make better-informed decisions, which could
+                support improved health outcomes.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                The portal supports your team&apos;s professional judgment and does not
+                diagnose any condition. It is not an emergency monitoring service,
+                and outcomes are not guaranteed.
               </p>
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-indigo-50 p-4 shadow-[0_24px_60px_-36px_rgba(49,46,110,.5)]">

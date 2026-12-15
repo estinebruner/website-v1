@@ -22,7 +22,7 @@ const steps = [
   },
   {
     title: "Your team reviews insights.",
-    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, helping them understand patient needs between visits and decide when personal follow-up may help.",
+    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, giving insight into patients’ health between visits. This could help teams make better-informed decisions and decide when personal follow-up may help.",
   },
 ]
 
@@ -124,9 +124,11 @@ export default function HowItWorksPage() {
                   patient&apos;s changing support needs.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  These insights support professional judgment, helping teams
-                  make more informed decisions and focus personal follow-up
-                  where it may have the greatest value.
+                  This insight into each patient&apos;s health between visits
+                  could help teams make better-informed decisions, focus
+                  personal follow-up where it may have the greatest value, and
+                  support improved health outcomes. It supports professional
+                  judgment and does not diagnose any condition.
                 </p>
               </div>
             </article>
