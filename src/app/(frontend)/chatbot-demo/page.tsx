@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import PortalImage from "../portal-image"
 import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
@@ -101,9 +102,7 @@ export default function HowItWorksPage() {
             </article>
             <article className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-white">
               <div className="flex items-center overflow-hidden border-b border-indigo-100 bg-indigo-50 p-3 sm:h-64 sm:p-5">
-                {/* Lossless, pre-sized screenshots keep the small portal text sharp. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/amethyst-assets/portal/analytics-insights.png" srcSet="/amethyst-assets/portal/analytics-insights-580.png 580w, /amethyst-assets/portal/analytics-insights-820.png 820w, /amethyst-assets/portal/analytics-insights.png 1160w" sizes="(min-width: 1024px) 546px, calc(100vw - 64px)" alt="Example of Amethyst Care portal insights: patients, schedule logs, answers captured, chat messages, and a chart of completed and missed reminders by day" width={1160} height={408} loading="lazy" decoding="async" className="h-auto max-h-full w-full rounded-md object-contain shadow-lg" />
+                <PortalImage screen="analytics-insights" alt="Example of Amethyst Care portal insights: patients, schedule logs, answers captured, chat messages, and a chart of completed and missed reminders by day" sizes="(min-width: 1024px) 546px, calc(100vw - 64px)" className="h-auto max-h-full w-full rounded-md object-contain shadow-lg" />
               </div>
               <div className="p-7 lg:p-9">
                 <p className={kicker}>For care organizations</p>
