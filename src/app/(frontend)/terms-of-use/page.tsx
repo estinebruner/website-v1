@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import document from "../legal-content/terms-of-use"
 import LegalPage from "../legal-page"
 
 export const metadata: Metadata = {
@@ -6,10 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function TermsOfUsePage() {
-  return (
-    <LegalPage
-      title="Terms of Use"
-      description="Terms governing access to and use of the Amethyst Care website and digital experiences."
-    />
-  )
+  return <LegalPage document={document} />
 }
