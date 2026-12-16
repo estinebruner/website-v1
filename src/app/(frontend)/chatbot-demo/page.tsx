@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
+import PortalImage from "../portal-image"
 import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
@@ -101,8 +101,8 @@ export default function HowItWorksPage() {
               </div>
             </article>
             <article className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-white">
-              <div className="flex h-64 items-center overflow-hidden border-b border-indigo-100 bg-indigo-50 p-5">
-                <Image src="/amethyst-assets/portal/analytics-overview.png" alt="Illustrative Amethyst Care portal analytics overview for care teams" width={1280} height={720} className="h-full w-full rounded-md object-cover object-top shadow-lg" />
+              <div className="flex items-center overflow-hidden border-b border-indigo-100 bg-indigo-50 p-3 sm:h-64 sm:p-5">
+                <PortalImage screen="analytics-insights" alt="Example of Amethyst Care portal insights: patients, schedule logs, answers captured, chat messages, and a chart of completed and missed reminders by day" sizes="(min-width: 1024px) 546px, calc(100vw - 64px)" className="h-auto max-h-full w-full rounded-md object-contain shadow-lg" />
               </div>
               <div className="p-7 lg:p-9">
                 <p className={kicker}>For care organizations</p>

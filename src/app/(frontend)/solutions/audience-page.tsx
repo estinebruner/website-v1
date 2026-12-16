@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import PortalImage from "../portal-image"
 import type { Audience } from "./audience-data"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
@@ -108,14 +109,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               </p>
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-indigo-50 p-4 shadow-[0_24px_60px_-36px_rgba(49,46,110,.5)]">
-              <Image
-                src="/amethyst-assets/portal/engagement-comparison.png"
-                alt="Example of the Amethyst Care portal showing completed and missed interactions"
-                width={1280}
-                height={720}
-                sizes="(max-width: 1024px) calc(100vw - 40px), 560px"
-                className="h-auto w-full rounded-md"
-              />
+              <PortalImage screen="analytics-dashboard" alt="Example of the Amethyst Care portal comparing completed and missed reminders and check-ins by day" sizes="(max-width: 1024px) calc(100vw - 40px), 560px" className="h-auto w-full rounded-md" />
               <p className="mt-3 px-1 text-xs text-slate-600">Portal screen shown for illustration.</p>
             </div>
           </div>
