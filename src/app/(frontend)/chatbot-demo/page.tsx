@@ -4,6 +4,7 @@ import Link from "next/link"
 import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
+import CompanionDemo from "./companion-demo"
 
 export const metadata: Metadata = {
   title: "How it works | Amethyst Care",
@@ -22,16 +23,8 @@ const steps = [
   },
   {
     title: "Your team reviews insights.",
-    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, giving insight into patients’ health between visits. This could help teams make better-informed decisions and decide when personal follow-up may help.",
+    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, giving insight into patients’ health between visits.",
   },
-]
-
-const messages = [
-  { from: "companion", text: "Good morning, Margaret. How are you feeling today?" },
-  { from: "patient", text: "I'm doing well, thank you." },
-  { from: "companion", text: "I'm glad to hear that. Would you like some help with your morning routine?" },
-  { from: "patient", text: "Yes, please remind me what I have planned." },
-  { from: "companion", text: "Of course. Let's take it one step at a time." },
 ]
 
 const wrap = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
@@ -57,7 +50,7 @@ export default function HowItWorksPage() {
               informed decisions.
             </p>
             <a href="#conversation-demo" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-indigo-700 px-6 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">
-              See the conversation demo <span aria-hidden="true">↓</span>
+              Try the conversation demo <span aria-hidden="true">↓</span>
             </a>
           </div>
         </section>
@@ -99,13 +92,11 @@ export default function HowItWorksPage() {
                 <p className={kicker}>For patients</p>
                 <h2 className="mt-3 text-3xl font-medium">Simple, screen-free support.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Patients interact with the Companion using only their voice.
+                  Screens and small text rely on fine motor skills and eyesight
+                  that some older adults may not have. Instead, patients interact
+                  with the Companion using only their voice.
                   They can have a conversation, hear helpful prompts, and respond
                   to reminders and check-ins without navigating a screen.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  The experience is introduced around the patient&apos;s needs,
-                  preferences, and ability to use voice independently.
                 </p>
               </div>
             </article>
@@ -141,9 +132,8 @@ export default function HowItWorksPage() {
               <p className={kicker}>Conversation demo</p>
               <h2 id="demo-heading" className={`${heading} mt-4`}>A conversation that feels natural.</h2>
               <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                This example illustrates the warm, straightforward tone of an
-                everyday patient interaction. It is scripted and is not
-                connected to a real patient.
+                Try a few simple conversations, like asking about your plan for
+                the day, your medication, or sharing how you&apos;re feeling.
               </p>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
                 The Companion is designed to support agreed routines and care
@@ -154,28 +144,7 @@ export default function HowItWorksPage() {
                 Arrange a live demonstration <span aria-hidden="true" className="ml-3">→</span>
               </Link>
             </div>
-            <div role="region" aria-label="Illustrative AI companion conversation" className="min-w-0 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-xl">
-              <div className="flex items-center gap-3 border-b border-indigo-100 p-5">
-                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-indigo-700 font-semibold text-white">A</span>
-                <div>
-                  <p className="text-sm font-semibold">Amethyst Care Companion</p>
-                  <p className="mt-1 text-xs text-slate-600">Scripted preview · not live</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-4 bg-slate-50 p-5 lg:p-6">
-                <p className="text-center text-xs text-slate-600">Example · 9:00 AM</p>
-                {messages.map((message, index) => (
-                  <div key={index} className={`max-w-[90%] rounded-xl px-4 py-3 text-sm leading-relaxed ${message.from === "patient" ? "self-end bg-indigo-700 text-white" : "self-start border border-indigo-100 bg-white text-slate-700"}`}>
-                    <span className="sr-only">{message.from === "patient" ? "Patient" : "Amethyst Care Companion"}: </span>
-                    {message.text}
-                  </div>
-                ))}
-              </div>
-              <p className="border-t border-indigo-100 p-5 text-sm leading-relaxed text-slate-600">
-                Demonstration only. No messages are sent, no reminders are set,
-                and no patient data is connected.
-              </p>
-            </div>
+            <CompanionDemo />
           </div>
         </section>
 
