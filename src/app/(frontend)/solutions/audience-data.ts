@@ -52,9 +52,9 @@ export const audiences = {
       { title: "Address loneliness and isolation", description: "Offer regular conversation and encouragement between clinical contacts. Include patient-reported connection, well-being, and experience in the evaluation alongside clinical results." },
     ],
     roi: [
-      { title: "Clinical and financial value", description: "Compare readmissions and emergency visits before and during the pilot for a comparable patient group. Use your own cost data and payment arrangements to estimate the value of changes." },
-      { title: "Time returned to care teams", description: "Measure time spent on routine check-ins and coordination, including time needed to review activity and follow up. Value only the capacity that your team can realistically use." },
-      { title: "A complete investment picture", description: "Compare potential benefits with subscription, implementation, integration, and ongoing staff costs. Separate cash savings from additional capacity and patient-experience improvements." },
+      { title: "Clinical and financial value", description: "Compare readmissions and emergency visits before and during the pilot for a comparable patient group." },
+      { title: "Time returned to care teams", description: "Measure time spent on routine check-ins and coordination." },
+      { title: "A complete investment picture", description: "Compare potential benefits with subscription, implementation, integration, and ongoing staff costs." },
     ],
     reimbursement:
       "There may be a reimbursement pathway through eligible care-management or remote-care services. The right approach depends on the service delivered, payer, geography, and documentation—not the device alone. We can discuss potential fit with your reimbursement team.",
@@ -93,9 +93,9 @@ export const audiences = {
       { title: "Deliver consistently across sites", description: "Give leaders a clearer view of engagement and scheduled support across communities. Identify differences in adoption and delivery so successful approaches can be shared." },
     ],
     roi: [
-      { title: "Understand cost per resident", description: "Compare the total monthly cost of the service with the staff time needed to provide routine support today. Include training, review, and follow-up effort in the comparison." },
-      { title: "Evaluate service value", description: "Use resident experience, independence, participation, and family feedback to assess service quality. Retention may be a longer-term measure, but should not be attributed to the Amethyst Care Companion without evidence." },
-      { title: "Build a repeatable operating model", description: "Compare implementation effort and ongoing workload across locations. Expand only where adoption, experience, and cost support a sustainable model." },
+      { title: "Understand cost per resident", description: "Compare the total monthly cost of the service with the staff time needed to provide routine support today." },
+      { title: "Evaluate service value", description: "Use resident experience, independence, participation, and family feedback to assess service quality." },
+      { title: "Build a repeatable operating model", description: "Compare implementation effort and ongoing workload across locations." },
     ],
     reimbursement:
       "There may be a reimbursement pathway where eligible clinical services are delivered by an appropriately qualified care provider. Eligibility varies by payer, location, and service model; companionship alone should not be assumed reimbursable. We can help explore the right conversations with your clinical partners.",
@@ -134,9 +134,9 @@ export const audiences = {
       { title: "Reduce isolation between visits", description: "Offer accessible conversation and encouragement when a care professional is not present." },
     ],
     roi: [
-      { title: "Value coordination capacity", description: "Compare call and administration time per client before and during the pilot. Include all review and follow-up time to understand the net effect on workload." },
-      { title: "Assess service quality", description: "Track care-plan follow-through, client feedback, and missed engagement. Where appropriate, work with clinical partners to review unplanned care use without assuming a causal reduction." },
-      { title: "Grow sustainably", description: "Estimate the cost of supporting additional clients, including device setup, training, and ongoing service. Test whether the model can grow without matching growth in routine coordination work." },
+      { title: "Value coordination capacity", description: "Compare call and administration time per client before and during the pilot." },
+      { title: "Assess service quality", description: "Track care-plan follow-through, client feedback, and missed engagement." },
+      { title: "Grow sustainably", description: "Estimate the cost of supporting additional clients, including device setup, training, and ongoing service." },
     ],
     reimbursement:
       "There may be a reimbursement pathway when your organization or clinical partner provides eligible care-management or remote-care services. This depends on local rules, payer requirements, and the care actually delivered. We can discuss potential options with your team; payment is not guaranteed.",
