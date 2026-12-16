@@ -135,7 +135,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-slate-600">Agree the starting measures and review period before launch. Count each benefit once, distinguish potential savings from capacity released, and include all implementation and running costs. No fixed financial return is promised.</p>
+            <p className="mt-6 text-sm leading-relaxed text-slate-600">No fixed financial return is promised.</p>
           </div>
         </section>
 
