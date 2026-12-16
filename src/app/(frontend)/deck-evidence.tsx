@@ -42,7 +42,7 @@ const perspectives = {
 const quotes = {
   ohio: {
     text: "It can also help us prioritise patient care better. The system could potentially help detect and respond to care issues earlier, especially since independent living residents without aid services may go weeks with undetected issues.",
-    person: "Rebecca Kilkenney",
+    person: "Rebecca Kilkenny",
     role: "Social Work Manager, Ohio Living, Ohio, US",
   },
   lake: {
@@ -52,7 +52,7 @@ const quotes = {
   },
   hospital: {
     text: "The device can help us monitor residents' holistic well-being without requiring physical visits or phone calls, saving time.",
-    person: "Rebecca Kilkenney",
+    person: "Rebecca Kilkenny",
     role: "Social Work Manager, Ohio Living, Ohio, US",
   },
 }
@@ -103,6 +103,11 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
             </article>
           ))}
         </div>
+        {setting === "hospitals" && (
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            Savings figures come from a senior living setting and are not a hospital cost-saving estimate.
+          </p>
+        )}
         <details className="mt-6 rounded-lg border border-indigo-200 bg-white px-6">
           <summary className="flex min-h-12 cursor-pointer items-center py-3 text-sm font-semibold text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600">
             Evidence context and limitations <span aria-hidden="true" className="ml-auto pl-4">+</span>
