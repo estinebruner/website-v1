@@ -131,7 +131,7 @@ export const audiences = {
     benefits: [
       { title: "Strengthen care-plan follow-through", description: "Reinforce agreed medication, meal, and appointment routines at home. Evaluate whether clients find it easier to follow their plan between scheduled visits." },
       { title: "Improve coordination efficiency", description: "Use engagement patterns to help prioritize calls and follow-up. Measure time spent reviewing activity as well as any reduction in repetitive coordination." },
-      { title: "Reduce isolation between visits", description: "Offer accessible conversation and encouragement when a care professional is not present. Gather client feedback on connection, confidence, and ease of use." },
+      { title: "Reduce isolation between visits", description: "Offer accessible conversation and encouragement when a care professional is not present." },
     ],
     roi: [
       { title: "Value coordination capacity", description: "Compare call and administration time per client before and during the pilot. Include all review and follow-up time to understand the net effect on workload." },
