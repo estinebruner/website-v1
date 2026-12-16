@@ -1,9 +1,9 @@
-// Generated from Amethyst_Privacy_Policy_v1.0_26.02.2026.docx. Wording is unchanged from the source document.
+// Generated from Amethyst_Privacy_Policy_v1.0_26.02.2026.docx. Wording is unchanged from the source document, except the product is named "Amethyst Care Companion".
 import type { LegalDocument } from "./types"
 
 const document: LegalDocument = {
   "title": "Privacy Policy",
-  "subtitle": "Amethyst Voice Companion",
+  "subtitle": "Amethyst Care Companion",
   "details": [
     "Last Updated: 26 February 2026",
     "Data Controller: Amethyst Care Limited",
@@ -37,7 +37,7 @@ const document: LegalDocument = {
     },
     {
       "t": "p",
-      "text": "This policy applies to the Amethyst Voice Companion device (“Device”), related software and optional online services (“Services”), and our website."
+      "text": "This policy applies to the Amethyst Care Companion device (“Device”), related software and optional online services (“Services”), and our website."
     },
     {
       "t": "h2",

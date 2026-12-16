@@ -1,9 +1,9 @@
-// Generated from Amethyst_Terms_of_Use_v1.0_26.02.2026.docx. Wording is unchanged from the source document.
+// Generated from Amethyst_Terms_of_Use_v1.0_26.02.2026.docx. Wording is unchanged from the source document, except the product is named "Amethyst Care Companion" and the medical-device classification is removed from the Device description.
 import type { LegalDocument } from "./types"
 
 const document: LegalDocument = {
   "title": "Terms of Use",
-  "subtitle": "Amethyst Care Voice Companion · Terms and Conditions of Use",
+  "subtitle": "Amethyst Care Companion · Terms and Conditions of Use",
   "details": [
     "Version 1.0",
     "Last Updated: 26 February 2026"
@@ -11,11 +11,11 @@ const document: LegalDocument = {
   "blocks": [
     {
       "t": "p",
-      "text": "These terms and conditions of use (“Terms”) govern your use of the Amethyst Voice Companion device and related services. Please read these Terms carefully before using the Device and Services."
+      "text": "These terms and conditions of use (“Terms”) govern your use of the Amethyst Care Companion device and related services. Please read these Terms carefully before using the Device and Services."
     },
     {
       "t": "p",
-      "text": "In these Terms, “you” or “user” means the individual who purchases, activates, configures, or uses the Amethyst Voice Companion device."
+      "text": "In these Terms, “you” or “user” means the individual who purchases, activates, configures, or uses the Amethyst Care Companion device."
     },
     {
       "t": "p",
@@ -50,7 +50,7 @@ const document: LegalDocument = {
     },
     {
       "t": "p",
-      "text": "These Terms apply to the Amethyst Voice Companion, a Class I, 510(k)-exempt over-the-counter medical device designed to provide voice reminders and optional SMS notifications for daily tasks, including medication reminders, and to provide conversational companionship in the home setting (“Device”)."
+      "text": "These Terms apply to the Amethyst Care Companion, designed to provide voice reminders and optional SMS notifications for daily tasks, including medication reminders, and to provide conversational companionship in the home setting (“Device”)."
     },
     {
       "t": "p",
