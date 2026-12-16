@@ -9,9 +9,9 @@ import DeckEvidence from "./deck-evidence"
 import { contactHref } from "./contact/options"
 
 const customers = [
-  { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Support fewer avoidable readmissions.", text: "Strengthen discharge follow-through and recovery at home while addressing costs, loneliness, and isolation.", measure: "Evaluate: readmissions, care costs, and patient connection" },
-  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Deliver more value across your community.", text: "Support resident independence and consistent care delivery without scaling routine workload at the same rate.", measure: "Evaluate: resident engagement and staff time" },
-  { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "Give coordinators visibility between visits so teams can focus follow-up where it matters most.", measure: "Evaluate: care-plan follow-through and coordination time" },
+  { name: "Hospitals & hospital at home", href: "/solutions/hospitals", title: "Help minimize avoidable readmissions.", text: "Support patients’ recovery at home after discharge, with insight into how they’re doing between visits.", measure: "Evaluate: readmissions, cost of care, and patient connection" },
+  { name: "Independent & assisted living", href: "/solutions/senior-living", title: "Help residents stay independent and connected.", text: "Support everyday routines and connection, with consistent care across your communities, without scaling routine workload at the same rate.", measure: "Evaluate: resident independence, engagement, and staff time" },
+  { name: "Homecare", href: "/solutions/homecare", title: "Make every visit more informed.", text: "See how clients are doing between home visits, so coordinators can focus follow-up and make every care hour count.", measure: "Evaluate: care-plan follow-through and coordination time" },
 ]
 const partners = [
   ["tcd-logo.png", "Trinity College Dublin"],
