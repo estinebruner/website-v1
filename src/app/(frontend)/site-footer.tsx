@@ -26,14 +26,14 @@ export default function SiteFooter() {
         <div className="footer-links">
           <strong>Explore</strong>
           <Link href="/chatbot-demo">How It Works</Link>
-          <Link href="/partners">Our Partners</Link>
           <Link href="/case-studies">Case Studies</Link>
-          <Link href="/team">About Us</Link>
           <Link href="/press">In the News</Link>
-          <Link href="/contact">Contact us</Link>
         </div>
         <div className="footer-links">
-          <strong>Support</strong>
+          <strong>Company</strong>
+          <Link href="/team">About Us</Link>
+          <Link href="/partners">Our Partners</Link>
+          <Link href="/contact">Contact us</Link>
           <a href="mailto:info@amethystcare.ie">Customer support</a>
         </div>
       </div>
