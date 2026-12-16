@@ -92,14 +92,14 @@ Open `https://your-domain/admin`. **Whoever opens it first creates the first adm
 
 ### Bring over the existing press coverage
 
-The current press items are stored in Figma's database. While the Figma-hosted site is still online, run:
+The 31 press items from the Figma site are saved in `scripts/press-export.json` (exported 16 December 2026). Import them once:
 
 ```bash
 cd /opt/amethyst-care
-sudo -u amethyst bash -c 'set -a; source .env; set +a; pnpm payload run scripts/import-press.ts https://OLD-FIGMA-SITE-ADDRESS/api/press-coverage'
+sudo -u amethyst bash -c 'set -a; source .env; set +a; pnpm payload run scripts/import-press.ts ./scripts/press-export.json'
 ```
 
-This imports published items, skips anything already there, and is safe to run twice. They appear on `/press` within 10 minutes.
+The import skips anything already there, so it's safe to run twice. Items appear on `/press` within 10 minutes.
 
 ### Nightly backups
 

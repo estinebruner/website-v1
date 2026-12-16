@@ -1,7 +1,10 @@
 /**
  * One-time import of press coverage into this site's database.
  *
- * Source can be either:
+ * The 31 items from the old Figma site are saved in scripts/press-export.json:
+ *       pnpm payload run scripts/import-press.ts ./scripts/press-export.json
+ *
+ * Source can also be either:
  *   - the old site's public API, e.g.
  *       pnpm payload run scripts/import-press.ts https://OLD-SITE/api/press-coverage
  *   - or a JSON file saved from that address:

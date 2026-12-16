@@ -1,14 +1,19 @@
 import { revalidatePath, revalidateTag } from "next/cache"
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "payload"
 
-function invalidatePress(logger: { warn: (message: string) => void }) {
+let warnedOutsideNext = false
+
+function invalidatePress(logger: { info: (message: string) => void }) {
   try {
     revalidateTag("press-coverage", { expire: 0 })
     revalidatePath("/press")
-  } catch (error) {
-    // CLI imports run outside Next's request/cache context. Do not misreport a
-    // successful document import as failed; make the delivery limitation visible.
-    logger.warn(`Press cache invalidation could not run in this context. Republish the site after CLI imports. ${error instanceof Error ? error.message : ""}`)
+  } catch {
+    // Command-line imports run outside the website, so they can't refresh the page
+    // directly. The Press page picks up changes on its own within 10 minutes.
+    if (!warnedOutsideNext) {
+      warnedOutsideNext = true
+      logger.info("Saved. The Press page will show this change within 10 minutes.")
+    }
   }
 }
 
