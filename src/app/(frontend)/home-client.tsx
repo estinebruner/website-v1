@@ -22,10 +22,10 @@ const partners = [
   ["relate-care-logo.png", "RelateCare"],
 ]
 const views = [
-  { name: "Network overview", file: "analytics-overview.png", description: "Bring engagement and device activity into one operational view across your care network." },
-  { name: "Engagement", file: "engagement-comparison.png", description: "Compare completed and missed interactions to inform where your team follows up." },
-  { name: "Schedules", file: "schedule-insights.png", description: "Review schedule activity and routine follow-through alongside your care workflows." },
-  { name: "Patient trends", file: "resident-trends.png", description: "Explore engagement patterns to support consistent delivery across communities." },
+  { name: "Overview", file: "dashboard.png", description: "See patients, devices, and active schedules at a glance, with daily device use across your organization." },
+  { name: "Engagement", file: "analytics-dashboard.png", description: "Compare completed and missed reminders and check-ins each day to see where your team should follow up." },
+  { name: "Schedules", file: "schedule-management.png", description: "Set up medication reminders and check-in questions for each patient, including when they repeat and how long to snooze." },
+  { name: "Conversations", file: "engagement-explorer.png", description: "Review conversations with the Companion and answers to check-in questions, with access based on each team member’s role." },
 ]
 const action = "inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#373a94] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
 const kicker = "text-xs font-bold uppercase tracking-[0.16em] text-[#4447b2]"
@@ -40,7 +40,7 @@ function ProductImage({ src, alt, className = "", priority = false }: { src: str
       {alt}
     </div>
   )
-  return <Image src={src} alt={alt} width={1280} height={900} priority={priority} className={className} onError={() => setFailed(true)} />
+  return <Image src={src} alt={alt} width={1280} height={800} priority={priority} className={className} onError={() => setFailed(true)} />
 }
 
 function HeroAnimation() {
@@ -217,7 +217,7 @@ export default function HomePage() {
               </div>
               <div id="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${view}`} className="overflow-hidden rounded-lg bg-white text-slate-800 shadow-2xl">
                 <div className="border-b border-slate-200 bg-slate-100 px-5 py-3 text-xs font-semibold text-slate-600">AMETHYST CARE / {views[view].name}</div>
-                <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} in the Amethyst Care platform`} className="aspect-video w-full object-cover object-top" />
+                <ProductImage src={`/amethyst-assets/portal/${views[view].file}`} alt={`${views[view].name} screen in the Amethyst Care portal`} className="aspect-[16/10] w-full object-cover object-top" />
                 <p className="border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-600">{views[view].description}</p>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-slate-300">Platform screens shown for illustration. Portal insights support professional judgment and do not diagnose any condition. The portal is not an emergency monitoring service, and outcomes are not guaranteed.</p>

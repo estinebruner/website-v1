@@ -109,10 +109,10 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-indigo-50 p-4 shadow-[0_24px_60px_-36px_rgba(49,46,110,.5)]">
               <Image
-                src="/amethyst-assets/portal/engagement-comparison.png"
-                alt="Example of the Amethyst Care portal showing completed and missed interactions"
+                src="/amethyst-assets/portal/analytics-dashboard.png"
+                alt="Example of the Amethyst Care portal comparing completed and missed reminders and check-ins by day"
                 width={1280}
-                height={720}
+                height={800}
                 sizes="(max-width: 1024px) calc(100vw - 40px), 560px"
                 className="h-auto w-full rounded-md"
               />
