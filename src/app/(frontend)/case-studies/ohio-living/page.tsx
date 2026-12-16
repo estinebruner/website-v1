@@ -18,10 +18,6 @@ const reportedOutcomes = [
     value: "67%",
     label: "self-reported that the Companion was easy to use",
   },
-  {
-    value: "22%",
-    label: "self-reported increased social engagement",
-  },
 ]
 
 const studyDetails = [
@@ -183,7 +179,7 @@ export default function OhioLivingCaseStudyPage() {
               </div>
             </div>
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-3">
               {reportedOutcomes.map((outcome) => (
                 <article className="min-h-56 bg-[#2d2f60] p-7 lg:p-8" key={outcome.label}>
                   <strong className="font-['Libre_Franklin'] text-5xl font-medium text-[#bfc1ff]">
@@ -204,9 +200,9 @@ export default function OhioLivingCaseStudyPage() {
                 </p>
               </article>
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
-                <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Loneliness</span>
+                <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Social engagement and loneliness</span>
                 <p className="mt-5 text-lg leading-8 text-indigo-100">
-                  <strong className="text-white">11% of participants self-reported feeling less lonely.</strong> Most
+                  <strong className="text-white">22% of participants self-reported increased social engagement, and 11% self-reported feeling less lonely.</strong> Most
                   participants did not consider themselves lonely before the pilot,
                   while residents who spent more time alone described greater benefit.
                 </p>

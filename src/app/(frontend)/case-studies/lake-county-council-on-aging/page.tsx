@@ -100,7 +100,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               <div className="space-y-5 text-base leading-8 text-slate-600 lg:text-lg">
                 <p>
                   The Lake County Council on Aging supports older adults through
-                  home care, case management, Meals on Wheels, social work, and
+                  home care, case management, social work, and
                   other community services. The pilot focused on people living
                   at home who can experience gaps in day-to-day conversation
                   and routine support.
