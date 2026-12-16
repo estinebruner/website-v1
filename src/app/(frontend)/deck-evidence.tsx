@@ -123,12 +123,11 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
         <div className={`mt-8 grid gap-5 ${testimonials.length > 1 ? "lg:grid-cols-2" : ""}`}>
           {testimonials.map(testimonial => (
             <figure key={testimonial.person} className="min-w-0 rounded-xl border border-indigo-200 bg-white p-7 lg:p-9">
-              <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Customer perspective · excerpt</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Customer perspective</p>
               <blockquote className="mt-5 text-xl font-medium leading-relaxed text-indigo-950">“{testimonial.text}”</blockquote>
               <figcaption className="mt-7 border-t border-indigo-100 pt-5">
                 <p className="text-base font-semibold">{testimonial.person}</p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">{testimonial.role}</p>
-                {setting === "hospitals" && <p className="mt-3 text-sm leading-relaxed text-slate-600">Feedback from a senior-living care setting; not a hospital outcome.</p>}
               </figcaption>
             </figure>
           ))}

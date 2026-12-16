@@ -32,7 +32,7 @@ export const audiences = {
   hospitals: {
     evidenceSetting: "hospitals",
     eyebrow: "For hospitals & health systems",
-    title: "Support recovery at home, fewer avoidable readmissions.",
+    title: "Support recovery at home and help minimize avoidable readmissions.",
     people: "patients",
     portal:
       "After discharge, the care portal shows your team how each patient is keeping up with their recovery routine at home, so you can focus follow-up on the patients who may need it most.",
@@ -57,7 +57,7 @@ export const audiences = {
       { title: "A complete investment picture", description: "Compare potential benefits with subscription, implementation, integration, and ongoing staff costs. Separate cash savings from additional capacity and patient-experience improvements." },
     ],
     reimbursement:
-      "There may be a reimbursement pathway through eligible care-management or remote-care services. The right approach depends on the service delivered, payer, geography, and documentation—not the device alone. We can discuss potential fit with your reimbursement team without assuming coverage or payment.",
+      "There may be a reimbursement pathway through eligible care-management or remote-care services. The right approach depends on the service delivered, payer, geography, and documentation—not the device alone. We can discuss potential fit with your reimbursement team.",
     workflow: [
       { number: "01", title: "Agree the patient group and goals", description: "Choose a hospital service or discharge program, record starting measures, and agree what improvement would justify investment." },
       { number: "02", title: "Support the transition home", description: "Introduce the Amethyst Care Companion before discharge, align reminders with care instructions, and agree who reviews engagement and follows up." },
