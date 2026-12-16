@@ -11,17 +11,22 @@ Type=simple
 User=amethyst
 Group=amethyst
 WorkingDirectory=/opt/amethyst-care
+# Defaults, overridden by .env
+Environment=PORT=3000 HOST=127.0.0.1
 EnvironmentFile=/opt/amethyst-care/.env
-ExecStart=/usr/bin/env pnpm start
+# Run Next.js with Node directly. pnpm (via Corepack) keeps its files in the home folder,
+# which ProtectHome below hides from the service.
+ExecStart=/usr/bin/node /opt/amethyst-care/node_modules/next/dist/bin/next start --port ${PORT} --hostname ${HOST}
 Restart=always
 RestartSec=5
 
-# Hardening: the app can only write to its data folder and its own build cache.
+# Hardening: the app can only write to its data folder and its build folder
+# (Next.js saves rendered pages under .next/server while running).
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/lib/amethyst-care /opt/amethyst-care/.next/cache
+ReadWritePaths=/var/lib/amethyst-care /opt/amethyst-care/.next
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
