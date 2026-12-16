@@ -24,9 +24,9 @@ const partners = [
 ]
 const views = [
   { name: "Overview", screen: "dashboard" as const, description: "See patients, devices, and active schedules at a glance, with daily device use across your organization." },
-  { name: "Engagement", screen: "analytics-dashboard" as const, description: "Compare completed and missed reminders and check-ins each day to see where your team should follow up." },
+  { name: "Analytics", screen: "analytics-dashboard" as const, description: "Compare completed and missed reminders and check-ins each day to see where your team should follow up." },
   { name: "Schedules", screen: "schedule-management" as const, description: "Set up medication reminders and check-in questions for each patient, including when they repeat and how long to snooze." },
-  { name: "Conversations", screen: "engagement-explorer" as const, description: "Review conversations with the Companion and answers to check-in questions, with access based on each team member’s role." },
+  { name: "Engagement", screen: "engagement-explorer" as const, description: "Review conversations with the Companion and answers to check-in questions, with access based on each team member’s role." },
 ]
 const action = "inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#4c4fcb] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#373a94] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4"
 const kicker = "text-xs font-bold uppercase tracking-[0.16em] text-[#4447b2]"

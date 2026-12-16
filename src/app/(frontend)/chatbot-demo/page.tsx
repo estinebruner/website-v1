@@ -4,7 +4,6 @@ import PortalImage from "../portal-image"
 import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
-import CompanionDemo from "./companion-demo"
 
 export const metadata: Metadata = {
   title: "How it works | Amethyst Care",
@@ -49,9 +48,9 @@ export default function HowItWorksPage() {
               care teams see patterns, understand changing needs, and make more
               informed decisions.
             </p>
-            <a href="#conversation-demo" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-indigo-700 px-6 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">
-              Try the conversation demo <span aria-hidden="true">↓</span>
-            </a>
+            <Link href={contactHref({ inquiry: "demo" })} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-indigo-700 px-6 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">
+              Arrange a live demonstration <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </section>
 
@@ -123,28 +122,6 @@ export default function HowItWorksPage() {
                 </p>
               </div>
             </article>
-          </div>
-        </section>
-
-        <section id="conversation-demo" aria-labelledby="demo-heading" className="scroll-mt-8 py-16 lg:py-24">
-          <div className={`${wrap} grid items-start gap-10 lg:grid-cols-2 lg:gap-20`}>
-            <div className="min-w-0 lg:pt-8">
-              <p className={kicker}>Conversation demo</p>
-              <h2 id="demo-heading" className={`${heading} mt-4`}>A conversation that feels natural.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                Try a few simple conversations, like asking about your plan for
-                the day, your medication, or sharing how you&apos;re feeling.
-              </p>
-              <p className="mt-5 text-base leading-relaxed text-slate-600">
-                The Companion is designed to support agreed routines and care
-                priorities. It does not make clinical decisions or provide
-                medical advice.
-              </p>
-              <Link href={contactHref({ inquiry: "demo" })} className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-800 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
-                Arrange a live demonstration <span aria-hidden="true" className="ml-3">→</span>
-              </Link>
-            </div>
-            <CompanionDemo />
           </div>
         </section>
 
