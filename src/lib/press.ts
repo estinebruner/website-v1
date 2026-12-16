@@ -19,5 +19,7 @@ export const getPressCoverage = unstable_cache(
   },
   // Reset the pre-import cache, including the running preview's in-memory copy.
   ["press-coverage-v6"],
-  { tags: ["press-coverage"] },
+  // Admin edits refresh the page immediately (see hooks/revalidatePress).
+  // The 10-minute refresh also picks up items added from the command line.
+  { tags: ["press-coverage"], revalidate: 600 },
 )

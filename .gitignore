@@ -5,6 +5,7 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
 next-env.d.ts
 *.tsbuildinfo
 *-debug.log*
@@ -24,3 +25,6 @@ logs/
 
 # Temporary tool output
 .tmp/
+
+# Local database and uploads (on the server these live outside the app folder)
+/data/

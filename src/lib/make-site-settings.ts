@@ -1,4 +1,4 @@
-import rawSiteSettings from "../../.figma/make/site.json"
+import rawSiteSettings from "../config/site-settings.json"
 
 export type MakeSiteSettings = {
   title?: string

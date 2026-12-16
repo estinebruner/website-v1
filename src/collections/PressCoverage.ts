@@ -1,5 +1,16 @@
 import type { CollectionConfig } from "payload"
+import type { CollectionBeforeChangeHook } from "payload"
 import { revalidatePressChange, revalidatePressDelete } from "../hooks/revalidatePress"
+import { isFullAdmin } from "./Admins"
+
+// The press bot (used by future automation) can only ever submit drafts.
+// A full admin reviews each one and publishes it from /admin.
+const pressBotDraftsOnly: CollectionBeforeChangeHook = ({ data, req }) => {
+  if ((req.user as { role?: string } | null)?.role === "press-bot") {
+    return { ...data, _status: "draft", featured: false }
+  }
+  return data
+}
 
 function validateLink(value: unknown, { siblingData }: { siblingData?: Record<string, unknown> }) {
   if (!value) return true
@@ -28,12 +39,14 @@ export const PressCoverage: CollectionConfig = {
   },
   access: {
     read: ({ req }) => req.user ? true : { _status: { equals: "published" } },
+    // Full admins and the press bot can add items; only full admins can edit, publish, or delete.
     create: ({ req }) => req.user?.collection === "admins",
-    update: ({ req }) => req.user?.collection === "admins",
-    delete: ({ req }) => req.user?.collection === "admins",
+    update: isFullAdmin,
+    delete: isFullAdmin,
   },
   versions: { drafts: true },
   hooks: {
+    beforeChange: [pressBotDraftsOnly],
     afterChange: [revalidatePressChange],
     afterDelete: [revalidatePressDelete],
   },
@@ -46,7 +59,7 @@ export const PressCoverage: CollectionConfig = {
       { label: "LinkedIn highlight", value: "linkedin" },
     ] },
     { name: "source", type: "text", required: true, admin: { description: "Publication, channel, podcast, or LinkedIn account name." } },
-    { name: "link", type: "text", required: true, validate: validateLink, admin: { description: "Paste the original HTTPS article, video, episode, or LinkedIn post URL. No embed code is needed." } },
+    { name: "link", type: "text", required: true, unique: true, index: true, validate: validateLink, admin: { description: "Paste the original HTTPS article, video, episode, or LinkedIn post URL. No embed code is needed." } },
     { name: "summary", type: "textarea", maxLength: 500 },
     { name: "publicationDate", type: "date", admin: { description: "Original publication date, if known. Leave blank rather than guessing." } },
     { name: "featured", type: "checkbox", defaultValue: false, admin: { description: "The newest featured article becomes the lead story." } },

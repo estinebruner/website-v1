@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description: "Explore Amethyst Care in the news, watch interviews, listen to podcasts, and follow our latest LinkedIn highlights.",
 }
 
+// Rebuild this page at most every 10 minutes; admin edits refresh it immediately.
+export const revalidate = 600
+
 export default async function PressPage() {
   const entries = await getPressCoverage()
   return (
