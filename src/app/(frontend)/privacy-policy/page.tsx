@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import document from "../legal-content/privacy-policy"
 import LegalPage from "../legal-page"
 
 export const metadata: Metadata = {
@@ -6,10 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function PrivacyPolicyPage() {
-  return (
-    <LegalPage
-      title="Privacy Policy"
-      description="Information about how Amethyst Care handles personal data and privacy."
-    />
-  )
+  return <LegalPage document={document} />
 }
