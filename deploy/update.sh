@@ -15,5 +15,8 @@ sudo -u amethyst bash -euo pipefail -c "
   pnpm build   # also applies any new database migrations
 "
 
+# Install the service file from the repo, in case it changed.
+install -m 644 "$APP/deploy/amethyst-care.service" /etc/systemd/system/amethyst-care.service
+systemctl daemon-reload
 systemctl restart amethyst-care
 echo "Deployed $(sudo -u amethyst git -C $APP rev-parse --short HEAD)."

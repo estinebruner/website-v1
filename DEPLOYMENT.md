@@ -118,13 +118,12 @@ Fill in at least:
 ```bash
 cd /opt/amethyst-care
 sudo -u amethyst bash -c 'set -a; source .env; set +a; pnpm install --frozen-lockfile && pnpm build'
-sudo -u amethyst mkdir -p .next/cache
 sudo cp deploy/amethyst-care.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now amethyst-care
-curl -I http://127.0.0.1:3000    # should print HTTP/1.1 200 OK
+sleep 10 && curl -I http://127.0.0.1:3000    # should print HTTP/1.1 200 OK
 ```
 
-The build takes a few minutes and creates the database tables the first time.
+The build takes a few minutes and creates the database tables the first time. The site needs a few seconds to start, hence the `sleep 10`. If `curl` can't connect, `sudo journalctl -u amethyst-care -n 30 --no-pager` shows why.
 
 ### nginx
 
