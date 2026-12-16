@@ -14,28 +14,28 @@ const perspectives = {
     title: "Early evidence. A practical case for better support.",
     intro: "Feedback from Ohio care organizations points to the value of daily reminders, connection, and more informed follow-up with the Amethyst Care Companion.",
     application: "Explore the opportunity in your setting",
-    context: "Potential value includes time released from routine reminders, stronger care-plan follow-through, and better visibility between contacts. Validate the financial effect in your own workflow before scaling.",
+    context: "Tell us about your organization and our team will help you assess the potential value in your own setting.",
   },
   hospitals: {
     person: "patient",
     title: "A starting point for the transition-home business case.",
     intro: "Early experience in Ohio care settings offers a starting point for evaluating support after discharge, including medication routines, patient connection, and more informed follow-up.",
     application: "Translate the evidence into hospital measures",
-    context: "Assess medication follow-through, coordination time, and unplanned care during the 30 days after discharge. Potential medication-reminder savings of up to $7.50 per hour and up to $30 per patient per day are not a hospital cost-saving estimate. Use your own outcomes, costs, and payment model.",
+    context: "Talk to our team about assessing the potential value for your hospital, using your own outcomes, costs, and payment model.",
   },
   "senior-living": {
     person: "resident",
     title: "Less routine coordination. More room for personal care.",
     intro: "Ohio Living’s feedback highlights a potential medication-reminder saving and the value of prioritizing patient care. Treat it as a starting point for your community’s operating model.",
     application: "Build the community-level business case",
-    context: "Potential medication-reminder savings are up to $7.50 per hour and up to $30 per resident per day. That is up to $900 over 30 days before service and implementation costs. Compare this with your existing service and essential in-person care; time released is not automatically a cash saving.",
+    context: "Talk to our team about assessing the potential value across your communities, using your own staffing and service costs.",
   },
   homecare: {
     person: "client",
     title: "Explore the value of support between home visits.",
     intro: "Care-provider feedback highlights medication reminders and support during isolated hours. Apply that learning to coordination and follow-through without replacing essential homecare.",
     application: "Value the time your team can actually use",
-    context: "Potential medication-reminder savings are up to $7.50 per hour and up to $30 per client per day. This comparison applies only to reminder support, not visits that also provide personal or clinical care. Include review, follow-up, training, and service costs.",
+    context: "Talk to our team about assessing the potential value for your homecare service, using your own coordination and service costs.",
   },
 }
 
