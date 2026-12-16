@@ -14,17 +14,63 @@ Internet ──HTTPS──▶ nginx (ports 80/443) ──▶ Node.js on 127.0.0.
 | `/var/lib/amethyst-care/media` | Images uploaded through `/admin` |
 | `/var/backups/amethyst-care` | Nightly backups |
 
+The site moves to a **new server** rather than the existing one. The old server runs Ubuntu 20.04, which no longer gets free security updates, has 1 GB of memory, and serves the current site with Apache. Building alongside it keeps the current site up until the switch, and the old server stays as a fallback.
+
 ---
 
-## 1. One-time server setup
+## 1. Choose the server (optimized for cost)
 
-These commands are for Ubuntu. On Amazon Linux, use `dnf` instead of `apt`.
+| | Monthly cost (US East, on-demand) |
+|---|---|
+| Old server (t2.micro, 1 GB) | ~$13: server $8.35, public IP $3.65, disk ~$1 |
+| **t4g.small** (Arm, 2 GB) | **Server free through Dec 31, 2026** under the AWS t4g free trial (750 hours/month). IP + 12 GB disk ~$4.60 |
+| t4g.micro (Arm, 1 GB) | ~$10.75: server ~$6.10, IP $3.65, disk ~$1 |
+
+**Plan:** launch a **t4g.small**. AWS has extended the t4g free trial every year so far, but that isn't guaranteed. In early January, check the EC2 T4g page:
+- **Trial extended:** keep the t4g.small.
+- **Trial ended:** shrink to a **t4g.micro**. Stop the instance, choose **Actions → Instance settings → Change instance type**, pick `t4g.micro`, then start it. The disk, settings and Elastic IP stay the same. The 2 GB swap file set up below gives it enough memory to build the site; builds just take longer.
+
+Once the site has been stable for a few months, a 1-year no-upfront savings plan lowers the server cost further.
+
+**Tag everything** belonging to the website with `Project` = `website` (instance, volume, Elastic IP). Then activate the tag in **Billing and Cost Management → Cost allocation tags**. The tag can take up to 24 hours to appear there, and only the management account can activate it. Cost Explorer can then show website-only costs.
+
+---
+
+## 2. Launch the server
+
+Use the **same region** as the old server.
+
+1. **EC2 → Launch instance**
+   - **Name:** `amethyst-care-web`
+   - **Tags:** **Add additional tags** → `Project` = `website`, applied to **Instances** and **Volumes**
+   - **Image:** Ubuntu Server **24.04 LTS**, architecture **64-bit (Arm)**
+   - **Instance type:** **t4g.small**
+   - **Key pair:** create your own (**ED25519**, **.pem**). Keep the file safe and never share it. Each person who needs access should add their own key rather than copying someone else's.
+   - **Network settings:** allow **SSH from My IP**, **HTTP** and **HTTPS** from the internet. Port 3000 must stay closed.
+   - **Storage:** **12 GB gp3**
+2. **EC2 → Elastic IPs → Allocate**, tag it `Project` = `website`, then **Associate** it with `amethyst-care-web`. Without a fixed address, the IP changes when the server restarts.
+3. Connect from your computer (on Windows, use PowerShell and skip `chmod`):
+   ```bash
+   chmod 400 ~/Downloads/your-key.pem
+   ssh -i ~/Downloads/your-key.pem ubuntu@YOUR-ELASTIC-IP
+   ```
+   If SSH from your computer isn't possible, **EC2 → Instances → Connect → EC2 Instance Connect** opens a terminal in the browser, as long as the security group allows it.
+
+---
+
+## 3. Set up the server
+
+### Install the tools and add swap
 
 ```bash
 # Node.js 24, pnpm, git with large-file support, nginx, certbot and sqlite3
 curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt-get install -y nodejs git git-lfs nginx certbot python3-certbot-nginx sqlite3
 sudo corepack enable && sudo corepack prepare pnpm@10 --activate
+
+# 2 GB of swap, so builds still work if the server is shrunk to 1 GB of memory
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 
 # A dedicated user with no login shell, plus the app and data folders
 sudo useradd --system --create-home --shell /usr/sbin/nologin amethyst
@@ -33,33 +79,39 @@ sudo chown -R amethyst:amethyst /opt/amethyst-care /var/lib/amethyst-care
 sudo chmod 750 /var/lib/amethyst-care
 ```
 
-In the EC2 security group, allow inbound **80** and **443** from anywhere and **22** only from your IP. Port 3000 must stay closed.
-
 ### Get the code
 
-If the GitHub repository is private, add a read-only **deploy key**. In GitHub, go to the repo's **Settings → Deploy keys**, then:
+While the GitHub repository is public:
+
+```bash
+sudo -u amethyst git clone https://github.com/estinebruner/website-v1.git /opt/amethyst-care
+cd /opt/amethyst-care && sudo -u amethyst git lfs install --local && sudo -u amethyst git lfs pull
+```
+
+`git lfs pull` downloads the real images. Without it, photos and logos will be blank.
+
+If the repository is made private, add a read-only **deploy key** instead. In GitHub, go to the repo's **Settings → Deploy keys**, then:
 
 ```bash
 sudo -u amethyst ssh-keygen -t ed25519 -f /home/amethyst/.ssh/id_ed25519 -N ""
 sudo cat /home/amethyst/.ssh/id_ed25519.pub     # paste into GitHub as a deploy key (read-only)
-sudo -u amethyst git clone git@github.com:estinebruner/website-v1.git /opt/amethyst-care
-cd /opt/amethyst-care && sudo -u amethyst git lfs install --local && sudo -u amethyst git lfs pull
+sudo -u amethyst git -C /opt/amethyst-care remote set-url origin git@github.com:estinebruner/website-v1.git
 ```
-
-`git lfs pull` downloads the real images. Without it, every photo and logo will be blank.
 
 ### Settings
 
 ```bash
-sudo -u amethyst cp /opt/amethyst-care/.env.example /opt/amethyst-care/.env
-sudo chmod 600 /opt/amethyst-care/.env
-sudo -u amethyst nano /opt/amethyst-care/.env
+cd /opt/amethyst-care
+sudo -u amethyst cp .env.example .env
+sudo chmod 600 .env
+openssl rand -hex 32            # copy the long string this prints
+sudo -u amethyst nano .env      # save with Ctrl+O, Enter; exit with Ctrl+X
 ```
 
 Fill in at least:
-- `NEXT_PUBLIC_SITE_URL`, your real address
-- `PAYLOAD_SECRET`, generated with `openssl rand -hex 32`
-- `RESEND_API_KEY` and `RESEND_FROM_EMAIL`, if contact form emails should keep arriving at info@amethystcare.ie
+- `PAYLOAD_SECRET`: the string from `openssl rand -hex 32`
+- `NEXT_PUBLIC_SITE_URL`: your real address (already set to `https://www.amethystcare.ie`)
+- `RESEND_API_KEY` and `RESEND_FROM_EMAIL`, only if contact form messages should also be emailed to info@amethystcare.ie. Otherwise they go to HubSpot only.
 
 ### Build and start
 
@@ -69,26 +121,58 @@ sudo -u amethyst bash -c 'set -a; source .env; set +a; pnpm install --frozen-loc
 sudo -u amethyst mkdir -p .next/cache
 sudo cp deploy/amethyst-care.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now amethyst-care
-curl -I http://127.0.0.1:3000    # should print HTTP/1.1 200
+curl -I http://127.0.0.1:3000    # should print HTTP/1.1 200 OK
 ```
 
-The build creates the database tables automatically the first time.
+The build takes a few minutes and creates the database tables the first time.
 
-### nginx and HTTPS
+### nginx
 
 ```bash
 sudo cp deploy/nginx-amethyst-care.conf /etc/nginx/sites-available/amethyst-care
-sudo ln -s /etc/nginx/sites-available/amethyst-care /etc/nginx/sites-enabled/
-# Create /etc/nginx/snippets/amethyst-proxy.conf from the lines at the bottom of that file
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d amethystcare.ie -d www.amethystcare.ie
+sudo nano /etc/nginx/sites-available/amethyst-care
 ```
 
-Change the domain names in the config first if they're different.
+In the editor, find the commented-out `location /admin` block. Remove the `#` from its six lines and replace `203.0.113.10` with your own IP address (from https://whatismyip.com). Until you remove it, only that address can open `/admin`. Then:
+
+```bash
+sudo tee /etc/nginx/snippets/amethyst-proxy.conf > /dev/null <<'EOF'
+proxy_http_version 1.1;
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header Connection "";
+proxy_read_timeout 60s;
+EOF
+sudo ln -s /etc/nginx/sites-available/amethyst-care /etc/nginx/sites-enabled/
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+### Test before switching the domain
+
+Open `http://YOUR-ELASTIC-IP` in a browser. Click through the home page, the audience pages, How It Works, Press, Contact and the legal pages.
+
+Don't sign in to `/admin` yet. Admin sign-in only works over HTTPS on the real domain.
+
+---
+
+## 4. Switch the domain to the new server
+
+1. **Find where DNS is managed.** From any terminal, run `host -t ns amethystcare.ie`. If the result contains `awsdns`, it's Route 53 in AWS. Otherwise it names the DNS provider.
+2. **A day ahead,** lower the TTL on the `amethystcare.ie` and `www.amethystcare.ie` records to **300** seconds, so the switch takes minutes instead of hours.
+3. **Switch:** point the `A` records for `amethystcare.ie` and `www.amethystcare.ie` at the new Elastic IP. Leave `insights.amethystcare.ie` alone. On the old server it's only an alias of the main site, so it can be redirected or removed later.
+4. **Wait until both names point at the new IP.** Check with `host amethystcare.ie` and `host www.amethystcare.ie`. Then get the HTTPS certificate straight away:
+   ```bash
+   sudo certbot --nginx -d amethystcare.ie -d www.amethystcare.ie
+   ```
+   Choose the option to redirect HTTP to HTTPS. Certificates renew automatically.
+5. Check `https://www.amethystcare.ie`. If anything is wrong, point the DNS records back at the old server's IP. It's still running unchanged.
 
 ### Create the first admin straight away
 
-Open `https://your-domain/admin`. **Whoever opens it first creates the first admin account**, so do this immediately after the site goes live. Better still, uncomment the `location /admin` IP allow-list in the nginx config until you've done it. After that, admins can add other admins from `/admin`.
+Open `https://www.amethystcare.ie/admin`. **Whoever opens it first creates the first admin account.** The IP allow-list above keeps others out. Once your account exists, you can leave the allow-list on for extra safety, or put the `#` back and reload nginx so admins can sign in from anywhere. After that, admins can add other admins from `/admin`.
 
 ### Bring over the existing press coverage
 
@@ -108,11 +192,23 @@ sudo cp deploy/backup.sh /usr/local/bin/amethyst-backup && sudo chmod 750 /usr/l
 echo "15 3 * * * root /usr/local/bin/amethyst-backup" | sudo tee /etc/cron.d/amethyst-backup
 ```
 
-To also copy backups off the server, set `BACKUP_S3_BUCKET` in that cron line. Then give the instance's IAM role `s3:PutObject` on that bucket.
+Backups stay on the server, which costs nothing extra. To also copy them off the server for a few cents a month, set `BACKUP_S3_BUCKET` in that cron line and give the instance's IAM role `s3:PutObject` on that bucket.
 
 ---
 
-## 2. Updating the site
+## 5. Retire the old server
+
+Keep the old server running for **about two weeks** after the switch, in case you need to switch back. Then:
+
+1. **Optional:** take a final snapshot of its volume (**EC2 → Volumes → Actions → Create snapshot**). This costs a few cents a month and can be deleted later.
+2. **Terminate** the old instance (**EC2 → Instances → Instance state → Terminate**).
+3. In **EC2 → Volumes**, delete any volume left with the state **available**. A volume that isn't attached to anything is still billed.
+4. In **EC2 → Elastic IPs**, release any address that isn't associated with a running instance. Unused addresses are still billed.
+5. Look for other leftovers. Cost Explorer shows a second t2.micro ran in September and October 2026. Check **EC2 → Instances** (filter: all states) and **Volumes** for anything left from it.
+
+---
+
+## 6. Updating the site
 
 After changes are merged into `main` on GitHub:
 
@@ -126,7 +222,7 @@ This pulls the code and images, installs, builds (applying any database changes)
 
 ---
 
-## 3. Site settings
+## 7. Site settings
 
 Google Analytics, custom scripts (for example, the HubSpot tracking code), the favicon and search-engine settings are in `src/config/site-settings.json`. For example:
 
@@ -141,7 +237,7 @@ Commit the change, then run the update script.
 
 ---
 
-## 4. Automatic press updates from Google Alerts
+## 8. Automatic press updates from Google Alerts
 
 The site is set up so an automated job can add press items safely. It's not built yet.
 
