@@ -1,0 +1,32 @@
+# systemd service for the Amethyst Care website.
+# Install: sudo cp deploy/amethyst-care.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now amethyst-care
+[Unit]
+Description=Amethyst Care website (Next.js + Payload)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=amethyst
+Group=amethyst
+WorkingDirectory=/opt/amethyst-care
+EnvironmentFile=/opt/amethyst-care/.env
+ExecStart=/usr/bin/env pnpm start
+Restart=always
+RestartSec=5
+
+# Hardening: the app can only write to its data folder and its own build cache.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/amethyst-care /opt/amethyst-care/.next/cache
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
