@@ -65,9 +65,9 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot with the Lake County Council on Aging
-                  explored whether an AI voice companion could be easy to use
-                  while supporting conversation, reminders, and emotional
-                  wellbeing for older adults living independently.
+                  explored the usability of the Amethyst Care Companion while it
+                  supported conversation, reminders, and emotional
+                  well-being for older adults living independently.
                 </p>
               </div>
 
@@ -100,7 +100,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               <div className="space-y-5 text-base leading-8 text-slate-600 lg:text-lg">
                 <p>
                   The Lake County Council on Aging supports older adults through
-                  home care, case management, Meals on Wheels, social work, and
+                  home care, case management, social work, and
                   other community services. The pilot focused on people living
                   at home who can experience gaps in day-to-day conversation
                   and routine support.
@@ -133,9 +133,9 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
                 An AI voice companion shaped around life at home.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion provided conversational engagement,
-                personalised reminders, everyday information, emotional
-                wellbeing check-ins, and a way for care teams to understand
+                The Amethyst Care Companion provided conversational engagement,
+                personalized reminders, everyday information, emotional
+                well-being check-ins, and a way for care teams to understand
                 engagement patterns over time.
               </p>
               <p className="mt-8 border-l-2 border-indigo-300 pl-5 text-sm leading-6 text-slate-500">
@@ -148,7 +148,7 @@ export default function LakeCountyCouncilOnAgingCaseStudyPage() {
               {[
                 "Daily conversation around personal interests",
                 "Medication and routine reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>

@@ -18,10 +18,6 @@ const reportedOutcomes = [
     value: "67%",
     label: "self-reported that the Companion was easy to use",
   },
-  {
-    value: "22%",
-    label: "self-reported increased social engagement",
-  },
 ]
 
 const studyDetails = [
@@ -66,8 +62,8 @@ export default function OhioLivingCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot at Ohio Living Breckenridge Village
-                  explored whether an AI voice companion could be easy to use
-                  while supporting medication reminders, daily tasks, and
+                  explored the usability of the Amethyst Care Companion while it
+                  supported medication reminders, daily tasks, and
                   connection for residents living independently.
                 </p>
               </div>
@@ -133,8 +129,8 @@ export default function OhioLivingCaseStudyPage() {
                 A voice-first companion shaped around everyday routines.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion provided conversational engagement,
-                personalised medication and task reminders, emotional wellbeing
+                The Amethyst Care Companion provided conversational engagement,
+                personalized medication and task reminders, emotional well-being
                 check-ins, and engagement insights that could help care teams
                 understand patterns over time.
               </p>
@@ -148,7 +144,7 @@ export default function OhioLivingCaseStudyPage() {
               {[
                 "Conversation around personal interests",
                 "Medication and daily task reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Engagement insights for care teams",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
@@ -183,7 +179,7 @@ export default function OhioLivingCaseStudyPage() {
               </div>
             </div>
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-3">
               {reportedOutcomes.map((outcome) => (
                 <article className="min-h-56 bg-[#2d2f60] p-7 lg:p-8" key={outcome.label}>
                   <strong className="font-['Libre_Franklin'] text-5xl font-medium text-[#bfc1ff]">
@@ -204,9 +200,9 @@ export default function OhioLivingCaseStudyPage() {
                 </p>
               </article>
               <article className="rounded-3xl border border-white/15 bg-white/[0.06] p-8">
-                <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Loneliness</span>
+                <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#bfc1ff]">Social engagement and loneliness</span>
                 <p className="mt-5 text-lg leading-8 text-indigo-100">
-                  <strong className="text-white">11% of participants self-reported feeling less lonely.</strong> Most
+                  <strong className="text-white">22% of participants self-reported increased social engagement, and 11% self-reported feeling less lonely.</strong> Most
                   participants did not consider themselves lonely before the pilot,
                   while residents who spent more time alone described greater benefit.
                 </p>

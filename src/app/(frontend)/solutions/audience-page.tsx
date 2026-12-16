@@ -48,7 +48,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           <div className="container audience-challenge-grid">
             <div>
               <span className="section-kicker">The opportunity</span>
-              <h2>Better outcomes depend on what happens between contacts.</h2>
+              <h2>Better outcomes depend on what happens between visits.</h2>
             </div>
             <div className="min-w-0">
               <p className="text-lg leading-relaxed text-slate-600">{audience.challenge}</p>
@@ -75,6 +75,52 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
           </div>
         </section>
 
+        <section aria-labelledby="portal-heading" className="bg-white py-20 lg:py-28">
+          <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-800">Care portal</p>
+              <h2 id="portal-heading" className="mt-4 text-3xl font-medium leading-tight lg:text-5xl">
+                See how your {audience.people} are doing between visits.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-slate-600">{audience.portal}</p>
+              <ul className="mt-7 space-y-3 text-base text-slate-700">
+                {[
+                  "Completed and missed reminders",
+                  "Responses to well-being check-ins",
+                  "Changes in routine and engagement over time",
+                  `Which ${audience.people} may need a follow-up call`,
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="text-indigo-600">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-base leading-relaxed text-slate-700">
+                With better insight into the health of your {audience.people} between
+                visits, your team can make better-informed decisions, which could
+                support improved health outcomes.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                The portal supports your team&apos;s professional judgment and does not
+                diagnose any condition. It is not an emergency monitoring service,
+                and outcomes are not guaranteed.
+              </p>
+            </div>
+            <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 bg-indigo-50 p-4 shadow-[0_24px_60px_-36px_rgba(49,46,110,.5)]">
+              <Image
+                src="/amethyst-assets/portal/engagement-comparison.png"
+                alt="Example of the Amethyst Care portal showing completed and missed interactions"
+                width={1280}
+                height={720}
+                sizes="(max-width: 1024px) calc(100vw - 40px), 560px"
+                className="h-auto w-full rounded-md"
+              />
+              <p className="mt-3 px-1 text-xs text-slate-600">Portal screen shown for illustration.</p>
+            </div>
+          </div>
+        </section>
+
         <DeckEvidence setting={audience.evidenceSetting} />
 
         <section className="bg-white py-20 lg:py-28">
@@ -89,7 +135,7 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-slate-600">Agree the starting measures and review period before launch. Count each benefit once, distinguish potential savings from capacity released, and include all implementation and running costs. No fixed financial return is promised.</p>
+            <p className="mt-6 text-sm leading-relaxed text-slate-600">No fixed financial return is promised.</p>
           </div>
         </section>
 
@@ -101,25 +147,25 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
                 <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-5xl">Extend hospital care beyond the building.</h2>
                 <p className="mt-6 text-lg leading-relaxed text-slate-600">For hospitals delivering care at home, the Amethyst Care Companion can reinforce recovery routines and maintain connection between clinical contacts. It complements your clinical service; it does not replace monitoring, professional judgment, or emergency response.</p>
               </div>
-              <div className="rounded-xl border border-indigo-100 bg-white p-8">
-                <h3 className="text-2xl font-medium">The same buyer. A connected care model.</h3>
-                <p className="mt-5 text-base leading-relaxed text-slate-600">Introduce support before the patient leaves hospital, align prompts with the home-care plan, and define how your team reviews engagement. Evaluate safe completion of care at home, unplanned transfers, patient confidence, and staff time per episode.</p>
-                <p className="mt-5 text-base leading-relaxed text-slate-600">The ROI question is whether your hospital can support more care at home sustainably. Compare the full cost of delivery and clinical outcomes with the relevant alternative—not simply the cost of a bed day.</p>
+              <div className="self-center rounded-xl border border-indigo-100 bg-white p-8">
+                <h3 className="text-2xl font-medium">A connected care model.</h3>
+                <p className="mt-5 text-base leading-relaxed text-slate-600">Introduce support before the patient leaves the hospital, align prompts with the home-care plan, and define how your team reviews engagement. Evaluate safe completion of care at home, unplanned transfers, patient confidence, and staff time per episode.</p>
               </div>
             </div>
           </section>
         )}
 
         <section className="bg-[#24264f] py-20 text-white lg:py-24">
-          <div className="container grid gap-10 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">Privacy & system fit</p>
+          <div className="container grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="rounded-2xl border border-indigo-300/20 bg-white/5 p-8 lg:p-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">Privacy & compliance</p>
               <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-4xl">HIPAA and GDPR compliance belong in the deployment conversation.</h2>
               <p className="mt-6 text-base leading-relaxed text-slate-200">Work with our team to review applicable HIPAA and GDPR requirements, data handling, access responsibilities, and required agreements before deployment. Compliance depends on the complete service and its use; this page is not a certification or a substitute for your organization’s privacy review.</p>
             </div>
-            <div className="border-t border-indigo-300/30 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <h3 className="text-2xl font-medium">Connect with the systems you already use.</h3>
-              <p className="mt-5 text-base leading-relaxed text-slate-200">We can integrate with existing systems to support connected care and reduce disconnected workflows. We agree the scope, compatibility, data permissions, and implementation effort with your team—without assuming every connection is available out of the box.</p>
+            <div className="rounded-2xl border border-indigo-300/20 bg-white/5 p-8 lg:p-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">System integration</p>
+              <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-4xl">Connect with the systems you already use.</h2>
+              <p className="mt-6 text-base leading-relaxed text-slate-200">We can integrate with existing systems to support connected care and reduce disconnected workflows. We agree the scope, compatibility, data permissions, and implementation effort with your team—without assuming every connection is available out of the box.</p>
               <Link href={contactHref({ inquiry: "integration" })} className="mt-6 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-8 focus-visible:ring-2">Discuss integration and privacy requirements →</Link>
             </div>
           </div>

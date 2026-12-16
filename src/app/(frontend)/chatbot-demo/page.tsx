@@ -4,11 +4,12 @@ import Link from "next/link"
 import { contactHref } from "../contact/options"
 import SiteFooter from "../site-footer"
 import SiteHeader from "../site-header"
+import CompanionDemo from "./companion-demo"
 
 export const metadata: Metadata = {
   title: "How it works | Amethyst Care",
   description:
-    "See how the Amethyst Care AI Voice Companion supports patients and helps care teams turn everyday engagement into more informed decisions.",
+    "See how the Amethyst Care Companion supports patients and helps care teams turn everyday engagement into more informed decisions.",
 }
 
 const steps = [
@@ -18,20 +19,12 @@ const steps = [
   },
   {
     title: "Patients interact using only their voice.",
-    text: "The AI Voice Companion makes everyday support accessible without a screen. Patients can talk naturally, respond to prompts, and engage with reminders and check-ins by voice.",
+    text: "The Companion makes everyday support accessible without a screen. Patients can talk naturally, respond to prompts, and engage with reminders and check-ins by voice.",
   },
   {
     title: "Your team reviews insights.",
-    text: "Everyday engagement can reveal useful patterns over time. Care teams use these insights to better understand patient needs, make more informed decisions, and determine when personal follow-up may help.",
+    text: "Everyday engagement can reveal useful patterns over time. In the care portal, teams can see completed and missed reminders, responses to check-ins, and changes in routine, giving insight into patients’ health between visits.",
   },
-]
-
-const messages = [
-  { from: "companion", text: "Good morning, Margaret. How are you feeling today?" },
-  { from: "patient", text: "I'm doing well, thank you." },
-  { from: "companion", text: "I'm glad to hear that. Would you like some help with your morning routine?" },
-  { from: "patient", text: "Yes, please remind me what I have planned." },
-  { from: "companion", text: "Of course. Let's take it one step at a time." },
 ]
 
 const wrap = "mx-auto w-[calc(100%-40px)] max-w-[1200px]"
@@ -51,13 +44,13 @@ export default function HowItWorksPage() {
               <span className="text-indigo-700">A connected view for care teams.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600">
-              The Amethyst Care AI Voice Companion gives patients an accessible
+              The Amethyst Care Companion gives patients an accessible
               way to engage with everyday support. Their interactions can help
               care teams see patterns, understand changing needs, and make more
               informed decisions.
             </p>
             <a href="#conversation-demo" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-indigo-700 px-6 text-sm font-semibold text-white hover:bg-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-4">
-              See the conversation demo <span aria-hidden="true">↓</span>
+              Try the conversation demo <span aria-hidden="true">↓</span>
             </a>
           </div>
         </section>
@@ -99,13 +92,11 @@ export default function HowItWorksPage() {
                 <p className={kicker}>For patients</p>
                 <h2 className="mt-3 text-3xl font-medium">Simple, screen-free support.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Patients interact with the Companion using only their voice.
+                  Screens and small text rely on fine motor skills and eyesight
+                  that some older adults may not have. Instead, patients interact
+                  with the Companion using only their voice.
                   They can have a conversation, hear helpful prompts, and respond
                   to reminders and check-ins without navigating a screen.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  The experience is introduced around the patient&apos;s needs,
-                  preferences, and ability to use voice independently.
                 </p>
               </div>
             </article>
@@ -117,14 +108,18 @@ export default function HowItWorksPage() {
                 <p className={kicker}>For care organizations</p>
                 <h2 className="mt-3 text-3xl font-medium">Turn engagement into informed decisions.</h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Care teams can review engagement and emerging patterns over
-                  time, helping them build a more connected understanding of
-                  each patient&apos;s routines and changing support needs.
+                  The care portal shows how each patient is doing between
+                  visits: completed and missed reminders, responses to
+                  well-being check-ins, and changes in routine over time. This
+                  helps teams build a more connected understanding of each
+                  patient&apos;s changing support needs.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  These insights support professional judgment, helping teams
-                  make more informed decisions and focus personal follow-up
-                  where it may have the greatest value.
+                  This insight into each patient&apos;s health between visits
+                  could help teams make better-informed decisions, focus
+                  personal follow-up where it may have the greatest value, and
+                  support improved health outcomes. It supports professional
+                  judgment and does not diagnose any condition.
                 </p>
               </div>
             </article>
@@ -137,9 +132,8 @@ export default function HowItWorksPage() {
               <p className={kicker}>Conversation demo</p>
               <h2 id="demo-heading" className={`${heading} mt-4`}>A conversation that feels natural.</h2>
               <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                This example illustrates the warm, straightforward tone of an
-                everyday patient interaction. It is scripted and is not
-                connected to a real patient.
+                Try a few simple conversations, like asking about your plan for
+                the day, your medication, or sharing how you&apos;re feeling.
               </p>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
                 The Companion is designed to support agreed routines and care
@@ -150,28 +144,7 @@ export default function HowItWorksPage() {
                 Arrange a live demonstration <span aria-hidden="true" className="ml-3">→</span>
               </Link>
             </div>
-            <div role="region" aria-label="Illustrative AI companion conversation" className="min-w-0 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-xl">
-              <div className="flex items-center gap-3 border-b border-indigo-100 p-5">
-                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-indigo-700 font-semibold text-white">A</span>
-                <div>
-                  <p className="text-sm font-semibold">Amethyst Care Companion</p>
-                  <p className="mt-1 text-xs text-slate-600">Scripted preview · not live</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-4 bg-slate-50 p-5 lg:p-6">
-                <p className="text-center text-xs text-slate-600">Example · 9:00 AM</p>
-                {messages.map((message, index) => (
-                  <div key={index} className={`max-w-[90%] rounded-xl px-4 py-3 text-sm leading-relaxed ${message.from === "patient" ? "self-end bg-indigo-700 text-white" : "self-start border border-indigo-100 bg-white text-slate-700"}`}>
-                    <span className="sr-only">{message.from === "patient" ? "Patient" : "Amethyst Care Companion"}: </span>
-                    {message.text}
-                  </div>
-                ))}
-              </div>
-              <p className="border-t border-indigo-100 p-5 text-sm leading-relaxed text-slate-600">
-                Demonstration only. No messages are sent, no reminders are set,
-                and no patient data is connected.
-              </p>
-            </div>
+            <CompanionDemo />
           </div>
         </section>
 
@@ -179,7 +152,7 @@ export default function HowItWorksPage() {
           <div className={`${wrap} grid gap-5 lg:grid-cols-[.65fr_1.35fr] lg:gap-16`}>
             <h2 id="safe-use-heading" className="text-2xl font-medium">Designed to support care.<br />Not replace it.</h2>
             <div className="space-y-3 text-sm leading-relaxed text-slate-700">
-              <p>The AI Voice Companion requires reliable connectivity and is intended for patients who can interact independently by voice. Care teams should confirm that it is appropriate for each person and care setting.</p>
+              <p>The Companion requires reliable connectivity and is intended for patients who can interact independently by voice. Care teams should confirm that it is appropriate for each person and care setting.</p>
               <p>The Companion and care-team insights are not an emergency service or a substitute for professional judgment. Care teams remain responsible for clinical decisions and personal follow-up. In an emergency, contact local emergency services.</p>
             </div>
           </div>

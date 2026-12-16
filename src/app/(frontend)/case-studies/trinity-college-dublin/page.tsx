@@ -66,9 +66,9 @@ export default function TrinityCollegeDublinCaseStudyPage() {
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">
                   An eight-week pilot led through Trinity College Dublin&apos;s
-                  ADAPT Research Centre explored the Amethyst Companion&apos;s
+                  ADAPT Research Centre explored the Amethyst Care Companion&apos;s
                   usability, screening accuracy, and potential to support
-                  everyday routines and emotional wellbeing.
+                  everyday routines and emotional well-being.
                 </p>
               </div>
 
@@ -133,8 +133,8 @@ export default function TrinityCollegeDublinCaseStudyPage() {
                 An AI voice companion shaped around everyday life.
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-600 lg:text-lg">
-                The Amethyst Companion offered conversational support,
-                personalised reminders, useful information, emotional wellbeing
+                The Amethyst Care Companion offered conversational support,
+                personalized reminders, useful information, emotional well-being
                 check-ins, and healthcare screenings through an accessible
                 voice-first experience.
               </p>
@@ -149,7 +149,7 @@ export default function TrinityCollegeDublinCaseStudyPage() {
               {[
                 "Daily engagement around personal interests",
                 "Medication and routine reminders",
-                "Emotional wellbeing check-ins",
+                "Emotional well-being check-ins",
                 "Healthcare screenings",
               ].map((item) => (
                 <li className="min-h-44 rounded-3xl border border-indigo-100 bg-white p-7" key={item}>
