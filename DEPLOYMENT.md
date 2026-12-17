@@ -175,7 +175,7 @@ Open `https://www.amethystcare.ie/admin`. **Whoever opens it first creates the f
 
 ### Bring over the existing press coverage
 
-The 31 press items from the Figma site are saved in `scripts/press-export.json` (exported 16 December 2026). Import them once:
+The 32 press items are saved in `scripts/press-export.json`: 31 exported from the Figma site on 16 December 2026, plus the Trinity Today spinouts profile. Import them once:
 
 ```bash
 cd /opt/amethyst-care
