@@ -150,3 +150,4 @@ public/amethyst-assets/portal/*.png !filter !diff !merge binary
 src/app/(frontend)/icon.png !filter !diff !merge binary
 src/app/(frontend)/apple-icon.png !filter !diff !merge binary
 public/favicon.ico !filter !diff !merge binary
+public/amethyst-assets/customer-pages/*.jpg !filter !diff !merge binary
