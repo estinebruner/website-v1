@@ -39,7 +39,7 @@ export const audiences = {
     description:
       "Support patients from discharge through recovery at home. Amethyst Care helps hospitals reinforce care instructions, maintain everyday connection, and focus follow-up—with fewer avoidable readmissions and lower cost of care as key evaluation goals.",
     heroImage: "/amethyst-assets/customer-pages/hospitals-care.jpg",
-    heroImageAlt: "Nurse walking with an older patient in a bright hospital corridor",
+    heroImageAlt: "Nurse in scrubs smiling as she leans in to talk with an older woman in a chair",
     heroSignal: "Supported care transitions",
     challenge:
       "When hospital care ends, patients still need support with medication, meals, appointments, and daily routines. Stretched teams cannot check in with every patient as often as they would like.",
@@ -81,7 +81,7 @@ export const audiences = {
     description:
       "Give residents consistent everyday support while helping your communities make the most of staff capacity. Evaluate quality of life, daily independence, resident experience, and the cost of delivering that support across locations.",
     heroImage: "/amethyst-assets/customer-pages/senior-living-care.jpg",
-    heroImageAlt: "Care professional joining older residents in a creative activity",
+    heroImageAlt: "Care worker helping an older woman with a coloring activity while a resident beside them joins the conversation",
     heroSignal: "Connection in daily life",
     challenge:
       "Residents are arriving later in life with more complex needs, and care needs can increase faster than staffing capacity. Routine reminders and repeated check-ins take time, while meaningful connection and consistent service remain central to the experience your community promises.",
@@ -122,7 +122,7 @@ export const audiences = {
     description:
       "Extend support between home visits without relying only on additional calls. Help clients follow daily routines, stay connected, and give coordinators useful context for planning human follow-up.",
     heroImage: "/amethyst-assets/customer-pages/homecare-care.jpg",
-    heroImageAlt: "Homecare professional reviewing a daily plan with an older client",
+    heroImageAlt: "Caregiver laughing with an older woman during a visit",
     heroSignal: "Care between visits",
     challenge:
       "Homecare teams have limited visibility between visits. Missed medications, changes in routine, or growing loneliness can be difficult to see, while repeated check-in calls and coordination consume time across a dispersed client group.",

@@ -32,8 +32,8 @@ export default function AudiencePage({ audience }: { audience: Audience }) {
               <Image
                 src={audience.heroImage}
                 alt={audience.heroImageAlt}
-                width={1024}
-                height={1280}
+                width={1200}
+                height={1500}
                 sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1180px) 45vw, 500px"
                 priority
               />
