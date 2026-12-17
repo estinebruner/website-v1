@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
     // Caps static build workers (~250-380 MB each) to lower `next build` peak memory
     cpus: 2,
   },
+  // Old website addresses that people may still have bookmarked or linked to.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/team.html", destination: "/team", permanent: true },
+      { source: "/about.html", destination: "/team", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
+    ]
+  },
   async headers() {
     return [
       {
