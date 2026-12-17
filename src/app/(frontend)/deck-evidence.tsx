@@ -108,16 +108,9 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
             Savings figures come from a senior living setting and are not a hospital cost-saving estimate.
           </p>
         )}
-        <details className="mt-6 rounded-lg border border-indigo-200 bg-white px-6">
-          <summary className="flex min-h-12 cursor-pointer items-center py-3 text-sm font-semibold text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600">
-            Evidence context and limitations <span aria-hidden="true" className="ml-auto pl-4">+</span>
-          </summary>
-          <div className="space-y-3 border-t border-indigo-100 py-5 text-sm leading-relaxed text-slate-600">
-            <p>Amethyst Care reports an eight-week pilot across three Ohio sites. The percentages describe participants who perceived improvements as a result of using the Amethyst Care Companion—not the size of an objectively measured improvement. Participant numbers, a control group, and full methods are not provided in the supporting material.</p>
-            <p>The figures of up to $7.50 per hour and up to $30 per person per day are a potential medication-reminder service comparison from Ohio Living feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.</p>
-            <p>These are company-supplied pilot findings and individual perspectives, not independently verified clinical evidence or proof of reduced readmissions. Results may not transfer to other care settings. No financial, clinical, or reimbursement outcome is guaranteed.</p>
-          </div>
-        </details>
+        <Link href="/case-studies#evidence-context" className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-indigo-900 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
+          See how these figures were gathered and their limitations <span aria-hidden="true">→</span>
+        </Link>
         <div className="mt-10 rounded-xl bg-[#24264f] p-7 text-white lg:p-9">
           <h3 className="text-2xl font-medium">{content.application}</h3>
           <p className="mt-4 max-w-4xl text-base leading-relaxed text-slate-200">{content.context}</p>

@@ -139,6 +139,18 @@ export default function CaseStudiesPage() {
           </div>
         </section>
 
+        <section id="evidence-context" className="section scroll-mt-24 bg-white">
+          <div className="container max-w-[900px]">
+            <span className="section-kicker">About this evidence</span>
+            <h2 className="mt-4 text-3xl font-medium leading-tight lg:text-4xl">Evidence context and limitations</h2>
+            <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-700">
+              <p>Amethyst Care reports an eight-week pilot across three Ohio sites. The percentages describe participants who perceived improvements as a result of using the Amethyst Care Companion—not the size of an objectively measured improvement. Participant numbers, a control group, and full methods are not provided in the supporting material.</p>
+              <p>The figures of up to $7.50 per hour and up to $30 per person per day are a potential medication-reminder service comparison from Ohio Living feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.</p>
+              <p>These are company-supplied pilot findings and individual perspectives, not independently verified clinical evidence or proof of reduced readmissions. Results may not transfer to other care settings. No financial, clinical, or reimbursement outcome is guaranteed.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="section studies-cta">
           <div className="container cta-inner">
             <span className="section-kicker">
