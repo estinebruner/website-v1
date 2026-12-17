@@ -103,14 +103,14 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
             </article>
           ))}
         </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          These figures are a potential medication-reminder service comparison from partner feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.
+        </p>
         {setting === "hospitals" && (
-          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Savings figures come from a senior living setting and are not a hospital cost-saving estimate.
           </p>
         )}
-        <Link href="/case-studies#evidence-context" className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-indigo-900 underline underline-offset-8 focus-visible:ring-2 focus-visible:ring-indigo-600">
-          See how these figures were gathered and their limitations <span aria-hidden="true">→</span>
-        </Link>
         <div className="mt-10 rounded-xl bg-[#24264f] p-7 text-white lg:p-9">
           <h3 className="text-2xl font-medium">{content.application}</h3>
           <p className="mt-4 max-w-4xl text-base leading-relaxed text-slate-200">{content.context}</p>
