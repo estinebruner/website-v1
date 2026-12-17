@@ -104,7 +104,7 @@ export default function DeckEvidence({ setting = "overview" }: { setting?: Evide
           ))}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-slate-600">
-          These figures are a potential medication-reminder service comparison from partner feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.
+          The savings figures are a potential medication-reminder service comparison from partner feedback, not verified net savings. Actual value depends on the care required, local staffing costs, and the full cost of deployment.
         </p>
         {setting === "hospitals" && (
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
