@@ -207,6 +207,12 @@ Keep the old server running for **about two weeks** after the switch, in case yo
 
 ---
 
+### Email signature images
+
+Staff email signatures load images from `https://amethystcare.ie/images/email_sig/…`. These files came from the old website and live outside the app, in `/var/www/amethyst-legacy/images/email_sig/`. nginx serves them directly (see `deploy/nginx-amethyst-care.conf`), and `backup.sh` includes them. To add or replace a signature image, copy the file into that folder; no rebuild is needed.
+
+---
+
 ## 6. Updating the site
 
 After changes are merged into `main` on GitHub:

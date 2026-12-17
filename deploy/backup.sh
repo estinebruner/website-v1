@@ -14,6 +14,10 @@ chmod 700 "$BACKUP_DIR"
 # A consistent copy of the SQLite database, safe while the site is running.
 sqlite3 "$DATA_DIR/payload.db" ".backup '$BACKUP_DIR/payload-$STAMP.db'"
 tar -czf "$BACKUP_DIR/media-$STAMP.tar.gz" -C "$DATA_DIR" media
+# Email signature images kept from the old website, if present.
+if [ -d /var/www/amethyst-legacy ]; then
+  tar -czf "$BACKUP_DIR/legacy-$STAMP.tar.gz" -C /var/www amethyst-legacy
+fi
 
 if [ -n "${BACKUP_S3_BUCKET:-}" ]; then
   aws s3 cp "$BACKUP_DIR/payload-$STAMP.db" "s3://$BACKUP_S3_BUCKET/amethyst-care/" --only-show-errors
